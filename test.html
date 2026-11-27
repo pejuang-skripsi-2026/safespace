@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Minimal</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      background-color: #F5F1E8;
+      padding: 40px;
+    }
+
+    h1 { color: #1F2937; }
+
+    /* Kotak animasi */
+    .kotak {
+      width: 100px;
+      height: 100px;
+      background-color: #A8BBA2;
+      border-radius: 20px;
+      margin: 20px 0;
+      animation: denyut 1.5s ease-in-out infinite;
+    }
+
+    @keyframes denyut {
+      0%, 100% { transform: scale(1);    background-color: #A8BBA2; }
+      50%      { transform: scale(1.15); background-color: #D4AF7A; }
+    }
+
+    /* Tombol hover */
+    .tombol {
+      background-color: #D4C5E2;
+      color: #1F2937;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 999px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .tombol:hover {
+      background-color: #A8BBA2;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+  <h1>Test Minimal ✅</h1>
+  <p>Kalau kotak di bawah <b>berdenyut dan berubah warna</b>, berarti browser kamu normal.</p>
+
+  <div class="kotak"></div>
+
+  <p>Coba hover tombol di bawah — harus naik + ganti warna:</p>
+  <button class="tombol">Hover Aku</button>
+</body>
+</html>

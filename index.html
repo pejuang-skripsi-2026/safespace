@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFE'space — Ruang aman untuk hatimu</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage:     '#A8BBA2',
+            lavender: '#D4C5E2',
+            cream:    '#F5F1E8',
+            blush:    '#E8C4C4',
+            gold:     '#D4AF7A',
+          },
+          fontFamily: { sans: ['Quicksand', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ===== ANIMASI (CSS murni) ===== */
+    @keyframes pulseSoft {
+      0%, 100% { box-shadow: 0 0 0 0   rgba(168, 187, 162, 0.7); }
+      50%      { box-shadow: 0 0 0 16px rgba(168, 187, 162, 0); }
+    }
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    @keyframes islandIn {
+      from { transform: translateY(-120%); opacity: 0; }
+      to   { transform: translateY(0);     opacity: 1; }
+    }
+    @keyframes islandOut {
+      from { transform: translateY(0);     opacity: 1; }
+      to   { transform: translateY(-120%); opacity: 0; }
+    }
+
+    /* Tombol utama */
+    .btn-cta {
+      animation: pulseSoft 2.5s ease-in-out infinite;
+      transition: background-color 300ms ease, transform 300ms ease, box-shadow 300ms ease;
+    }
+    .btn-cta:hover {
+      background-color: #97a891;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(168, 187, 162, 0.45);
+      animation-play-state: paused;
+    }
+    .btn-cta:active { transform: translateY(0) scale(0.96); }
+
+    /* Ilustrasi bulat (soft blob) */
+    .blob {
+      animation: floatY 6s ease-in-out infinite;
+    }
+
+    /* Dynamic Island */
+    .island {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #1F2937;
+      color: #F5F1E8;
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      z-index: 50;
+      display: none;
+      white-space: nowrap;
+    }
+    .island.show { display: block; animation: islandIn 400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .island.hide { animation: islandOut 400ms ease-in forwards; }
+
+    /* Aksesibilitas */
+    @media (prefers-reduced-motion: reduce) {
+      .btn-cta, .blob { animation: none !important; }
+      .island.show, .island.hide { animation: none !important; }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-cream text-gray-700 min-h-screen flex flex-col">
+
+  <!-- Dynamic Island -->
+  <div id="island" class="island">🌿 Semangat hari ini, kamu sudah hebat.</div>
+
+  <!-- NAVBAR -->
+  <nav class="px-6 py-5 md:px-10">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-full bg-sage flex items-center justify-center text-white font-bold">S</div>
+        <span class="font-bold text-gray-800 text-lg">SAFE<span class="text-gold">'</span>space</span>
+      </a>
+      <a href="about.html" class="text-sm md:text-base font-medium text-gray-700 hover:text-sage transition-colors duration-300">
+        Tentang Kami
+      </a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="flex-1 px-6 md:px-10">
+    <section class="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-10 md:gap-16 py-12 md:py-20">
+
+      <!-- Teks -->
+      <div class="flex-1 text-center md:text-left">
+        <p class="text-sm font-semibold text-sage mb-3 tracking-wide uppercase">
+          Ruang aman digital
+        </p>
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-800 leading-tight mb-5">
+          Ruang aman untuk<br>
+          <span class="text-sage">hatimu</span> yang sedang lelah.
+        </h1>
+        <p class="text-base md:text-lg text-gray-600 mb-8 max-w-md mx-auto md:mx-0">
+          Ceritakan harimu. Tidak ada yang menghakimi di sini — hanya dirimu,
+          perasaanmu, dan kata-kata yang menenangkan.
+        </p>
+
+        <a href="screening.html"
+           class="btn-cta inline-block bg-sage text-white font-semibold
+                  px-8 py-4 rounded-full text-base">
+          Mulai Bercerita
+        </a>
+      </div>
+
+      <!-- Ilustrasi blob -->
+      <div class="flex-1 flex justify-center relative">
+        <div class="blob relative w-56 h-56 md:w-72 md:h-72">
+          <div class="absolute inset-0 rounded-full bg-lavender opacity-60 blur-2xl"></div>
+          <div class="absolute inset-4 rounded-full bg-blush opacity-70 blur-xl"></div>
+          <div class="absolute inset-8 rounded-full bg-sage opacity-80"></div>
+          <div class="absolute inset-0 flex items-center justify-center text-5xl">🌿</div>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-10 py-8 border-t border-gray-200/60 mt-10">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="font-semibold text-gray-800 mb-1">
+        S.A.F.E. — <span class="text-sage">S</span>piritual-Aware Framework for <span class="text-sage">E</span>mpathetic Communication
+      </p>
+      <p class="text-xs md:text-sm text-gray-500">
+        © 2026 SAFE'space · Dibuat dengan empati untuk generasi muda Muslim Indonesia
+      </p>
+    </div>
+  </footer>
+
+  <!-- Dynamic Island Logic -->
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const island = document.getElementById('island');
+      setTimeout(() => {
+        island.classList.add('show');
+        setTimeout(() => {
+          island.classList.remove('show');
+          island.classList.add('hide');
+        }, 4000);
+      }, 800);
+    });
+  </script>
+
+</body>
+</html>

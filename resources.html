@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butuh bantuan? — SAFE'space</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage:     '#A8BBA2',
+            lavender: '#D4C5E2',
+            cream:    '#F5F1E8',
+            blush:    '#E8C4C4',
+            gold:     '#D4AF7A',
+          },
+          fontFamily: { sans: ['Quicksand', 'system-ui', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ===== Dynamic Island ===== */
+    @keyframes islandIn {
+      from { transform: translate(-50%, -120%); opacity: 0; }
+      to   { transform: translate(-50%, 0);     opacity: 1; }
+    }
+    @keyframes islandOut {
+      from { transform: translate(-50%, 0);     opacity: 1; }
+      to   { transform: translate(-50%, -120%); opacity: 0; }
+    }
+    .island {
+      position: fixed; top: 16px; left: 50%;
+      transform: translateX(-50%);
+      background-color: #1F2937; color: #F5F1E8;
+      padding: 12px 24px; border-radius: 999px;
+      font-size: 14px; font-weight: 500;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+      z-index: 50; display: none; white-space: nowrap;
+      max-width: 90vw; overflow: hidden; text-overflow: ellipsis;
+    }
+    .island.show { display: block; animation: islandIn  400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .island.hide { animation: islandOut 400ms ease-in forwards; }
+
+    /* ===== Kontak darurat card ===== */
+    .contact-card {
+      background-color: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      transition: transform 300ms ease, box-shadow 300ms ease;
+    }
+    .contact-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(232, 196, 196, 0.4);
+    }
+
+    /* ===== Accordion (details) ===== */
+    details > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px;
+      font-weight: 600;
+      color: #1F2937;
+      transition: background-color 300ms ease;
+    }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after {
+      content: '+';
+      font-size: 24px;
+      font-weight: 400;
+      color: #A8BBA2;
+      transition: transform 300ms ease;
+      line-height: 1;
+    }
+    details[open] > summary::after {
+      transform: rotate(45deg);
+      color: #D4AF7A;
+    }
+    details > summary:hover { background-color: rgba(245, 241, 232, 0.6); }
+    details[open] > div {
+      animation: revealIn 400ms ease-out;
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== Tombol telepon & WhatsApp ===== */
+    .btn-call {
+      background-color: #E8C4C4;
+      color: #1F2937;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-align: center;
+      display: inline-block;
+      transition: all 300ms ease;
+    }
+    .btn-call:hover {
+      background-color: #d9a8a8;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(232, 196, 196, 0.5);
+    }
+    .btn-call:active { transform: translateY(0) scale(0.97); }
+
+    .btn-wa {
+      animation: softPulse 2.5s ease-in-out infinite;
+      transition: all 300ms ease;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0   rgba(168, 187, 162, 0.6); }
+      50%      { box-shadow: 0 0 0 16px rgba(168, 187, 162, 0); }
+    }
+    .btn-wa:hover {
+      background-color: #97a891;
+      transform: translateY(-3px);
+      animation-play-state: paused;
+    }
+    .btn-wa:active { transform: translateY(0) scale(0.97); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .island.show, .island.hide,
+      .contact-card, .btn-wa, .btn-call,
+      details[open] > div {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans bg-cream text-gray-700 min-h-screen flex flex-col">
+
+  <div id="island" class="island"></div>
+
+  <!-- NAVBAR -->
+  <nav class="px-6 py-5 md:px-10">
+    <div class="max-w-3xl mx-auto flex items-center justify-between">
+      <a href="index.html"
+         class="text-sm md:text-base font-medium text-gray-700 hover:text-sage transition-colors duration-300">
+        ← Beranda
+      </a>
+      <span class="text-xs font-semibold text-sage uppercase tracking-wider">
+        Bantuan Profesional
+      </span>
+    </div>
+  </nav>
+
+  <main class="flex-1 px-6 md:px-10 pb-16">
+    <div class="max-w-3xl mx-auto">
+
+      <!-- HEADER -->
+      <header class="text-center mb-10">
+        <p class="text-xs font-semibold text-sage uppercase tracking-widest mb-2">
+          Kamu tidak sendiri
+        </p>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">
+          Kamu tidak harus menghadapi ini sendiri.
+        </h1>
+        <p class="text-sm md:text-base text-gray-500 max-w-md mx-auto leading-relaxed">
+          Kata-kata bisa menenangkan. Tapi kalau rasanya terlalu berat,
+          ada manusia yang siap mendengarkanmu — tanpa menghakimi.
+        </p>
+      </header>
+
+      <!-- ========== 1. KONTAK DARURAT ========== -->
+      <section class="mb-12">
+        <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+          <span>💗</span> Butuh bantuan sekarang?
+        </h2>
+        <p class="text-sm text-gray-500 mb-5">
+          Layanan ini gratis, rahasia, dan siap mendengarkan kapan pun.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="contact-card">
+            <p class="text-xs font-semibold text-blush uppercase tracking-wider mb-1">Lisa</p>
+            <p class="font-semibold text-gray-800 mb-1">Layanan Sayang Siap Arah</p>
+            <p class="text-sm text-gray-500 mb-4">Pendampingan emosional 24 jam</p>
+            <a href="tel:119" class="btn-call w-full text-sm">📞 119 ext 7</a>
+          </div>
+
+          <div class="contact-card">
+            <p class="text-xs font-semibold text-blush uppercase tracking-wider mb-1">Into Light</p>
+            <p class="font-semibold text-gray-800 mb-1">Into</p>
+            <p class="text-sm text-gray-500 mb-4">Konseling psikologi & dukungan</p>
+            <a href="tel:0217256526" class="btn-call w-full text-sm">📞 021-7256526</a>
+          </div>
+
+          <div class="contact-card">
+            <p class="text-xs font-semibold text-blush uppercase tracking-wider mb-1">Kemenkes</p>
+            <p class="font-semibold text-gray-800 mb-1">Halo Kemenkes</p>
+            <p class="text-sm text-gray-500 mb-4">Layanan informasi kesehatan jiwa</p>
+            <a href="tel:1500567" class="btn-call w-full text-sm">📞 1500-567</a>
+          </div>
+        </div>
+
+        <div class="mt-5 bg-lavender/30 border border-lavender rounded-2xl p-4">
+          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">
+            <span class="font-semibold">Kalau ada pikiran menyakiti diri sendiri</span>,
+            segera hubungi <span class="font-semibold">119</span> atau orang yang kamu percaya sekarang juga.
+            Kamu berharga, dan pertolongan itu nyata.
+          </p>
+        </div>
+      </section>
+
+      <!-- ========== 2. DIREKTORI LAYANAN ========== -->
+      <section class="mb-12">
+        <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+          <span>🩺</span> Layanan profesional
+        </h2>
+        <p class="text-sm text-gray-500 mb-5">
+          Kalau kamu siap bicara dengan tenaga profesional, ini beberapa pintu masuknya.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="contact-card">
+            <p class="font-semibold text-gray-800 mb-1">🏫 Psikolog Kampus</p>
+            <p class="text-sm text-gray-500 leading-relaxed">
+              Hampir semua kampus punya <strong>Biro Konseling / Unit Layanan Psikologi</strong>.
+              Cari di situs kampusmu, biasanya di bawah bagian "Kemahasiswaan".
+              <strong>Biasanya gratis untuk mahasiswa aktif.</strong>
+            </p>
+          </div>
+
+          <div class="contact-card">
+            <p class="font-semibold text-gray-800 mb-1">📱 Riliv</p>
+            <p class="text-sm text-gray-500 leading-relaxed mb-3">
+              Aplikasi konseling online dengan psikolog berlisensi. Bisa chat atau video call.
+            </p>
+            <a href="https://riliv.co" target="_blank" rel="noopener noreferrer"
+               class="text-sm font-semibold text-sage hover:text-gold transition-colors">
+              Kunjungi riliv.co →
+            </a>
+          </div>
+
+          <div class="contact-card">
+            <p class="font-semibold text-gray-800 mb-1">💊 Halodoc</p>
+            <p class="text-sm text-gray-500 leading-relaxed mb-3">
+              Konsultasi dokter dan psikolog online, terintegrasi dengan asuransi & resep.
+            </p>
+            <a href="https://halodoc.com" target="_blank" rel="noopener noreferrer"
+               class="text-sm font-semibold text-sage hover:text-gold transition-colors">
+              Kunjungi halodoc.com →
+            </a>
+          </div>
+
+          <div class="contact-card">
+            <p class="font-semibold text-gray-800 mb-1">🩺 Alodokter</p>
+            <p class="text-sm text-gray-500 leading-relaxed mb-3">
+              Platform kesehatan dengan fitur chat dokter dan artikel kesehatan mental.
+            </p>
+            <a href="https://alodokter.com" target="_blank" rel="noopener noreferrer"
+               class="text-sm font-semibold text-sage hover:text-gold transition-colors">
+              Kunjungi alodokter.com →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 3. PSIKOEDUKASI ========== -->
+      <section class="mb-12">
+        <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-1 flex items-center gap-2">
+          <span>📖</span> Baca 1 menit
+        </h2>
+        <p class="text-sm text-gray-500 mb-5">
+          Tiga hal yang sering ditanyakan tapi jarang dijelaskan dengan tenang.
+        </p>
+
+        <div class="space-y-3">
+          <!-- Accordion 1 -->
+          <details class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <summary>Kapan sebaiknya ke psikolog?</summary>
+            <div class="px-6 pb-6 text-sm md:text-base text-gray-600 leading-relaxed space-y-3">
+              <p>
+                Tidak harus menunggu "parah" dulu. Pertimbangkan ke psikolog kalau:
+              </p>
+              <ul class="list-disc list-inside space-y-1.5 ml-2">
+                <li>Perasaan berat sudah berlangsung <strong>lebih dari 2 minggu</strong></li>
+                <li>Mengganggu <strong>kuliah, tidur, makan, atau hubungan</strong></li>
+                <li>Kamu merasa <strong>tidak bisa mengatasinya sendiri</strong> lagi</li>
+                <li>Ada pikiran menyakiti diri sendiri</li>
+              </ul>
+              <p class="italic text-gray-500">
+                Ke psikolog bukan tanda lemah. Itu tanda kamu memilih untuk pulih.
+              </p>
+            </div>
+          </details>
+
+          <!-- Accordion 2 -->
+          <details class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <summary>Bedanya sedih biasa dan depresi?</summary>
+            <div class="px-6 pb-6 text-sm md:text-base text-gray-600 leading-relaxed space-y-3">
+              <p>
+                <strong>Sedih biasa</strong> punya pemicu jelas, mereda seiring waktu,
+                dan masih bisa kamu "rasakan" — kamu tahu kamu sedang sedih.
+              </p>
+              <p>
+                <strong>Depresi</strong> lebih dari sekadar sedih. Tandanya:
+              </p>
+              <ul class="list-disc list-inside space-y-1.5 ml-2">
+                <li>Berlangsung <strong>hampir setiap hari</strong> selama minimal 2 minggu</li>
+                <li>Kehilangan minat pada hal yang biasanya menyenangkan</li>
+                <li>Perubahan pola tidur & makan yang mencolok</li>
+                <li>Merasa tidak berharga atau bersalah berlebihan</li>
+                <li>Sulit berkonsentrasi, mudah lelah</li>
+              </ul>
+              <p class="italic text-gray-500">
+                Hanya profesional yang bisa mendiagnosis. Tapi kalau beberapa tanda di atas
+                terasa familiar, itu tanda untuk mencari bantuan.
+              </p>
+            </div>
+          </details>
+
+          <!-- Accordion 3 -->
+          <details class="bg-white rounded-2xl shadow-sm overflow-hidden">
+            <summary>Apa itu spiritual bypassing?</summary>
+            <div class="px-6 pb-6 text-sm md:text-base text-gray-600 leading-relaxed space-y-3">
+              <p>
+                <strong>Spiritual bypassing</strong> adalah menggunakan ajaran agama
+                untuk <em>menghindari</em> emosi yang tidak nyaman, bukan memprosesnya.
+              </p>
+              <p>Contohnya:</p>
+              <ul class="list-disc list-inside space-y-1.5 ml-2">
+                <li>Dibilang "bersyukur aja" saat kamu sedang sedih berat</li>
+                <li>Dibilang "itu ujian, sabar" padahal kamu butuh didengar dulu</li>
+                <li>Dibilang "kurang ibadah" saat kamu sebenarnya butuh bantuan profesional</li>
+              </ul>
+              <p>
+                Islam tidak mengajarkan kita menolak emosi. Nabi Muhammad ﷺ pun
+                menangis, berduka, dan mencari dukungan. <strong>Mengakui emosi
+                bukan tanda iman lemah — itu tanda kejujuran.</strong>
+              </p>
+              <p class="italic text-gray-500">
+                SAFE'space percaya: nilai spiritual dan kesehatan mental
+                bukan dua hal yang bertentangan, tapi dua sisi yang saling menguatkan.
+              </p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ========== 4. CTA WHATSAPP ========== -->
+      <section class="bg-lavender/30 rounded-3xl p-6 md:p-10 text-center border border-lavender/50">
+        <p class="text-xs font-semibold text-sage uppercase tracking-widest mb-2">
+          Langkah kecil
+        </p>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+          Aku siap bicara dengan profesional
+        </h2>
+        <p class="text-sm md:text-base text-gray-600 max-w-md mx-auto mb-6 leading-relaxed">
+          Kamu tidak perlu tahu harus bilang apa. Buka saja percakapannya —
+          sisanya akan mengalir.
+        </p>
+<button type="button" disabled
+        class="inline-block bg-gray-300 text-gray-500 font-semibold
+               px-8 py-4 rounded-full text-base cursor-not-allowed">
+  💬 Segera hadir
+</button>
+<p class="text-xs text-gray-400 mt-4 max-w-sm mx-auto">
+  Fitur chat sedang disiapkan. Sementara itu, gunakan nomor darurat di atas.
+</p>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="px-6 md:px-10 py-8 border-t border-gray-200/60 mt-10">
+    <div class="max-w-3xl mx-auto text-center">
+      <p class="font-semibold text-gray-800 mb-1">
+        S.A.F.E. — <span class="text-sage">S</span>piritual-Aware Framework for <span class="text-sage">E</span>mpathetic Communication
+      </p>
+      <p class="text-xs md:text-sm text-gray-500">
+        © 2026 SAFE'space · Dibuat dengan empati untuk generasi muda Muslim Indonesia
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const island = document.getElementById('island');
+      island.textContent = '🌿 Memilih minta tolong itu berani.';
+      setTimeout(() => {
+        island.classList.add('show');
+        setTimeout(() => {
+          island.classList.remove('show');
+          island.classList.add('hide');
+        }, 4000);
+      }, 600);
+    });
+  </script>
+<script>
+  // ===== Konfirmasi sebelum buka dialer =====
+  // Mencegah salah tekan, terutama untuk nomor darurat nasional (119)
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const number = link.getAttribute('href').replace('tel:', '');
+      const nama = link.closest('.contact-card')?.querySelector('p')?.textContent?.trim() || 'layanan ini';
+
+      const ok = confirm(
+        `Hubungi ${nama}?\n\n` +
+        `Nomor: ${number}\n\n` +
+        `Kamu akan diarahkan ke aplikasi telepon. ` +
+        `Panggilan TIDAK langsung tersambung — kamu masih bisa membatalkan.`
+      );
+
+      if (!ok) e.preventDefault();
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  { "id": 1,  "category": "lelah",    "text": "Lelahmu tidak berarti imanmu lemah. Istirahatlah, Allah Maha Pengasih." },
+  { "id": 2,  "category": "lelah",    "text": "Kamu tidak harus selalu kuat. Bahkan matahari pun tenggelam untuk beristirahat." },
+  { "id": 3,  "category": "lelah",    "text": "Tubuh yang lelah adalah tanda kamu sudah berjuang. Berhenti sejenak boleh, berhenti selamanya jangan." },
+  { "id": 4,  "category": "lelah",    "text": "Memberi jeda pada diri bukan tanda gagal, tapi cara bertahan lebih lama." },
+
+  { "id": 5,  "category": "sendiri",  "text": "Merasa sendiri bukan berarti benar-benar sendiri. Allah selalu mendengar, bahkan bisikan hatimu yang paling pelan." },
+  { "id": 6,  "category": "sendiri",  "text": "Mungkin tidak ada yang memahami hari ini. Tapi ada Dzat yang menciptakan perasaanmu — Dia pasti memahaminya." },
+  { "id": 7,  "category": "sendiri",  "text": "Kesendirian bisa jadi ruang bertemu dengan diri sendiri. Di sana, kamu bisa lebih jujur dari sebelumnya." },
+  { "id": 8,  "category": "sendiri",  "text": "Tidak ada doa yang sia-sia. Bahkan yang kamu bisikkan saat paling sepi." },
+
+  { "id": 9,  "category": "ragu",     "text": "Ragu bukan berarti tidak percaya. Kadang itu tanda kamu sedang berpikir dengan hati-hati." },
+  { "id": 10, "category": "ragu",     "text": "Kamu tidak harus punya semua jawaban hari ini. Bertanya sudah merupakan langkah pertama." },
+  { "id": 11, "category": "ragu",     "text": "Allah tidak membebani seseorang melebihi kesanggupannya. Kalau kamu masih di sini, berarti kamu masih mampu." },
+  { "id": 12, "category": "ragu",     "text": "Bingung itu wajar. Setiap jalan punya kabut, tapi kabut selalu punya ujung." },
+
+  { "id": 13, "category": "berjuang", "text": "Setiap usaha, sekecil apa pun, tidak luput dari catatan. Bahkan yang belum berhasil." },
+  { "id": 14, "category": "berjuang", "text": "Kamu sedang berjuang, dan itu sudah cukup untuk hari ini. Besok punya giliran sendiri." },
+  { "id": 15, "category": "berjuang", "text": "Prosesmu mungkin tidak terlihat oleh orang lain. Tapi Allah melihat setiap langkah kecilmu." },
+  { "id": 16, "category": "berjuang", "text": "Perjuangan bukan soal seberapa cepat sampai. Tapi seberapa sering kamu memilih untuk bangkit lagi." },
+
+  { "id": 17, "category": "tenang",   "text": "Sesungguhnya setelah kesulitan ada kemudahan. Tarik napas, kamu sudah sampai sejauh ini." },
+  { "id": 18, "category": "tenang",   "text": "Kamu tidak harus tenang sepenuhnya. Cukup izinkan dirimu berhenti sejenak dari kekhawatiran." },
+  { "id": 19, "category": "tenang",   "text": "Ketenteraman hati datang dari mengingat yang Maha Mengatur. Kamu tidak memegang semua kendali, dan itu melegakan." },
+  { "id": 20, "category": "tenang",   "text": "Damai bukan berarti tidak ada masalah. Tapi percaya bahwa ada yang lebih besar dari masalahmu." }
+]
