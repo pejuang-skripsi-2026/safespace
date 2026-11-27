@@ -26,6 +26,7 @@
       },
     };
   </script>
+  <link rel="stylesheet" href="css/shared.css">
 
   <style>
     /* ===== Dynamic Island ===== */
@@ -422,5 +423,76 @@
     });
   });
 </script>
+<!-- === FOOTER (shared) === -->
+<footer id="safespace-footer" class="mt-16 bg-white/60 backdrop-blur-sm border-t border-sage/20">
+  <div class="max-w-6xl mx-auto px-5 py-10">
+    <div class="flex flex-col items-center text-center gap-3">
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-800">
+        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-sage to-lavender flex items-center justify-center text-white text-sm">✿</span>
+        <span class="tracking-tight">SAFE'space</span>
+      </a>
+      <p class="text-sm text-gray-600 max-w-md leading-relaxed">
+        Ruang aman untuk Gen Z Muslim Indonesia. Tenang, kamu tidak sendiri.
+      </p>
+      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-1">
+        <a href="index.html"     class="footer-link">Beranda</a>
+        <span class="text-gray-300 select-none">·</span>
+        <a href="about.html"     class="footer-link">Tentang</a>
+        <span class="text-gray-300 select-none">·</span>
+        <a href="resources.html" class="footer-link">Bantuan</a>
+      </nav>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-sage/15 text-center space-y-1">
+      <p class="text-xs text-gray-500">© 2026 SAFE'space · Dibuat dengan tenang 🌿</p>
+      <p class="text-xs text-gray-400">Bukan pengganti layanan kesehatan mental profesional.</p>
+    </div>
+  </div>
+</footer>
+<!-- === /FOOTER === -->
+ <script src="js/shared.js" defer></script>
 </body>
+<!-- === NAVBAR (shared) === -->
+<nav id="safespace-navbar" class="sticky top-0 z-40 backdrop-blur-md bg-cream/80 border-b border-sage/20">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="flex items-center justify-between h-16">
+      <!-- Brand -->
+      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-800">
+        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-sage to-lavender flex items-center justify-center text-white text-lg shadow-sm">✿</span>
+        <span class="tracking-tight">SAFE'space</span>
+      </a>
+
+      <!-- Desktop links -->
+      <ul class="hidden md:flex items-center gap-1">
+        <li><a href="index.html"     data-nav="index.html"     class="nav-link">Beranda</a></li>
+        <li><a href="screening.html" data-nav="screening.html" class="nav-link">Screening</a></li>
+        <li><a href="quotes.html"    data-nav="quotes.html"    class="nav-link">Quotes</a></li>
+        <li><a href="resources.html" data-nav="resources.html" class="nav-link">Bantuan</a></li>
+        <li><a href="about.html"     data-nav="about.html"     class="nav-link">Tentang</a></li>
+      </ul>
+
+      <!-- Mobile hamburger -->
+      <button id="nav-toggle"
+              class="md:hidden p-2 rounded-full text-gray-700 hover:bg-sage/15 transition"
+              aria-label="Buka menu" aria-expanded="false" aria-controls="nav-mobile">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+             stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7"  x2="20" y2="7"/>
+          <line x1="4" y1="12" x2="20" y2="12"/>
+          <line x1="4" y1="17" x2="20" y2="17"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div id="nav-mobile" class="hidden md:hidden pb-4">
+      <a href="index.html"     data-nav="index.html"     class="nav-mobile-link">Beranda</a>
+      <a href="screening.html" data-nav="screening.html" class="nav-mobile-link">Screening</a>
+      <a href="quotes.html"    data-nav="quotes.html"    class="nav-mobile-link">Quotes</a>
+      <a href="resources.html" data-nav="resources.html" class="nav-mobile-link">Bantuan</a>
+      <a href="about.html"     data-nav="about.html"     class="nav-mobile-link">Tentang</a>
+    </div>
+  </div>
+</nav>
+<!-- === /NAVBAR === -->
 </html>
