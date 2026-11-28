@@ -8,244 +8,94 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-
+<script src="js/theme-init.js"></script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            sage:     '#A8BBA2',
-            lavender: '#D4C5E2',
-            cream:    '#F5F1E8',
-            blush:    '#E8C4C4',
-            gold:     '#D4AF7A',
-          },
-          fontFamily: { sans: ['Quicksand', 'system-ui', 'sans-serif'] },
-        },
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
+        fontFamily: { sans: ['Quicksand','system-ui','sans-serif'] },
       },
-    };
-  </script>
-  <link rel="stylesheet" href="css/shared.css">
+    },
+  };
+</script>
 
   <style>
-    @keyframes islandIn {
-      from { transform: translate(-50%, -120%); opacity: 0; }
-      to   { transform: translate(-50%, 0);     opacity: 1; }
-    }
-    @keyframes islandOut {
-      from { transform: translate(-50%, 0);     opacity: 1; }
-      to   { transform: translate(-50%, -120%); opacity: 0; }
-    }
+    .mood-btn { border: 2px solid transparent; transition: all 300ms ease; }
+    .mood-btn:hover { border-color: rgba(168,187,162,.4); transform: translateY(-4px); }
+    .mood-btn.selected { border-color:#A8BBA2; background-color: rgba(168,187,162,.18); box-shadow: 0 8px 20px rgba(168,187,162,.25); }
 
-    .island {
-      position: fixed;
-      top: 16px; left: 50%;
-      transform: translateX(-50%);
-      background-color: #1F2937;
-      color: #F5F1E8;
-      padding: 12px 24px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 500;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.25);
-      z-index: 50;
-      display: none;
-      white-space: nowrap;
-      max-width: 90vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    input[type="range"] { -webkit-appearance:none; appearance:none; width:100%; height:32px; background:transparent; outline:none; cursor:pointer; }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height:8px; border-radius:999px;
+      background: linear-gradient(to right, #A8BBA2 0%, #A8BBA2 var(--progress,50%), #E5E7EB var(--progress,50%), #E5E7EB 100%);
     }
-    .island.show { display: block; animation: islandIn  400ms cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-    .island.hide { animation: islandOut 400ms ease-in forwards; }
-
-    /* Mood card */
-    .mood-btn {
-      border: 2px solid transparent;
-      transition: all 300ms ease;
+    input[type="range"]::-moz-range-track { height:8px; border-radius:999px; background:#E5E7EB; }
+    input[type="range"]::-moz-range-progress { height:8px; border-radius:999px; background:#A8BBA2; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance:none; appearance:none; width:24px; height:24px; border-radius:50%;
+      background:#fff; border:3px solid #A8BBA2; margin-top:-8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,.15); cursor:pointer; transition: transform .2s;
     }
-    .mood-btn:hover {
-      border-color: rgba(168, 187, 162, 0.4);
-      transform: translateY(-4px);
-    }
-    .mood-btn.selected {
-      border-color: #A8BBA2;
-      background-color: rgba(168, 187, 162, 0.18);
-      box-shadow: 0 8px 20px rgba(168, 187, 162, 0.25);
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.12); }
+    input[type="range"]::-moz-range-thumb {
+      width:24px; height:24px; border-radius:50%; background:#fff; border:3px solid #A8BBA2;
+      box-shadow: 0 2px 6px rgba(0,0,0,.15); cursor:pointer;
     }
 
-    /* Slider */
-/* Slider — track abu-abu + fill sage yang mengikuti thumb */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 100%;
-  height: 32px;
-  background: transparent;
-  outline: none;
-  cursor: pointer;
-}
+    .btn-next { transition: all 300ms ease; }
+    .btn-next:not(:disabled):hover { background-color:#97a891; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,187,162,.45); }
+    .btn-next:not(:disabled):active { transform: translateY(0) scale(.97); }
 
-/* Track — WebKit (Chrome/Edge/Safari) */
-input[type="range"]::-webkit-slider-runnable-track {
-  height: 8px;
-  border-radius: 999px;
-  background: linear-gradient(
-    to right,
-    #A8BBA2 0%,
-    #A8BBA2 var(--progress, 50%),
-    #E5E7EB var(--progress, 50%),
-    #E5E7EB 100%
-  );
-}
-
-/* Track — Firefox */
-input[type="range"]::-moz-range-track {
-  height: 8px;
-  border-radius: 999px;
-  background: #E5E7EB;
-}
-input[type="range"]::-moz-range-progress {
-  height: 8px;
-  border-radius: 999px;
-  background: #A8BBA2;
-}
-
-/* Thumb — WebKit */
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: #FFFFFF;
-  border: 3px solid #A8BBA2;
-  margin-top: -8px; /* (8 - 24) / 2 → center thumb on track */
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-  transition: transform 200ms ease;
-}
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.12);
-}
-
-/* Thumb — Firefox */
-input[type="range"]::-moz-range-thumb {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background-color: #FFFFFF;
-  border: 3px solid #A8BBA2;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
-  cursor: pointer;
-}
-
-    /* Tombol Lanjut */
-    .btn-next {
-      transition: all 300ms ease;
-    }
-    .btn-next:not(:disabled):hover {
-      background-color: #97a891;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(168, 187, 162, 0.45);
-    }
-    .btn-next:not(:disabled):active { transform: translateY(0) scale(0.97); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .island.show, .island.hide, .mood-btn { animation: none !important; }
-    }
+    @media (prefers-reduced-motion: reduce) { .mood-btn { animation: none !important; transition: none !important; } }
   </style>
 </head>
 
 <body class="font-sans bg-cream text-gray-700 min-h-screen flex flex-col">
 
-  <div id="island" class="island"></div>
+<div id="island" class="island" data-island-text="Kamu memilih untuk hadir. Itu sudah berani."></div>
 
-  <!-- NAVBAR -->
-  <nav class="px-6 py-5 md:px-10">
-    <div class="max-w-2xl mx-auto flex items-center justify-between">
-      <a href="index.html"
-         class="text-sm md:text-base font-medium text-gray-700 hover:text-sage transition-colors duration-300">
-        ← Kembali
-      </a>
-      <span class="text-xs font-semibold text-sage uppercase tracking-wider">
-        Screening Emosional
-      </span>
-    </div>
-  </nav>
-
-  <!-- MAIN -->
-  <main class="flex-1 px-6 md:px-10 pb-16">
+  <main class="flex-1 px-6 md:px-10 pb-16 pt-10">
     <div class="max-w-2xl mx-auto">
 
       <div class="text-center mb-10">
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">
-          Bagaimana harimu?
-        </h1>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Bagaimana harimu?</h1>
         <p class="text-sm md:text-base text-gray-500 max-w-md mx-auto">
           Tidak ada jawaban benar atau salah. Pilih yang paling mendekati perasaanmu.
         </p>
       </div>
 
-      <!-- ========== 1. MOOD ========== -->
       <section class="mb-10">
         <h2 class="text-sm font-semibold text-gray-800 mb-3">1. Pilih mood kamu</h2>
         <div id="mood-grid" class="grid grid-cols-3 md:grid-cols-6 gap-3">
-          <button type="button" data-mood="senang" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false">
-            <span class="text-3xl" aria-hidden="true">😊</span>
-            <span class="text-xs font-medium text-gray-600">Senang</span>
-          </button>
-          <button type="button" data-mood="biasa" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false">
-            <span class="text-3xl" aria-hidden="true">😐</span>
-            <span class="text-xs font-medium text-gray-600">Biasa aja</span>
-          </button>
-          <button type="button" data-mood="sedih" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false">
-            <span class="text-3xl" aria-hidden="true">😔</span>
-            <span class="text-xs font-medium text-gray-600">Sedih</span>
-          </button>
-          <button type="button" data-mood="cemas" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false">
-            <span class="text-3xl" aria-hidden="true">😰</span>
-            <span class="text-xs font-medium text-gray-600">Cemas</span>
-          </button>
-          <button type="button" data-mood="marah" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false">
-            <span class="text-3xl" aria-hidden="true">😤</span>
-            <span class="text-xs font-medium text-gray-600">Kesal</span>
-          </button>
-          <button type="button" data-mood="lelah" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false">
-            <span class="text-3xl" aria-hidden="true">😴</span>
-            <span class="text-xs font-medium text-gray-600">Lelah</span>
-          </button>
+          <button type="button" data-mood="senang" class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false"><span class="text-3xl" aria-hidden="true">😊</span><span class="text-xs font-medium text-gray-600">Senang</span></button>
+          <button type="button" data-mood="biasa"  class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false"><span class="text-3xl" aria-hidden="true">😐</span><span class="text-xs font-medium text-gray-600">Biasa aja</span></button>
+          <button type="button" data-mood="sedih"  class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false"><span class="text-3xl" aria-hidden="true">😔</span><span class="text-xs font-medium text-gray-600">Sedih</span></button>
+          <button type="button" data-mood="cemas"  class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false"><span class="text-3xl" aria-hidden="true">😰</span><span class="text-xs font-medium text-gray-600">Cemas</span></button>
+          <button type="button" data-mood="marah"  class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false"><span class="text-3xl" aria-hidden="true">😤</span><span class="text-xs font-medium text-gray-600">Kesal</span></button>
+          <button type="button" data-mood="lelah"  class="mood-btn rounded-2xl bg-white py-4 flex flex-col items-center gap-1" aria-pressed="false"><span class="text-3xl" aria-hidden="true">😴</span><span class="text-xs font-medium text-gray-600">Lelah</span></button>
         </div>
       </section>
 
-      <!-- ========== 2. CONCERN ========== -->
       <section class="mb-10">
-        <label for="concern" class="block text-sm font-semibold text-gray-800 mb-3">
-          2. Apa yang paling memberatkan hari ini?
-        </label>
-        <select id="concern"
-                class="w-full rounded-2xl bg-white border border-gray-200 px-4 py-3 text-base text-gray-700
-                       focus:outline-none focus:ring-2 focus:ring-sage/50 transition-all duration-300">
+        <label for="concern" class="block text-sm font-semibold text-gray-800 mb-3">2. Apa yang paling memberatkan hari ini?</label>
+        <select id="concern" class="w-full rounded-2xl bg-white border border-gray-200 px-4 py-3 text-base text-gray-700 focus:outline-none focus:ring-2 focus:ring-sage/50 transition-all duration-300">
           <option value="">— Pilih (opsional) —</option>
-          <option value="akademik">📚 Akademik / kuliah / tugas</option>
-          <option value="hubungan">💔 Hubungan (teman, pasangan)</option>
-          <option value="keluarga">🏠 Keluarga</option>
-          <option value="finansial">💸 Finansial</option>
-          <option value="eksistensial">🌌 Eksistensial (tujuan hidup, jati diri)</option>
-          <option value="spiritual">🕌 Spiritual (iman, ibadah)</option>
-          <option value="kesehatan">🩺 Kesehatan fisik</option>
-          <option value="lainnya">✨ Lainnya</option>
+          <option value="akademik"> Akademik / kuliah / tugas</option>
+          <option value="hubungan"> Hubungan (teman, pasangan)</option>
+          <option value="keluarga"> Keluarga</option>
+          <option value="finansial"> Finansial</option>
+          <option value="eksistensial"> Eksistensial (tujuan hidup, jati diri)</option>
+          <option value="spiritual"> Spiritual (iman, ibadah)</option>
+          <option value="kesehatan"> Kesehatan fisik</option>
+          <option value="lainnya"> Lainnya</option>
         </select>
       </section>
 
-      <!-- ========== 3. INTENSITAS ========== -->
       <section class="mb-10">
-        <label for="intensity" class="block text-sm font-semibold text-gray-800 mb-3">
-          3. Seberapa butuh kamu didengarkan?
-        </label>
-        <input type="range" id="intensity" min="1" max="5" step="1" value="3"
-               class="w-full"
-               aria-describedby="intensity-label">
+        <label for="intensity" class="block text-sm font-semibold text-gray-800 mb-3">3. Seberapa butuh kamu didengarkan?</label>
+        <input type="range" id="intensity" min="1" max="5" step="1" value="3" class="w-full" aria-describedby="intensity-label">
         <div class="flex justify-between mt-2 text-xs font-medium text-gray-500">
           <span>Ringan</span>
           <span id="intensity-label" class="text-sage font-bold">Sedang</span>
@@ -253,91 +103,15 @@ input[type="range"]::-moz-range-thumb {
         </div>
       </section>
 
-      <!-- ========== CTA ========== -->
-      <button id="btn-next" type="button"
-              disabled
-              class="btn-next w-full bg-sage text-white font-semibold py-4 rounded-full text-base
-                     disabled:opacity-40 disabled:cursor-not-allowed">
+      <button id="btn-next" type="button" disabled class="btn-next w-full bg-sage text-white font-semibold py-4 rounded-full text-base disabled:opacity-40 disabled:cursor-not-allowed">
         Lanjut →
       </button>
-      <p class="text-xs text-center text-gray-400 mt-3">
-        Jawabanmu hanya tersimpan di perangkatmu sendiri.
-      </p>
+      <p class="text-xs text-center text-gray-400 mt-3">Jawabanmu hanya tersimpan di perangkatmu sendiri.</p>
 
     </div>
   </main>
 
   <script src="js/screening.js"></script>
-  <!-- === FOOTER (shared) === -->
-<footer id="safespace-footer" class="mt-16 bg-white/60 backdrop-blur-sm border-t border-sage/20">
-  <div class="max-w-6xl mx-auto px-5 py-10">
-    <div class="flex flex-col items-center text-center gap-3">
-      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-800">
-        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-sage to-lavender flex items-center justify-center text-white text-sm">✿</span>
-        <span class="tracking-tight">SAFE'space</span>
-      </a>
-      <p class="text-sm text-gray-600 max-w-md leading-relaxed">
-        Ruang aman untuk Gen Z Muslim Indonesia. Tenang, kamu tidak sendiri.
-      </p>
-      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-1">
-        <a href="index.html"     class="footer-link">Beranda</a>
-        <span class="text-gray-300 select-none">·</span>
-        <a href="about.html"     class="footer-link">Tentang</a>
-        <span class="text-gray-300 select-none">·</span>
-        <a href="resources.html" class="footer-link">Bantuan</a>
-      </nav>
-    </div>
-
-    <div class="mt-8 pt-6 border-t border-sage/15 text-center space-y-1">
-      <p class="text-xs text-gray-500">© 2026 SAFE'space · Dibuat dengan tenang 🌿</p>
-      <p class="text-xs text-gray-400">Bukan pengganti layanan kesehatan mental profesional.</p>
-    </div>
-  </div>
-</footer>
-<!-- === /FOOTER === -->
- <script src="js/shared.js" defer></script>
+  <script src="js/shared.js"></script>
 </body>
-<!-- === NAVBAR (shared) === -->
-<nav id="safespace-navbar" class="sticky top-0 z-40 backdrop-blur-md bg-cream/80 border-b border-sage/20">
-  <div class="max-w-6xl mx-auto px-5">
-    <div class="flex items-center justify-between h-16">
-      <!-- Brand -->
-      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-800">
-        <span class="w-9 h-9 rounded-full bg-gradient-to-br from-sage to-lavender flex items-center justify-center text-white text-lg shadow-sm">✿</span>
-        <span class="tracking-tight">SAFE'space</span>
-      </a>
-
-      <!-- Desktop links -->
-      <ul class="hidden md:flex items-center gap-1">
-        <li><a href="index.html"     data-nav="index.html"     class="nav-link">Beranda</a></li>
-        <li><a href="screening.html" data-nav="screening.html" class="nav-link">Screening</a></li>
-        <li><a href="quotes.html"    data-nav="quotes.html"    class="nav-link">Quotes</a></li>
-        <li><a href="resources.html" data-nav="resources.html" class="nav-link">Bantuan</a></li>
-        <li><a href="about.html"     data-nav="about.html"     class="nav-link">Tentang</a></li>
-      </ul>
-
-      <!-- Mobile hamburger -->
-      <button id="nav-toggle"
-              class="md:hidden p-2 rounded-full text-gray-700 hover:bg-sage/15 transition"
-              aria-label="Buka menu" aria-expanded="false" aria-controls="nav-mobile">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <line x1="4" y1="7"  x2="20" y2="7"/>
-          <line x1="4" y1="12" x2="20" y2="12"/>
-          <line x1="4" y1="17" x2="20" y2="17"/>
-        </svg>
-      </button>
-    </div>
-
-    <!-- Mobile menu -->
-    <div id="nav-mobile" class="hidden md:hidden pb-4">
-      <a href="index.html"     data-nav="index.html"     class="nav-mobile-link">Beranda</a>
-      <a href="screening.html" data-nav="screening.html" class="nav-mobile-link">Screening</a>
-      <a href="quotes.html"    data-nav="quotes.html"    class="nav-mobile-link">Quotes</a>
-      <a href="resources.html" data-nav="resources.html" class="nav-mobile-link">Bantuan</a>
-      <a href="about.html"     data-nav="about.html"     class="nav-mobile-link">Tentang</a>
-    </div>
-  </div>
-</nav>
-<!-- === /NAVBAR === -->
 </html>

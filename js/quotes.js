@@ -1,136 +1,134 @@
-// ============================================================
-// SAFE'space — Halaman Kata-kata yang Relate
-// Alur: baca localStorage → fetch JSON → skeleton dulu → render
-// ============================================================
+// === SAFE'space — Quotes page logic ===
+(function () {
+  const CATEGORY_TITLES = {
+    lelah:    'Untuk yang lelah',
+    sendiri:  'Untuk yang merasa sendiri',
+    ragu:     'Untuk yang sedang ragu',
+    berjuang: 'Untuk yang sedang berjuang',
+    tenang:   'Untuk yang mencari tenang'
+  };
 
-const CATEGORY_LABEL = {
-  lelah:    'Untuk yang lelah',
-  sendiri:  'Untuk yang merasa sendiri',
-  ragu:     'Untuk yang ragu',
-  berjuang: 'Untuk yang sedang berjuang',
-  tenang:   'Untuk yang butuh ketenangan',
-};
+  const MOOD_LABELS = {
+    senang: 'senang',
+    biasa:  'biasa aja',
+    sedih:  'sedih',
+    cemas:  'cemas',
+    marah:  'kesal',
+    lelah:  'lelah'
+  };
 
-const MOOD_ECHO = {
-  senang: '😊 kamu tadi memilih mood senang',
-  biasa:  '😐 kamu tadi memilih mood biasa aja',
-  sedih:  '😔 kamu tadi memilih mood sedih',
-  cemas:  '😰 kamu tadi memilih mood cemas',
-  marah:  '😤 kamu tadi memilih mood kesal',
-  lelah:  '😴 kamu tadi memilih mood lelah',
-};
-
-// --- Elemen DOM ---
-const grid       = document.getElementById('cards-grid');
-const titleEl    = document.getElementById('category-title');
-const moodEchoEl = document.getElementById('mood-echo');
-const emergency  = document.getElementById('emergency');
-const island     = document.getElementById('island');
-
-// --- Dynamic Island helper ---
-let islandTimer;
-function showIsland(msg) {
-  clearTimeout(islandTimer);
-  island.textContent = msg;
-  island.classList.remove('hide');
-  island.classList.add('show');
-  islandTimer = setTimeout(() => {
-    island.classList.remove('show');
-    island.classList.add('hide');
-  }, 3000);
-}
-
-// --- Skeleton ---
-function showSkeletons(count = 4) {
-  grid.innerHTML = '';
-  for (let i = 0; i < count; i++) {
-    const sk = document.createElement('div');
-    sk.className = 'skeleton-card';
-    sk.innerHTML = `
-      <div class="skeleton" style="height:14px;width:100px;margin-bottom:16px;"></div>
-      <div class="skeleton" style="height:16px;width:100%;margin-bottom:10px;"></div>
-      <div class="skeleton" style="height:16px;width:95%;margin-bottom:10px;"></div>
-      <div class="skeleton" style="height:16px;width:70%;"></div>
-    `;
-    grid.appendChild(sk);
-  }
-}
-
-// --- Render kartu ---
-function renderCards(quotes) {
-  if (!quotes.length) {
-    grid.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">
-      Belum ada kata untuk kategori ini. Coba refresh ya.
-    </p>`;
-    return;
+  function getScreening() {
+    try {
+      return JSON.parse(localStorage.getItem('safespace_screening') || '{}');
+    } catch (e) {
+      return {};
+    }
   }
 
-  grid.innerHTML = '';
-  quotes.forEach((q, i) => {
-    const card = document.createElement('article');
-    card.className = 'quote-card';
-    card.style.animationDelay = (i * 100) + 'ms';
-    card.innerHTML = `
-      <p class="text-base md:text-lg text-gray-700 leading-relaxed">
-        "${q.text}"
-      </p>
-      <p class="text-xs text-gray-400 mt-4 font-medium">— SAFE'space</p>
-    `;
-    grid.appendChild(card);
-  });
-}
+  function shuffle(arr) {
+    const a = arr.slice();
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
 
-// --- Fungsi utama ---
-async function init() {
-  // 1. Baca screening dari localStorage
-  const raw = localStorage.getItem('safespace_screening');
-  let screening = null;
-  try { screening = raw ? JSON.parse(raw) : null; } catch {}
+  function escapeHtml(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-  // 2. Fallback kalau belum screening
-  if (!screening) {
-    titleEl.textContent = CATEGORY_LABEL.tenang;
-    moodEchoEl.textContent = 'Kamu belum mengisi screening. Kami tampilkan kata-kata untuk ketenangan.';
-    showIsland('🌿 Coba isi screening dulu biar lebih personal.');
-  } else {
-    const cat = screening.category || 'tenang';
-    titleEl.textContent = CATEGORY_LABEL[cat] || CATEGORY_LABEL.tenang;
-    const echo = MOOD_ECHO[screening.mood];
-    if (echo) moodEchoEl.textContent = 'Kata-kata ini dipilih karena ' + echo + '.';
+  function buildSkeleton(count) {
+    let html = '';
+    for (let i = 0; i < count; i++) {
+      html += `
+        <div class="skeleton-card">
+          <div class="skeleton" style="width:34px;height:34px;border-radius:8px;margin-bottom:14px;"></div>
+          <div class="skeleton" style="width:100%;height:14px;margin-bottom:8px;"></div>
+          <div class="skeleton" style="width:92%;height:14px;margin-bottom:8px;"></div>
+          <div class="skeleton" style="width:74%;height:14px;margin-bottom:18px;"></div>
+          <div class="skeleton" style="width:42%;height:12px;"></div>
+        </div>`;
+    }
+    return html;
+  }
 
-    // Tampilkan emergency banner kalau needHelp
-    if (screening.needHelp) {
-      emergency.classList.remove('hidden');
+  function renderCard(q, i) {
+    const author = q.author
+      ? `<p class="quote-author">${escapeHtml(q.author)}</p>`
+      : '';
+    return `
+      <div class="quote-card" style="animation-delay:${i * 90}ms;">
+        <div class="quote-mark">&ldquo;</div>
+        <p class="quote-text">${escapeHtml(q.text)}</p>
+        ${author}
+      </div>`;
+  }
+
+  async function init() {
+    const screening = getScreening();
+    const category = screening.category || screening.kategori || 'lelah';
+    const needHelp = !!(
+      screening.needHelp ||
+      screening.need_help ||
+      (typeof screening.intensity === 'number' && screening.intensity >= 4) ||
+      (typeof screening.intensitas === 'number' && screening.intensitas >= 4)
+    );
+    const mood = screening.mood || screening.suasana || '';
+
+    // Header
+    const titleEl = document.getElementById('category-title');
+    if (titleEl) titleEl.textContent = CATEGORY_TITLES[category] || 'Untukmu hari ini';
+
+    const moodEl = document.getElementById('mood-echo');
+    if (moodEl && mood) {
+      moodEl.textContent = `Kamu memilih mood "${MOOD_LABELS[mood] || mood}" tadi.`;
     }
 
-    showIsland('🌿 Ini kata-kata yang kami pilih untukmu.');
+    // Emergency banner
+    if (needHelp) {
+      const em = document.getElementById('emergency');
+      if (em) em.classList.remove('hidden');
+    }
+
+    const grid = document.getElementById('cards-grid');
+    if (!grid) return;
+
+    // Skeleton dulu
+    grid.innerHTML = buildSkeleton(4);
+
+    // Fetch
+    let allQuotes = [];
+    try {
+      const res = await fetch('data/quotes.json');
+      allQuotes = await res.json();
+      if (!Array.isArray(allQuotes)) allQuotes = [];
+    } catch (e) {
+      console.error('[quotes] fetch failed:', e);
+    }
+
+    setTimeout(() => {
+      const filtered = allQuotes.filter(q => q.category === category);
+      const fallback = allQuotes.filter(q => q.category === 'lelah');
+      const pool = filtered.length > 0 ? filtered : fallback;
+      const picked = shuffle(pool).slice(0, 4);
+
+      if (picked.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#6b7280;">Belum ada kata-kata untuk kategori ini.</p>';
+        return;
+      }
+
+      grid.innerHTML = picked.map(renderCard).join('');
+    }, 800);
   }
 
-  // 3. Skeleton dulu — minimal 800ms biar shimmer kelihatan
-  showSkeletons(4);
-
-  const category = (screening && screening.category) || 'tenang';
-
-  try {
-    const [quotes] = await Promise.all([
-      fetch('data/quotes.json').then((r) => {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      }),
-      new Promise((resolve) => setTimeout(resolve, 800)),
-    ]);
-
-    const filtered = quotes.filter((q) => q.category === category);
-    renderCards(filtered);
-  } catch (err) {
-    console.error('Gagal memuat quotes:', err);
-    grid.innerHTML = `<div class="col-span-full text-center text-gray-500 py-8">
-      <p class="mb-2">Kata-kata belum bisa dimuat.</p>
-      <p class="text-xs text-gray-400">
-        Pastikan halaman dibuka lewat Live Server (bukan double-click file).
-      </p>
-    </div>`;
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
   }
-}
-
-window.addEventListener('DOMContentLoaded', init);
+})();

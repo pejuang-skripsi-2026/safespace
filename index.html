@@ -1,129 +1,286 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SAFE'space — Smoke Test (Fixed)</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAFE'space · Ruang Aman untuk Gen Z Muslim Indonesia</title>
+  <meta name="description" content="Ruang aman untuk Gen Z Muslim Indonesia. Temani proses emosimu dengan empati, tanpa menghakimi.">
 
-  <!-- Tailwind CDN -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="js/theme-init.js"></script>
+
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Konfigurasi warna & font -->
   <script>
     tailwind.config = {
       theme: {
         extend: {
-          colors: {
-            sage:     '#A8BBA2',
-            lavender: '#C4B7D4',
-            cream:    '#F5F1E8',
-            blush:    '#E8C4C4',
-            gold:     '#D4C4A8',
-          },
-          fontFamily: {
-            sans: ['Quicksand', 'sans-serif'],
-          },
+          colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
+          fontFamily: { sans: ['Quicksand','system-ui','sans-serif'] },
         },
       },
     };
   </script>
-  <link rel="stylesheet" href="css/shared.css">
 
-  <!-- Font Quicksand -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Animasi pulse: CSS murni, tidak lewat Tailwind config -->
   <style>
+    /* ===== Page animations ===== */
     @keyframes pulseSoft {
-      0%, 100% {
-        box-shadow: 0 0 0 0 rgba(168, 187, 162, 0.7);
-      }
-      50% {
-        box-shadow: 0 0 0 14px rgba(168, 187, 162, 0);
-      }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(124,163,107,.55), 0 10px 24px rgba(124,163,107,.35); }
+      50%      { box-shadow: 0 0 0 16px rgba(124,163,107,0), 0 10px 24px rgba(124,163,107,.35); }
     }
-    .btn-pulse {
-      animation: pulseSoft 2.5s ease-in-out infinite;
+    .btn-pulse { animation: pulseSoft 2.5s ease-in-out infinite; }
+
+    @keyframes scrollBounce {
+      0%,100% { transform: translateY(0); opacity: .55; }
+      50%     { transform: translateY(8px); opacity: 1; }
+    }
+    .scroll-hint { animation: scrollBounce 2s ease-in-out infinite; }
+
+    @keyframes titleGlow {
+      0%,100% { text-shadow: 0 0 0 rgba(124,163,107,0); }
+      50%     { text-shadow: 0 0 28px rgba(124,163,107,.35); }
+    }
+    .hero-title { animation: titleGlow 4s ease-in-out infinite; }
+
+    /* ===== Bubble material (konsisten) ===== */
+    .home-bubble {
+      position: relative;
+      background: rgba(255,255,255,.34);
+      backdrop-filter: blur(26px) saturate(220%) brightness(1.02);
+      -webkit-backdrop-filter: blur(26px) saturate(220%) brightness(1.02);
+      border: 1.5px solid rgba(255,255,255,.75);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.92),
+        inset 0 -4px 10px rgba(124,163,107,.12),
+        inset 3px 0 6px rgba(255,255,255,.45),
+        inset -3px 0 6px rgba(174,147,203,.1),
+        0 12px 32px rgba(124,163,107,.2),
+        0 4px 12px rgba(55,65,81,.06);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .home-bubble::before {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.35) 30%, transparent 60%);
+      pointer-events:none;
+    }
+    .home-bubble::after {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0%, transparent 18%);
+      pointer-events:none;
+    }
+    .home-bubble:hover { transform: translateY(-3px) scale(1.015); }
+    .home-bubble:active { transform: translateY(-1px) scale(.98); transition: transform .1s ease; }
+
+    /* Colored tints */
+    .home-bubble-sage {
+      background: linear-gradient(180deg, rgba(124,163,107,.32) 0%, rgba(255,255,255,.28) 100%);
+    }
+    .home-bubble-lavender {
+      background: linear-gradient(180deg, rgba(174,147,203,.32) 0%, rgba(255,255,255,.28) 100%);
+    }
+    .home-bubble-blush {
+      background: linear-gradient(180deg, rgba(218,156,156,.32) 0%, rgba(255,255,255,.28) 100%);
+    }
+    .home-bubble-gold {
+      background: linear-gradient(180deg, rgba(199,154,88,.32) 0%, rgba(255,255,255,.28) 100%);
+    }
+
+    /* Icon bubbles (solid, high-contrast) */
+    .icon-bubble {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 52px;
+      height: 52px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 17px;
+      color: #fff;
+      position: relative;
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.55),
+        inset 0 -2px 4px rgba(0,0,0,.12),
+        0 6px 16px rgba(0,0,0,.15);
+    }
+    .icon-bubble-sage { background: linear-gradient(135deg, #8DBA7A 0%, #6B9159 100%); }
+    .icon-bubble-lavender { background: linear-gradient(135deg, #C2A8DB 0%, #9579B2 100%); }
+    .icon-bubble-blush { background: linear-gradient(135deg, #E5B2B2 0%, #C28585 100%); }
+    .icon-bubble-gold { background: linear-gradient(135deg, #D6B078 0%, #B08A4B 100%); }
+
+    /* Badge (dark sage, high contrast) */
+    .home-badge { color: #3f5940; font-weight: 700; }
+    html.theme-night .home-badge { color: #b8dfa0; }
+
+    /* Scroll hint */
+    .home-scroll-hint { color: #5c7a4f; }
+    html.theme-night .home-scroll-hint { color: #b8dfa0; }
+
+    /* ===== Night mode overrides ===== */
+    html.theme-night .home-bubble {
+      background: rgba(40,36,55,.6);
+      border-color: rgba(255,255,255,.15);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.15),
+        inset 0 -4px 10px rgba(0,0,0,.35),
+        inset 3px 0 6px rgba(255,255,255,.08),
+        inset -3px 0 6px rgba(140,110,190,.12),
+        0 12px 32px rgba(0,0,0,.4),
+        0 4px 12px rgba(0,0,0,.25);
+    }
+    html.theme-night .home-bubble::before {
+      background: radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.3) 0%, rgba(255,255,255,.08) 30%, transparent 60%);
+    }
+    html.theme-night .home-bubble::after {
+      background: radial-gradient(circle at 18% 22%, rgba(255,255,255,.15) 0%, transparent 18%);
+    }
+    html.theme-night .home-bubble-sage {
+      background: linear-gradient(180deg, rgba(100,160,80,.3) 0%, rgba(50,75,45,.25) 100%);
+    }
+    html.theme-night .home-bubble-lavender {
+      background: linear-gradient(180deg, rgba(150,120,200,.3) 0%, rgba(70,55,105,.25) 100%);
+    }
+    html.theme-night .home-bubble-blush {
+      background: linear-gradient(180deg, rgba(200,120,140,.3) 0%, rgba(100,60,70,.25) 100%);
+    }
+    html.theme-night .home-bubble-gold {
+      background: linear-gradient(180deg, rgba(180,140,80,.3) 0%, rgba(90,70,35,.25) 100%);
+    }
+    html.theme-night .hero-title {
+      text-shadow: 0 0 28px rgba(143,188,120,.25) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .btn-pulse, .scroll-hint, .hero-title, .home-bubble { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 
-<body class="bg-cream font-sans min-h-screen flex flex-col items-center justify-center p-6">
+<body class="font-sans text-gray-800 min-h-screen flex flex-col">
 
-  <div class="max-w-md w-full text-center space-y-10">
+  <div id="island" class="island" data-island-text="Kamu memilih untuk hadir. Itu sudah berani."></div>
 
-    <h1 class="text-3xl font-bold text-sage">Smoke Test ✅</h1>
-    <p class="text-gray-600">
-      Kalau teks ini memakai font <strong>Quicksand</strong> (huruf bulat) dan latar <strong>cream</strong>,
-      berarti Tailwind + font sudah jalan.
-    </p>
+  <main class="flex-1">
 
-    <!-- Palet Warna -->
-    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
-      <div class="bg-sage text-white rounded-lg p-3 text-sm font-semibold">sage</div>
-      <div class="bg-lavender text-gray-800 rounded-lg p-3 text-sm font-semibold">lavender</div>
-      <div class="bg-cream border border-gray-300 text-gray-800 rounded-lg p-3 text-sm font-semibold">cream</div>
-      <div class="bg-blush text-gray-800 rounded-lg p-3 text-sm font-semibold">blush</div>
-      <div class="bg-gold text-gray-800 rounded-lg p-3 text-sm font-semibold">gold</div>
-    </div>
+    <!-- HERO -->
+    <section class="relative min-h-[calc(100vh-80px)] flex items-center justify-center overflow-hidden px-6">
+      <div class="relative max-w-2xl text-center">
 
-    <!-- Tombol dengan animasi CSS murni + hover yang jelas -->
-    <div class="space-y-4">
-      <p class="text-sm text-gray-500">Tombol di bawah harus <strong>berdenyut halus</strong> (glow hijau menyebar).</p>
+        <span class="home-badge home-bubble home-bubble-sage inline-block text-xs uppercase tracking-widest px-4 py-2 rounded-full mb-6">
+          <span class="relative z-10">Ruang aman untukmu</span>
+        </span>
 
-      <button
-        class="btn-pulse bg-sage text-white font-semibold px-8 py-4 rounded-full
-               transition-all duration-200
-               hover:scale-105 hover:shadow-lg
-               active:scale-95"
-      >
-        Mulai Bercerita
-      </button>
-    </div>
+        <h1 class="hero-title text-4xl md:text-6xl font-bold text-gray-800 mb-6 leading-tight">
+          Tenang, kamu<br class="hidden md:block"> tidak sendiri.
+        </h1>
 
-    <!-- Diagnostik console -->
-    <div class="pt-6 border-t border-gray-200">
-      <p class="text-xs text-gray-400 mb-2">
-        Tekan <kbd class="bg-gray-200 px-1 rounded">F12</kbd> (atau klik kanan → Inspect) untuk membuka DevTools.
-      </p>
-      <button
-        onclick="console.log('✅ SAFE\'space: Console berfungsi. JavaScript berjalan.')"
-        class="text-sm text-sage underline"
-      >
-        Klik untuk tes Console
-      </button>
-    </div>
+        <p class="text-base md:text-lg text-gray-700 max-w-lg mx-auto mb-10 leading-relaxed">
+          SAFE'space menemani kamu memproses emosi dengan empati, tanpa menghakimi.
+        </p>
 
-  </div>
-  <!-- === FOOTER (shared) === -->
-<footer id="safespace-footer" class="mt-16 bg-white/60 backdrop-blur-sm border-t border-sage/20">
-  <div class="max-w-6xl mx-auto px-5 py-10">
-    <div class="flex flex-col items-center text-center gap-3">
-      <a href="index.html" class="flex items-center gap-2 font-bold text-gray-800">
-        <span class="w-8 h-8 rounded-full bg-gradient-to-br from-sage to-lavender flex items-center justify-center text-white text-sm">✿</span>
-        <span class="tracking-tight">SAFE'space</span>
-      </a>
-      <p class="text-sm text-gray-600 max-w-md leading-relaxed">
-        Ruang aman untuk Gen Z Muslim Indonesia. Tenang, kamu tidak sendiri.
-      </p>
-      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-1">
-        <a href="index.html"     class="footer-link">Beranda</a>
-        <span class="text-gray-300 select-none">·</span>
-        <a href="about.html"     class="footer-link">Tentang</a>
-        <span class="text-gray-300 select-none">·</span>
-        <a href="resources.html" class="footer-link">Bantuan</a>
-      </nav>
-    </div>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <a href="screening.html"
+             class="btn-pulse inline-block bg-sage text-white font-semibold px-8 py-4 rounded-full text-base hover:bg-sage/90 transition">
+            Mulai Bercerita
+          </a>
+          <a href="about.html"
+             class="home-bubble inline-block font-semibold px-8 py-4 rounded-full text-base text-gray-800">
+            <span class="relative z-10">Kenali SAFE'space</span>
+          </a>
+        </div>
 
-    <div class="mt-8 pt-6 border-t border-sage/15 text-center space-y-1">
-      <p class="text-xs text-gray-500">© 2026 SAFE'space · Dibuat dengan tenang 🌿</p>
-      <p class="text-xs text-gray-400">Bukan pengganti layanan kesehatan mental profesional.</p>
-    </div>
-  </div>
-</footer>
-<!-- === /FOOTER === -->
- <script src="js/shared.js" defer></script>
+        <p class="text-xs text-gray-600 mt-6">Gratis, privat, tanpa akun.</p>
+      </div>
+
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 scroll-hint home-scroll-hint">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9l6 6 6-6"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- VALUE PROPS -->
+    <section class="px-6 py-16 md:py-24">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Kenapa SAFE'space?</h2>
+          <p class="text-sm md:text-base text-gray-700 max-w-lg mx-auto">Tiga hal yang bikin SAFE'space berbeda.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="home-bubble home-bubble-sage rounded-3xl p-6">
+            <div class="relative z-10">
+              <div class="icon-bubble icon-bubble-sage mb-4">01</div>
+              <p class="font-bold text-gray-800 mb-2">Privat 100%</p>
+              <p class="text-sm text-gray-700 leading-relaxed">Semua jawabanmu tersimpan di perangkatmu sendiri. Tidak dikirim ke server mana pun.</p>
+            </div>
+          </div>
+
+          <div class="home-bubble home-bubble-lavender rounded-3xl p-6">
+            <div class="relative z-10">
+              <div class="icon-bubble icon-bubble-lavender mb-4">02</div>
+              <p class="font-bold text-gray-800 mb-2">Selaras Nilai</p>
+              <p class="text-sm text-gray-700 leading-relaxed">Kata-kata penenang yang selaras nilai Islam, tanpa menggurui, tanpa spiritual bypassing.</p>
+            </div>
+          </div>
+
+          <div class="home-bubble home-bubble-blush rounded-3xl p-6">
+            <div class="relative z-10">
+              <div class="icon-bubble icon-bubble-blush mb-4">03</div>
+              <p class="font-bold text-gray-800 mb-2">Tanpa Menghakimi</p>
+              <p class="text-sm text-gray-700 leading-relaxed">Di sini emosi divalidasi, bukan dihakimi. Kamu boleh pelan-pelan.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEPS -->
+    <section class="px-6 py-16 md:py-24">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Bagaimana caranya?</h2>
+          <p class="text-sm md:text-base text-gray-700 max-w-lg mx-auto">Tiga langkah sederhana.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="text-center">
+            <div class="icon-bubble icon-bubble-sage mx-auto mb-4" style="width:72px;height:72px;font-size:24px;">1</div>
+            <p class="font-bold text-gray-800 mb-1">Ceritakan harimu</p>
+            <p class="text-sm text-gray-700">Pilih mood dan apa yang memberatkan</p>
+          </div>
+          <div class="text-center">
+            <div class="icon-bubble icon-bubble-lavender mx-auto mb-4" style="width:72px;height:72px;font-size:24px;">2</div>
+            <p class="font-bold text-gray-800 mb-1">Dapat kata-kata</p>
+            <p class="text-sm text-gray-700">Kutipan yang selaras dengan kondisimu</p>
+          </div>
+          <div class="text-center">
+            <div class="icon-bubble icon-bubble-blush mx-auto mb-4" style="width:72px;height:72px;font-size:24px;">3</div>
+            <p class="font-bold text-gray-800 mb-1">Temukan bantuan</p>
+            <p class="text-sm text-gray-700">Kalau perlu, ada profesional yang siap</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="px-6 py-20 text-center">
+      <div class="max-w-2xl mx-auto">
+        <div class="home-bubble home-bubble-gold rounded-3xl p-10 md:p-14">
+          <div class="relative z-10">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Siap mulai?</h2>
+            <p class="text-base text-gray-700 mb-8 max-w-md mx-auto">Tidak perlu daftar. Tidak perlu akun. Cukup kamu.</p>
+            <a href="screening.html"
+               class="inline-block bg-gold text-gray-900 font-bold px-10 py-4 rounded-full text-base hover:bg-gold/90 transition shadow-lg shadow-gold/30">
+              Cek Perasaanmu
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="js/shared.js"></script>
 </body>
 </html>
