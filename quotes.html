@@ -3,89 +3,447 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kata-kata untukmu — SAFE'space</title>
+  <title>Kata-kata untukmu · SAFE'space</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="js/theme-init.js"></script>
+  <script src="js/theme-init.js"></script>
+
   <script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
-        fontFamily: { sans: ['Quicksand','system-ui','sans-serif'] },
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
+          fontFamily: { sans: ['Quicksand','system-ui','sans-serif'] },
+        },
       },
-    },
-  };
-</script>
+    };
+  </script>
+
+
 
   <style>
+    /* ===== Bubble base ===== */
+    .q-bubble {
+      position: relative;
+      background: rgba(255,255,255,.34);
+      backdrop-filter: blur(26px) saturate(220%) brightness(1.02);
+      -webkit-backdrop-filter: blur(26px) saturate(220%) brightness(1.02);
+      border: 1.5px solid rgba(255,255,255,.75);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.92),
+        inset 0 -4px 10px rgba(124,163,107,.12),
+        inset 3px 0 6px rgba(255,255,255,.45),
+        inset -3px 0 6px rgba(174,147,203,.1),
+        0 12px 32px rgba(124,163,107,.2),
+        0 4px 12px rgba(55,65,81,.06);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1);
+    }
+    .q-bubble::before {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.35) 30%, transparent 60%);
+      pointer-events:none;
+    }
+    .q-bubble::after {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(circle at 18% 22%, rgba(255,255,255,.55) 0%, transparent 18%);
+      pointer-events:none;
+    }
+
+    /* ===== Mode toggle ===== */
+    .mode-toggle {
+      display: inline-flex;
+      padding: 5px;
+      border-radius: 999px;
+      position: relative;
+      background: rgba(255,255,255,.34);
+      backdrop-filter: blur(24px) saturate(200%);
+      -webkit-backdrop-filter: blur(24px) saturate(200%);
+      border: 1.5px solid rgba(255,255,255,.78);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.9),
+        inset 0 -3px 6px rgba(124,163,107,.12),
+        0 8px 24px rgba(124,163,107,.2);
+    }
+    .mode-btn {
+      position: relative;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #4b5563;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      z-index: 1;
+      transition: color .28s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .mode-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
+    .mode-btn.active { color: #fff; }
+    .mode-btn:active { transform: scale(.96); }
+    .mode-indicator {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(124,163,107,.88) 0%, rgba(107,143,92,.82) 100%);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.55),
+        inset 0 -3px 6px rgba(0,0,0,.15),
+        0 4px 14px rgba(124,163,107,.45);
+      transition: left .42s cubic-bezier(.34,1.56,.64,1), width .42s cubic-bezier(.34,1.56,.64,1), opacity .2s ease;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .mode-indicator.ready { opacity: 1; }
+    @media(max-width: 400px) {
+      .mode-btn { padding: 8px 12px; font-size: 11.5px; gap: 5px; }
+      .mode-btn svg { width: 13px; height: 13px; }
+    }
+
+    /* ===== Quote cards ===== */
+    .quote-card {
+      position: relative;
+      background: rgba(255,255,255,.4);
+      backdrop-filter: blur(26px) saturate(220%) brightness(1.02);
+      -webkit-backdrop-filter: blur(26px) saturate(220%) brightness(1.02);
+      border: 1.5px solid rgba(255,255,255,.78);
+      border-radius: 26px;
+      padding: 26px 24px 22px;
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.92),
+        inset 0 -4px 10px rgba(124,163,107,.12),
+        0 12px 32px rgba(124,163,107,.22),
+        0 4px 12px rgba(55,65,81,.06);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+      animation: cardIn .55s cubic-bezier(.16,1,.3,1) backwards;
+      overflow: hidden;
+    }
+    .quote-card::before {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.3) 30%, transparent 60%);
+      pointer-events:none;
+    }
+    .quote-card::after {
+      content:'';position:absolute;top:0;left:0;right:0;height:4px;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      opacity: .85;
+    }
+    .quote-card:hover {
+      transform: translateY(-5px) scale(1.01);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.92),
+        inset 0 -4px 10px rgba(124,163,107,.14),
+        0 20px 44px rgba(124,163,107,.3),
+        0 6px 14px rgba(55,65,81,.08);
+    }
+    .quote-card:active {
+      transform: translateY(-1px) scale(.985);
+      transition: transform .1s ease;
+    }
+    .quote-card.exiting {
+      animation: cardOut .22s ease forwards;
+    }
+    @keyframes cardOut {
+      to { opacity: 0; transform: translateY(8px) scale(.97); }
+    }
+
+    #cards-grid .quote-card:nth-child(4n+1){ --accent-a:#8DBA7A; --accent-b:#6B9159; }
+    #cards-grid .quote-card:nth-child(4n+2){ --accent-a:#C2A8DB; --accent-b:#9579B2; }
+    #cards-grid .quote-card:nth-child(4n+3){ --accent-a:#E5B2B2; --accent-b:#C28585; }
+    #cards-grid .quote-card:nth-child(4n+4){ --accent-a:#D6B078; --accent-b:#B08A4B; }
+
+    .quote-text {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #1f2937;
+      font-weight: 500;
+      position: relative;
+      z-index: 1;
+    }
+    .quote-mark {
+      font-family: Georgia, serif;
+      font-size: 42px;
+      line-height: 1;
+      color: var(--accent-b);
+      opacity: .55;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 4px;
+    }
+    .quote-author {
+      font-size: 13px;
+      font-weight: 700;
+      color: #3f5940;
+      margin-top: 14px;
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quote-author::before {
+      content: '';
+      width: 20px;
+      height: 2px;
+      background: var(--accent-b);
+      border-radius: 2px;
+      opacity: .7;
+    }
+
+    /* ===== Skeleton ===== */
+    .skeleton-card {
+      position: relative;
+      background: rgba(255,255,255,.4);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255,255,255,.7);
+      border-radius: 26px;
+      padding: 26px 24px 22px;
+      box-shadow: 0 12px 32px rgba(124,163,107,.15);
+      overflow: hidden;
+    }
     @keyframes shimmer {
       0%   { background-position: -600px 0; }
-      100% { background-position:  600px 0; }
+      100% { background-position: 600px 0; }
     }
     .skeleton {
-      background: linear-gradient(90deg, #EEEAE0 0%, #F8F5EE 50%, #EEEAE0 100%);
+      background: linear-gradient(90deg,
+        rgba(124,163,107,.12) 0%,
+        rgba(174,147,203,.22) 50%,
+        rgba(124,163,107,.12) 100%);
       background-size: 1200px 100%;
       animation: shimmer 1.6s linear infinite;
       border-radius: 8px;
     }
-    .skeleton-card { background-color:#fff; border-radius:24px; padding:24px; box-shadow: 0 4px 20px rgba(0,0,0,.04); }
 
-    .quote-card {
-      background-color:#fff; border-radius:24px; padding:24px;
-      box-shadow: 0 4px 20px rgba(0,0,0,.04);
-      transition: transform 300ms ease, box-shadow 300ms ease;
-      animation: cardIn 500ms ease-out backwards;
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(14px) scale(.97); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .quote-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(168,187,162,.28); }
-    @keyframes cardIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
 
+    /* Emergency pulse */
     @keyframes softPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(232,196,196,.6); }
-      50%      { box-shadow: 0 0 0 14px rgba(232,196,196,0); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(232,196,196,.6), 0 10px 24px rgba(232,196,196,.3); }
+      50%      { box-shadow: 0 0 0 14px rgba(232,196,196,0), 0 10px 24px rgba(232,196,196,.3); }
     }
-    .btn-emergency { animation: softPulse 2.2s ease-in-out infinite; transition: background-color 300ms ease, transform 300ms ease; }
-    .btn-emergency:hover { background-color:#d9a8a8; transform: translateY(-2px); }
+    .btn-emergency {
+      animation: softPulse 2.2s ease-in-out infinite;
+      transition: background-color .3s ease, transform .3s ease;
+    }
+    .btn-emergency:hover { background-color: #d9a8a8; transform: translateY(-2px); }
+    .btn-emergency:active { transform: scale(.95); transition: transform .1s ease; }
 
-    .btn-help { transition: all 300ms ease; }
-    .btn-help:hover { background-color:#97a891; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(168,187,162,.45); }
+    .q-badge { color: #3f5940; font-weight: 700; }
+    .screening-hint { color: #6b7280; font-weight: 500; }
+    .screening-hint a { color: #6B9159; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .screening-hint a:hover { color: #3f5940; }
+
+    /* ===== Night mode overrides ===== */
+    html.theme-night .q-bubble {
+      background: rgba(40,36,55,.6);
+      border-color: rgba(255,255,255,.15);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.15),
+        inset 0 -4px 10px rgba(0,0,0,.35),
+        0 12px 32px rgba(0,0,0,.4),
+        0 4px 12px rgba(0,0,0,.25);
+    }
+    html.theme-night .q-bubble::before {
+      background: radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.3) 0%, rgba(255,255,255,.08) 30%, transparent 60%);
+    }
+    html.theme-night .q-bubble::after {
+      background: radial-gradient(circle at 18% 22%, rgba(255,255,255,.15) 0%, transparent 18%);
+    }
+    html.theme-night .quote-card,
+    html.theme-night .skeleton-card {
+      background: rgba(40,36,55,.65);
+      border-color: rgba(255,255,255,.15);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.15),
+        inset 0 -4px 10px rgba(0,0,0,.35),
+        0 12px 32px rgba(0,0,0,.4),
+        0 4px 12px rgba(0,0,0,.25);
+    }
+    html.theme-night .quote-card::before {
+      background: radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 30%, transparent 60%);
+    }
+    html.theme-night .quote-text { color: #ece5d5; }
+    html.theme-night .quote-author { color: #b8dfa0; }
+    html.theme-night .quote-mark { opacity: .7; }
+    html.theme-night .skeleton {
+      background: linear-gradient(90deg,
+        rgba(100,160,80,.15) 0%,
+        rgba(150,120,200,.25) 50%,
+        rgba(100,160,80,.15) 100%);
+      background-size: 1200px 100%;
+    }
+    html.theme-night .q-badge { color: #b8dfa0; }
+    html.theme-night .screening-hint { color: #a8a29a; }
+    html.theme-night .screening-hint a { color: #b8dfa0; }
+
+    /* Mode toggle night */
+    html.theme-night .mode-toggle {
+      background: rgba(40,36,55,.62);
+      border-color: rgba(255,255,255,.15);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.15),
+        inset 0 -3px 6px rgba(0,0,0,.35),
+        0 8px 24px rgba(0,0,0,.4);
+    }
+    html.theme-night .mode-btn { color: #a8a29a; }
+    html.theme-night .mode-btn.active { color: #fff; }
 
     @media (prefers-reduced-motion: reduce) {
-      .skeleton, .quote-card, .btn-emergency { animation: none !important; }
+      .quote-card, .skeleton, .btn-emergency, .mode-indicator { animation: none !important; }
+      .quote-card.exiting { animation-duration: .01s !important; }
     }
+    /* =========================================
+   LARGE QUOTE — SINGLE COLUMN LAYOUT
+========================================= */
+
+/* Satu kartu dalam satu baris */
+#cards-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 32px;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Kartu quote besar */
+#cards-grid .quote-card {
+  min-height: 300px;
+  padding: 48px 72px;
+  border-radius: 32px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tanda kutip */
+#cards-grid .quote-mark {
+  font-size: 64px;
+  margin-bottom: 8px;
+}
+
+/* Teks utama */
+#cards-grid .quote-text {
+  font-size: clamp(23px, 2.5vw, 32px);
+  line-height: 1.7;
+  font-weight: 600;
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto;
+}
+
+/* Penulis */
+#cards-grid .quote-author {
+  justify-content: center;
+  font-size: 15px;
+  margin-top: 28px;
+}
+
+/* Skeleton loading */
+#cards-grid .skeleton-card {
+  min-height: 220px;
+  padding: 40px;
+  border-radius: 32px;
+}
+
+/* Tampilan HP */
+@media (max-width: 640px) {
+  #cards-grid {
+    gap: 22px;
+  }
+
+  #cards-grid .quote-card {
+    min-height: 240px;
+    padding: 36px 24px;
+    border-radius: 26px;
+  }
+
+  #cards-grid .quote-mark {
+    font-size: 48px;
+  }
+
+  #cards-grid .quote-text {
+    font-size: 22px;
+    line-height: 1.6;
+  }
+
+  #cards-grid .quote-author {
+    font-size: 13px;
+    margin-top: 22px;
+  }
+}
   </style>
+
 </head>
 
-<body class="font-sans bg-cream text-gray-700 min-h-screen flex flex-col">
+<body class="font-sans text-gray-800 min-h-screen flex flex-col">
 
-<div id="island" class="island" data-island-text="Kata-kata ini untukmu, bukan untuk menghakimi."></div>
+  <div id="island" class="island" data-island-text="Kata-kata ini untukmu, bukan untuk menghakimi."></div>
 
   <main class="flex-1 px-6 md:px-10 pb-16 pt-10">
-    <div class="max-w-3xl mx-auto">
+    <div class="max-w-5xl mx-auto">
 
-      <section id="emergency" class="hidden mb-8 bg-blush/30 border border-blush rounded-3xl p-5 md:p-6">
-        <p class="font-semibold text-gray-800 mb-1"> Kalau kamu merasa kewalahan, jangan hadapi sendiri.</p>
-        <p class="text-sm text-gray-600 mb-4">Kata-kata bisa menenangkan, tapi kadang kita butuh ditemani manusia juga.</p>
-        <a href="resources.html" class="btn-emergency inline-block bg-blush text-gray-800 font-semibold px-6 py-3 rounded-full text-sm">
-          Hubungi bantuan profesional →
-        </a>
+      <!-- EMERGENCY -->
+      <section id="emergency" class="hidden mb-8 rounded-3xl p-5 md:p-6 q-bubble" style="background: linear-gradient(180deg, rgba(218,156,156,.35) 0%, rgba(255,255,255,.28) 100%); border-color: rgba(218,156,156,.5);">
+        <div class="relative z-10">
+          <p class="font-bold text-gray-800 mb-1">Kalau kamu merasa kewalahan, jangan hadapi sendiri.</p>
+          <p class="text-sm text-gray-700 mb-4">Kata-kata bisa menenangkan, tapi kadang kita butuh ditemani manusia juga.</p>
+          <a href="resources.html" class="btn-emergency inline-block bg-blush text-gray-900 font-semibold px-6 py-3 rounded-full text-sm">
+            Hubungi bantuan profesional →
+          </a>
+        </div>
       </section>
 
+      <!-- MODE TOGGLE -->
+      <div class="flex justify-center mb-7">
+        <div class="mode-toggle" id="mode-toggle" role="tablist" aria-label="Mode kata-kata">
+          <span class="mode-indicator" id="mode-indicator" aria-hidden="true"></span>
+          <button class="mode-btn" id="mode-relate" type="button" role="tab" aria-selected="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+            <span>Sesuai Perasaanmu</span>
+          </button>
+          <button class="mode-btn" id="mode-inspire" type="button" role="tab" aria-selected="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Cari Inspirasi</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- HEADER -->
       <header class="text-center mb-10">
-        <p class="text-xs font-semibold text-sage uppercase tracking-widest mb-2">Untukmu, hari ini</p>
         <h1 id="category-title" class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Untuk yang lelah</h1>
-        <p id="mood-echo" class="text-sm text-gray-500"></p>
+        <p id="mood-echo" class="text-sm text-gray-700"></p>
       </header>
 
+      <!-- CARDS -->
       <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
+      <!-- BOTTOM CTA -->
       <section class="mt-14 text-center">
-        <p class="text-gray-600 mb-4">Butuh bicara dengan seseorang?</p>
-        <a href="resources.html" class="btn-help inline-block bg-sage text-white font-semibold px-8 py-3 rounded-full text-base">
-          Butuh bantuan lebih? →
+        <p class="text-gray-700 mb-4">Butuh bicara dengan seseorang?</p>
+        <a href="resources.html" class="q-bubble inline-block font-semibold px-8 py-3 rounded-full text-base text-gray-800">
+          <span class="relative z-10">Butuh bantuan lebih? →</span>
         </a>
       </section>
 

@@ -3,130 +3,432 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Butuh bantuan? — SAFE'space</title>
+  <title>Butuh bantuan? · SAFE'space</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="js/theme-init.js"></script>
+  <script src="js/theme-init.js"></script>
+
   <script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
-        fontFamily: { sans: ['Quicksand','system-ui','sans-serif'] },
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
+          fontFamily: { sans: ['Quicksand','system-ui','sans-serif'] },
+        },
       },
-    },
-  };
-</script>
+    };
+  </script>
 
   <style>
-    .contact-card { background:#fff; border-radius:24px; padding:20px; box-shadow: 0 4px 20px rgba(0,0,0,.04); transition: transform 300ms ease, box-shadow 300ms ease; }
-    .contact-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(232,196,196,.4); }
+    /* ===== Header badge ===== */
+    .res-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #3f5940;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.3) 30%, transparent 60%),
+        linear-gradient(180deg, rgba(218,156,156,.32) 0%, rgba(255,255,255,.28) 100%);
+      border: 1.5px solid rgba(255,255,255,.72);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.9),
+        0 8px 20px rgba(218,156,156,.22);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+    }
 
-    details > summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:12px; padding:20px 24px; font-weight:600; color:#1F2937; transition: background-color 300ms ease; }
-    details > summary::-webkit-details-marker { display:none; }
-    details > summary::after { content:'+'; font-size:24px; font-weight:400; color:#A8BBA2; transition: transform 300ms ease; line-height:1; }
-    details[open] > summary::after { transform: rotate(45deg); color:#D4AF7A; }
-    details > summary:hover { background-color: rgba(245,241,232,.6); }
-    details[open] > div { animation: revealIn 400ms ease-out; }
-    @keyframes revealIn { from { opacity:0; transform: translateY(-6px); } to { opacity:1; transform: translateY(0); } }
+    /* ===== Section icon ===== */
+    .sec-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      color: #fff;
+      box-shadow:
+        inset 0 1.5px 3px rgba(255,255,255,.55),
+        inset 0 -1.5px 3px rgba(0,0,0,.12),
+        0 4px 10px rgba(0,0,0,.12);
+    }
+    .sec-icon svg { width: 16px; height: 16px; }
+    .sec-icon-blush   { background: linear-gradient(135deg, #E5B2B2 0%, #C28585 100%); }
+    .sec-icon-lavender{ background: linear-gradient(135deg, #C2A8DB 0%, #9579B2 100%); }
+    .sec-icon-sage    { background: linear-gradient(135deg, #8DBA7A 0%, #6B9159 100%); }
 
-    .btn-call { background-color:#E8C4C4; color:#1F2937; font-weight:600; padding:12px 20px; border-radius:999px; text-align:center; display:inline-block; transition: all 300ms ease; }
-    .btn-call:hover { background-color:#d9a8a8; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(232,196,196,.5); }
-    .btn-call:active { transform: translateY(0) scale(.97); }
+    /* ===== Contact card (bubble) ===== */
+    .contact-card {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 8%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.25) 32%, transparent 62%),
+        rgba(255,255,255,.38);
+      backdrop-filter: blur(24px) saturate(210%);
+      -webkit-backdrop-filter: blur(24px) saturate(210%);
+      border: 1.5px solid rgba(255,255,255,.72);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.9),
+        inset 0 -4px 10px rgba(124,163,107,.1),
+        0 12px 28px rgba(124,163,107,.18),
+        0 4px 10px rgba(55,65,81,.06);
+      transition: transform .35s cubic-bezier(.34,1.56,.64,1), box-shadow .35s ease;
+      overflow: hidden;
+    }
+    .contact-card::before {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.3) 30%, transparent 60%);
+      pointer-events:none;
+    }
+    .contact-card > * { position: relative; z-index: 1; }
+    .contact-card:hover {
+      transform: translateY(-4px) scale(1.01);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.9),
+        inset 0 -4px 10px rgba(124,163,107,.14),
+        0 18px 40px rgba(124,163,107,.28),
+        0 4px 12px rgba(55,65,81,.08);
+    }
+    .contact-card:active {
+      transform: translateY(-1px) scale(.985);
+      transition: transform .1s ease;
+    }
+
+    /* Tinted variants */
+    .contact-card-blush {
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 8%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.25) 32%, transparent 62%),
+        linear-gradient(180deg, rgba(218,156,156,.32) 0%, rgba(255,255,255,.3) 100%);
+    }
+
+    /* ===== Call button ===== */
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #E5B2B2 0%, #C28585 100%);
+      color: #3f1f1f;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 999px;
+      text-align: center;
+      width: 100%;
+      font-size: 14px;
+      border: 1.5px solid rgba(255,255,255,.5);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.55),
+        inset 0 -3px 6px rgba(0,0,0,.12),
+        0 8px 20px rgba(218,156,156,.4);
+      transition: all .3s cubic-bezier(.34,1.56,.64,1);
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+    }
+    .btn-call::before {
+      content:'';position:absolute;inset:0;border-radius:inherit;
+      background:radial-gradient(ellipse 60% 50% at 50% 5%, rgba(255,255,255,.45) 0%, rgba(255,255,255,.1) 30%, transparent 60%);
+      pointer-events:none;
+    }
+    .btn-call:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.55),
+        inset 0 -3px 6px rgba(0,0,0,.12),
+        0 14px 30px rgba(218,156,156,.5);
+    }
+    .btn-call:active {
+      transform: scale(.96);
+      transition: transform .1s ease;
+    }
+
+    /* ===== Note bubble ===== */
+    .note-bubble {
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.3) 30%, transparent 60%),
+        linear-gradient(180deg, rgba(174,147,203,.28) 0%, rgba(255,255,255,.28) 100%);
+      backdrop-filter: blur(20px) saturate(200%);
+      -webkit-backdrop-filter: blur(20px) saturate(200%);
+      border: 1.5px solid rgba(255,255,255,.68);
+      border-radius: 20px;
+      padding: 16px 20px;
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.88),
+        0 8px 20px rgba(174,147,203,.2);
+    }
+
+    /* ===== Accordion (bubble) ===== */
+    details.accordion {
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 8%, rgba(255,255,255,.85) 0%, rgba(255,255,255,.22) 32%, transparent 62%),
+        rgba(255,255,255,.36);
+      backdrop-filter: blur(24px) saturate(210%);
+      -webkit-backdrop-filter: blur(24px) saturate(210%);
+      border: 1.5px solid rgba(255,255,255,.72);
+      border-radius: 22px;
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.9),
+        inset 0 -4px 10px rgba(124,163,107,.08),
+        0 10px 24px rgba(124,163,107,.16);
+      overflow: hidden;
+      transition: box-shadow .35s ease;
+    }
+    details.accordion[open] {
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.9),
+        inset 0 -4px 10px rgba(124,163,107,.12),
+        0 16px 34px rgba(124,163,107,.24);
+    }
+    details.accordion > summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 20px 24px;
+      font-weight: 700;
+      color: #1f2937;
+      font-size: 15px;
+      transition: background-color .3s ease;
+      position: relative;
+    }
+    details.accordion > summary::-webkit-details-marker { display: none; }
+    details.accordion > summary::after {
+      content: '+';
+      font-size: 24px;
+      font-weight: 400;
+      color: #6B9159;
+      transition: transform .3s ease, color .3s ease;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    details.accordion[open] > summary::after {
+      transform: rotate(45deg);
+      color: #C79A58;
+    }
+    details.accordion > summary:hover { background-color: rgba(124,163,107,.08); }
+    details.accordion[open] > div {
+      animation: revealIn .4s ease-out;
+    }
+    @keyframes revealIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== CTA section ===== */
+    .cta-bubble {
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.3) 30%, transparent 60%),
+        linear-gradient(180deg, rgba(174,147,203,.32) 0%, rgba(255,255,255,.28) 100%);
+      backdrop-filter: blur(24px) saturate(210%);
+      -webkit-backdrop-filter: blur(24px) saturate(210%);
+      border: 1.5px solid rgba(255,255,255,.72);
+      border-radius: 26px;
+      padding: 28px 24px;
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.9),
+        0 14px 32px rgba(174,147,203,.24);
+    }
+
+    .btn-disabled {
+      display: inline-block;
+      background: rgba(156,163,175,.4);
+      color: #4b5563;
+      font-weight: 700;
+      padding: 16px 32px;
+      border-radius: 999px;
+      font-size: 15px;
+      cursor: not-allowed;
+      border: 1.5px solid rgba(255,255,255,.5);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,.6);
+    }
+
+    .res-text-link {
+      color: #6B9159;
+      font-weight: 700;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .res-text-link:hover { color: #3f5940; }
+
+    /* ===== Night mode ===== */
+    html.theme-night .res-badge {
+      color: #e5b2b2;
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.28) 0%, rgba(255,255,255,.06) 30%, transparent 60%),
+        linear-gradient(180deg, rgba(200,120,140,.3) 0%, rgba(40,36,55,.4) 100%);
+      border-color: rgba(255,255,255,.15);
+      box-shadow:
+        inset 0 2px 4px rgba(255,255,255,.15),
+        0 8px 20px rgba(0,0,0,.35);
+    }
+    html.theme-night .contact-card,
+    html.theme-night details.accordion {
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 8%, rgba(255,255,255,.25) 0%, rgba(255,255,255,.05) 32%, transparent 62%),
+        rgba(40,36,55,.55);
+      border-color: rgba(255,255,255,.15);
+      box-shadow:
+        inset 0 3px 6px rgba(255,255,255,.15),
+        inset 0 -4px 10px rgba(0,0,0,.3),
+        0 12px 28px rgba(0,0,0,.35);
+    }
+    html.theme-night .contact-card-blush {
+      background:
+        radial-gradient(ellipse 65% 50% at 50% 8%, rgba(255,255,255,.25) 0%, rgba(255,255,255,.05) 32%, transparent 62%),
+        linear-gradient(180deg, rgba(200,120,140,.28) 0%, rgba(40,36,55,.4) 100%);
+    }
+    html.theme-night details.accordion > summary { color: #ece5d5; }
+    html.theme-night details.accordion > summary::after { color: #8FBC78; }
+    html.theme-night details.accordion[open] > summary::after { color: #D6B078; }
+    html.theme-night .note-bubble {
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.25) 0%, rgba(255,255,255,.05) 30%, transparent 60%),
+        linear-gradient(180deg, rgba(150,120,200,.25) 0%, rgba(40,36,55,.4) 100%);
+      border-color: rgba(255,255,255,.15);
+    }
+    html.theme-night .cta-bubble {
+      background:
+        radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.25) 0%, rgba(255,255,255,.05) 30%, transparent 60%),
+        linear-gradient(180deg, rgba(150,120,200,.28) 0%, rgba(40,36,55,.4) 100%);
+      border-color: rgba(255,255,255,.15);
+    }
+    html.theme-night .res-text-link { color: #b8dfa0; }
+    html.theme-night .res-text-link:hover { color: #d4f0bc; }
+    html.theme-night .btn-disabled {
+      background: rgba(255,255,255,.08);
+      color: #88827a;
+    }
 
     @media (prefers-reduced-motion: reduce) {
-      .contact-card, .btn-call, details[open] > div { animation: none !important; transition: none !important; }
+      .contact-card, .btn-call, details.accordion[open] > div { animation: none !important; transition: none !important; }
     }
   </style>
 </head>
 
-<body class="font-sans bg-cream text-gray-700 min-h-screen flex flex-col">
+<body class="font-sans text-gray-800 min-h-screen flex flex-col">
 
-<div id="island" class="island" data-island-text="Memilih minta tolong itu berani."></div>
+  <div id="island" class="island" data-island-text="Memilih minta tolong itu berani."></div>
 
   <main class="flex-1 px-6 md:px-10 pb-16 pt-10">
     <div class="max-w-3xl mx-auto">
 
       <header class="text-center mb-10">
-        <p class="text-xs font-semibold text-sage uppercase tracking-widest mb-2">Kamu tidak sendiri</p>
-        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Kamu tidak harus menghadapi ini sendiri.</h1>
-        <p class="text-sm md:text-base text-gray-500 max-w-md mx-auto leading-relaxed">
-          Kata-kata bisa menenangkan. Tapi kalau rasanya terlalu berat, ada manusia yang siap mendengarkanmu — tanpa menghakimi.
+        <span class="res-badge">Kamu tidak sendiri</span>
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-800 mb-3 mt-4">Kamu tidak harus menghadapi ini sendiri.</h1>
+        <p class="text-sm md:text-base text-gray-700 max-w-md mx-auto leading-relaxed">
+          Kata-kata bisa menenangkan. Tapi kalau rasanya terlalu berat, ada manusia yang siap mendengarkanmu tanpa menghakimi.
         </p>
       </header>
 
+      <!-- SECTION 1: Kontak Darurat -->
       <section class="mb-12">
-        <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-1 flex items-center gap-2"><span>💗</span> Butuh bantuan sekarang?</h2>
-        <p class="text-sm text-gray-500 mb-5">Layanan ini gratis, rahasia, dan siap mendengarkan kapan pun.</p>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="sec-icon sec-icon-blush">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+            </svg>
+          </span>
+          <h2 class="text-lg md:text-xl font-bold text-gray-800">Butuh bantuan sekarang?</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-5 ml-11">Layanan ini gratis, rahasia, dan siap mendengarkan kapan pun.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="contact-card">
-            <p class="text-xs font-semibold text-blush uppercase tracking-wider mb-1">Lisa</p>
-            <p class="font-semibold text-gray-800 mb-1">Layanan Sayang Siap Arah</p>
-            <p class="text-sm text-gray-500 mb-4">Pendampingan emosional 24 jam</p>
-            <a href="tel:119" class="btn-call w-full text-sm">📞 119 ext 7</a>
+          <div class="contact-card contact-card-blush">
+            <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#a85a5a;">Lisa</p>
+            <p class="font-bold text-gray-800 mb-1">Layanan Sayang Siap Arah</p>
+            <p class="text-sm text-gray-600 mb-4">Pendampingan emosional 24 jam</p>
+            <a href="tel:119" class="btn-call">119 ext 7</a>
           </div>
-          <div class="contact-card">
-            <p class="text-xs font-semibold text-blush uppercase tracking-wider mb-1">Into Light</p>
-            <p class="font-semibold text-gray-800 mb-1">Into</p>
-            <p class="text-sm text-gray-500 mb-4">Konseling psikologi & dukungan</p>
-            <a href="tel:0217256526" class="btn-call w-full text-sm">📞 021-7256526</a>
+
+          <div class="contact-card contact-card-blush">
+            <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#a85a5a;">Into Light</p>
+            <p class="font-bold text-gray-800 mb-1">Into</p>
+            <p class="text-sm text-gray-600 mb-4">Konseling psikologi &amp; dukungan</p>
+            <a href="tel:0217256526" class="btn-call">021-7256526</a>
           </div>
-          <div class="contact-card">
-            <p class="text-xs font-semibold text-blush uppercase tracking-wider mb-1">Kemenkes</p>
-            <p class="font-semibold text-gray-800 mb-1">Halo Kemenkes</p>
-            <p class="text-sm text-gray-500 mb-4">Layanan informasi kesehatan jiwa</p>
-            <a href="tel:1500567" class="btn-call w-full text-sm">📞 1500-567</a>
+
+          <div class="contact-card contact-card-blush">
+            <p class="text-xs font-bold uppercase tracking-wider mb-1" style="color:#a85a5a;">Kemenkes</p>
+            <p class="font-bold text-gray-800 mb-1">Halo Kemenkes</p>
+            <p class="text-sm text-gray-600 mb-4">Layanan informasi kesehatan jiwa</p>
+            <a href="tel:1500567" class="btn-call">1500-567</a>
           </div>
         </div>
 
-        <div class="mt-5 bg-lavender/30 border border-lavender rounded-2xl p-4">
-          <p class="text-xs md:text-sm text-gray-600 leading-relaxed">
-            <span class="font-semibold">Kalau ada pikiran menyakiti diri sendiri</span>, segera hubungi <span class="font-semibold">119</span> atau orang yang kamu percaya sekarang juga. Kamu berharga, dan pertolongan itu nyata.
+        <div class="note-bubble mt-5">
+          <p class="text-sm text-gray-800 leading-relaxed">
+            <strong>Kalau ada pikiran menyakiti diri sendiri</strong>, segera hubungi <strong>119</strong> atau orang yang kamu percaya sekarang juga. Kamu berharga, dan pertolongan itu nyata.
           </p>
         </div>
       </section>
 
+      <!-- SECTION 2: Layanan Profesional -->
       <section class="mb-12">
-        <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-1 flex items-center gap-2"><span>🩺</span> Layanan profesional</h2>
-        <p class="text-sm text-gray-500 mb-5">Kalau kamu siap bicara dengan tenaga profesional, ini beberapa pintu masuknya.</p>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="sec-icon sec-icon-lavender">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2v6M9 5h6M5 12a7 7 0 1 0 14 0v-2M5 10H3M21 10h-2"/>
+            </svg>
+          </span>
+          <h2 class="text-lg md:text-xl font-bold text-gray-800">Layanan profesional</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-5 ml-11">Kalau kamu siap bicara dengan tenaga profesional, ini beberapa pintu masuknya.</p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="contact-card">
-            <p class="font-semibold text-gray-800 mb-1"> Psikolog Kampus</p>
-            <p class="text-sm text-gray-500 leading-relaxed">
+            <p class="font-bold text-gray-800 mb-2">Psikolog Kampus</p>
+            <p class="text-sm text-gray-600 leading-relaxed">
               Hampir semua kampus punya <strong>Biro Konseling / Unit Layanan Psikologi</strong>. Cari di situs kampusmu, biasanya di bawah bagian "Kemahasiswaan". <strong>Biasanya gratis untuk mahasiswa aktif.</strong>
             </p>
           </div>
+
           <div class="contact-card">
-            <p class="font-semibold text-gray-800 mb-1"> Riliv</p>
-            <p class="text-sm text-gray-500 leading-relaxed mb-3">Aplikasi konseling online dengan psikolog berlisensi. Bisa chat atau video call.</p>
-            <a href="https://riliv.co" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sage hover:text-gold transition-colors">Kunjungi riliv.co →</a>
+            <p class="font-bold text-gray-800 mb-2">Riliv</p>
+            <p class="text-sm text-gray-600 leading-relaxed mb-3">Aplikasi konseling online dengan psikolog berlisensi. Bisa chat atau video call.</p>
+            <a href="https://riliv.co" target="_blank" rel="noopener noreferrer" class="res-text-link text-sm">Kunjungi riliv.co →</a>
           </div>
+
           <div class="contact-card">
-            <p class="font-semibold text-gray-800 mb-1"> Halodoc</p>
-            <p class="text-sm text-gray-500 leading-relaxed mb-3">Konsultasi dokter dan psikolog online, terintegrasi dengan asuransi & resep.</p>
-            <a href="https://halodoc.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sage hover:text-gold transition-colors">Kunjungi halodoc.com →</a>
+            <p class="font-bold text-gray-800 mb-2">Halodoc</p>
+            <p class="text-sm text-gray-600 leading-relaxed mb-3">Konsultasi dokter dan psikolog online, terintegrasi dengan asuransi &amp; resep.</p>
+            <a href="https://halodoc.com" target="_blank" rel="noopener noreferrer" class="res-text-link text-sm">Kunjungi halodoc.com →</a>
           </div>
+
           <div class="contact-card">
-            <p class="font-semibold text-gray-800 mb-1"> Alodokter</p>
-            <p class="text-sm text-gray-500 leading-relaxed mb-3">Platform kesehatan dengan fitur chat dokter dan artikel kesehatan mental.</p>
-            <a href="https://alodokter.com" target="_blank" rel="noopener noreferrer" class="text-sm font-semibold text-sage hover:text-gold transition-colors">Kunjungi alodokter.com →</a>
+            <p class="font-bold text-gray-800 mb-2">Alodokter</p>
+            <p class="text-sm text-gray-600 leading-relaxed mb-3">Platform kesehatan dengan fitur chat dokter dan artikel kesehatan mental.</p>
+            <a href="https://alodokter.com" target="_blank" rel="noopener noreferrer" class="res-text-link text-sm">Kunjungi alodokter.com →</a>
           </div>
         </div>
       </section>
 
+      <!-- SECTION 3: Psikoedukasi -->
       <section class="mb-12">
-        <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-1 flex items-center gap-2"><span>📖</span> Baca 1 menit</h2>
-        <p class="text-sm text-gray-500 mb-5">Tiga hal yang sering ditanyakan tapi jarang dijelaskan dengan tenang.</p>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="sec-icon sec-icon-sage">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </span>
+          <h2 class="text-lg md:text-xl font-bold text-gray-800">Baca 1 menit</h2>
+        </div>
+        <p class="text-sm text-gray-600 mb-5 ml-11">Tiga hal yang sering ditanyakan tapi jarang dijelaskan dengan tenang.</p>
 
         <div class="space-y-3">
-          <details class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <details class="accordion">
             <summary>Kapan sebaiknya ke psikolog?</summary>
-            <div class="px-6 pb-6 text-sm md:text-base text-gray-600 leading-relaxed space-y-3">
+            <div class="px-6 pb-6 text-sm md:text-base text-gray-700 leading-relaxed space-y-3">
               <p>Tidak harus menunggu "parah" dulu. Pertimbangkan ke psikolog kalau:</p>
               <ul class="list-disc list-inside space-y-1.5 ml-2">
                 <li>Perasaan berat sudah berlangsung <strong>lebih dari 2 minggu</strong></li>
@@ -134,29 +436,29 @@ colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', 
                 <li>Kamu merasa <strong>tidak bisa mengatasinya sendiri</strong> lagi</li>
                 <li>Ada pikiran menyakiti diri sendiri</li>
               </ul>
-              <p class="italic text-gray-500">Ke psikolog bukan tanda lemah. Itu tanda kamu memilih untuk pulih.</p>
+              <p class="italic text-gray-600">Ke psikolog bukan tanda lemah. Itu tanda kamu memilih untuk pulih.</p>
             </div>
           </details>
 
-          <details class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <details class="accordion">
             <summary>Bedanya sedih biasa dan depresi?</summary>
-            <div class="px-6 pb-6 text-sm md:text-base text-gray-600 leading-relaxed space-y-3">
-              <p><strong>Sedih biasa</strong> punya pemicu jelas, mereda seiring waktu, dan masih bisa kamu "rasakan" — kamu tahu kamu sedang sedih.</p>
+            <div class="px-6 pb-6 text-sm md:text-base text-gray-700 leading-relaxed space-y-3">
+              <p><strong>Sedih biasa</strong> punya pemicu jelas, mereda seiring waktu, dan masih bisa kamu "rasakan".</p>
               <p><strong>Depresi</strong> lebih dari sekadar sedih. Tandanya:</p>
               <ul class="list-disc list-inside space-y-1.5 ml-2">
                 <li>Berlangsung <strong>hampir setiap hari</strong> selama minimal 2 minggu</li>
                 <li>Kehilangan minat pada hal yang biasanya menyenangkan</li>
-                <li>Perubahan pola tidur & makan yang mencolok</li>
+                <li>Perubahan pola tidur &amp; makan yang mencolok</li>
                 <li>Merasa tidak berharga atau bersalah berlebihan</li>
                 <li>Sulit berkonsentrasi, mudah lelah</li>
               </ul>
-              <p class="italic text-gray-500">Hanya profesional yang bisa mendiagnosis. Tapi kalau beberapa tanda di atas terasa familiar, itu tanda untuk mencari bantuan.</p>
+              <p class="italic text-gray-600">Hanya profesional yang bisa mendiagnosis. Tapi kalau beberapa tanda di atas terasa familiar, itu tanda untuk mencari bantuan.</p>
             </div>
           </details>
 
-          <details class="bg-white rounded-2xl shadow-sm overflow-hidden">
+          <details class="accordion">
             <summary>Apa itu spiritual bypassing?</summary>
-            <div class="px-6 pb-6 text-sm md:text-base text-gray-600 leading-relaxed space-y-3">
+            <div class="px-6 pb-6 text-sm md:text-base text-gray-700 leading-relaxed space-y-3">
               <p><strong>Spiritual bypassing</strong> adalah menggunakan ajaran agama untuk <em>menghindari</em> emosi yang tidak nyaman, bukan memprosesnya.</p>
               <p>Contohnya:</p>
               <ul class="list-disc list-inside space-y-1.5 ml-2">
@@ -164,23 +466,22 @@ colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', 
                 <li>Dibilang "itu ujian, sabar" padahal kamu butuh didengar dulu</li>
                 <li>Dibilang "kurang ibadah" saat kamu sebenarnya butuh bantuan profesional</li>
               </ul>
-              <p>Islam tidak mengajarkan kita menolak emosi. Nabi Muhammad ﷺ pun menangis, berduka, dan mencari dukungan. <strong>Mengakui emosi bukan tanda iman lemah — itu tanda kejujuran.</strong></p>
-              <p class="italic text-gray-500">SAFE'space percaya: nilai spiritual dan kesehatan mental bukan dua hal yang bertentangan, tapi dua sisi yang saling menguatkan.</p>
+              <p>Emosi yang jujur bukan tanda iman lemah. <strong>Mengakui emosi adalah tanda kejujuran.</strong></p>
+              <p class="italic text-gray-600">SAFE'space percaya: nilai spiritual dan kesehatan mental bukan dua hal yang bertentangan, tapi dua sisi yang saling menguatkan.</p>
             </div>
           </details>
         </div>
       </section>
 
-      <section class="bg-lavender/30 rounded-3xl p-6 md:p-10 text-center border border-lavender/50">
-        <p class="text-xs font-semibold text-sage uppercase tracking-widest mb-2">Langkah kecil</p>
+      <!-- CTA -->
+      <section class="cta-bubble text-center">
+        <p class="text-xs font-bold uppercase tracking-widest mb-2" style="color:#7a5a95;">Langkah kecil</p>
         <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Aku siap bicara dengan profesional</h2>
-        <p class="text-sm md:text-base text-gray-600 max-w-md mx-auto mb-6 leading-relaxed">
-          Kamu tidak perlu tahu harus bilang apa. Buka saja percakapannya — sisanya akan mengalir.
+        <p class="text-sm md:text-base text-gray-700 max-w-md mx-auto mb-6 leading-relaxed">
+          Kamu tidak perlu tahu harus bilang apa. Buka saja percakapannya, sisanya akan mengalir.
         </p>
-        <button type="button" disabled class="inline-block bg-gray-300 text-gray-500 font-semibold px-8 py-4 rounded-full text-base cursor-not-allowed">
-          💬 Segera hadir
-        </button>
-        <p class="text-xs text-gray-400 mt-4 max-w-sm mx-auto">
+        <button type="button" disabled class="btn-disabled">Segera hadir</button>
+        <p class="text-xs text-gray-500 mt-4 max-w-sm mx-auto">
           Fitur chat sedang disiapkan. Sementara itu, gunakan nomor darurat di atas.
         </p>
       </section>
@@ -188,6 +489,18 @@ colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', 
     </div>
   </main>
 
+  <script>
+    // Konfirmasi sebelum buka dialer
+    document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const number = link.getAttribute('href').replace('tel:', '');
+        const card = link.closest('.contact-card');
+        const nama = card?.querySelector('p')?.textContent?.trim() || 'layanan ini';
+        const ok = confirm(`Hubungi ${nama}?\n\nNomor: ${number}\n\nKamu akan diarahkan ke aplikasi telepon. Panggilan TIDAK langsung tersambung, kamu masih bisa membatalkan.`);
+        if (!ok) e.preventDefault();
+      });
+    });
+  </script>
   <script src="js/shared.js"></script>
 </body>
 </html>

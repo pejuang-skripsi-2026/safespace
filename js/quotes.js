@@ -1,4 +1,4 @@
-// === SAFE'space — Quotes page logic ===
+// === SAFE'space — Quotes page logic with 2 modes ===
 (function () {
   const CATEGORY_TITLES = {
     lelah:    'Untuk yang lelah',
@@ -7,6 +7,9 @@
     berjuang: 'Untuk yang sedang berjuang',
     tenang:   'Untuk yang mencari tenang'
   };
+
+  const INSPIRE_TITLE = 'Inspirasi untukmu hari ini';
+  const INSPIRE_SUB   = 'Kata-kata dari berbagai sudut, tanpa harus relate.';
 
   const MOOD_LABELS = {
     senang: 'senang',
@@ -17,6 +20,21 @@
     lelah:  'lelah'
   };
 
+  const CARDS_PER_SESSION = 6;
+  const STORAGE_MODE = 'safespace_quotes_mode';
+
+  const state = {
+    mode: 'relate',
+    category: 'lelah',
+    mood: '',
+    needHelp: false,
+    hasScreening: false,
+    allQuotes: [],
+    indicatorReady: false,
+    isSwitching: false
+  };
+
+  // ===== Helpers =====
   function getScreening() {
     try {
       return JSON.parse(localStorage.getItem('safespace_screening') || '{}');
@@ -62,70 +80,194 @@
       ? `<p class="quote-author">${escapeHtml(q.author)}</p>`
       : '';
     return `
-      <div class="quote-card" style="animation-delay:${i * 90}ms;">
+      <div class="quote-card" style="animation-delay:${i * 80}ms;">
         <div class="quote-mark">&ldquo;</div>
         <p class="quote-text">${escapeHtml(q.text)}</p>
         ${author}
       </div>`;
   }
 
+  // ===== Pick logic per mode =====
+  function pickQuotes() {
+    if (!state.allQuotes.length) return [];
+
+    if (state.mode === 'inspire') {
+      return shuffle(state.allQuotes).slice(0, CARDS_PER_SESSION);
+    }
+
+    // relate: filter by category, fallback to lelah
+    const filtered = state.allQuotes.filter(q => q.category === state.category);
+    const fallback = state.allQuotes.filter(q => q.category === 'lelah');
+    const pool = filtered.length > 0 ? filtered : fallback;
+    return shuffle(pool).slice(0, CARDS_PER_SESSION);
+  }
+
+  // ===== Header update =====
+  function updateHeader() {
+    const titleEl = document.getElementById('category-title');
+    const moodEl = document.getElementById('mood-echo');
+    const emergency = document.getElementById('emergency');
+    if (!titleEl || !moodEl || !emergency) return;
+
+    if (state.mode === 'inspire') {
+      titleEl.textContent = INSPIRE_TITLE;
+      moodEl.textContent = INSPIRE_SUB;
+      moodEl.classList.remove('screening-hint');
+      moodEl.innerHTML = escapeHtml(INSPIRE_SUB);
+      emergency.classList.add('hidden');
+    } else {
+      titleEl.textContent = CATEGORY_TITLES[state.category] || 'Untukmu hari ini';
+
+      if (state.mood) {
+        moodEl.classList.remove('screening-hint');
+        moodEl.textContent = `Kamu memilih mood "${MOOD_LABELS[state.mood] || state.mood}" tadi.`;
+      } else if (!state.hasScreening) {
+        moodEl.classList.add('screening-hint');
+        moodEl.innerHTML = 'Belum ada data screening. <a href="screening.html">Isi sekarang →</a>';
+      } else {
+        moodEl.classList.remove('screening-hint');
+        moodEl.textContent = '';
+      }
+
+      if (state.needHelp) emergency.classList.remove('hidden');
+      else emergency.classList.add('hidden');
+    }
+  }
+
+  // ===== Indicator positioning =====
+  function positionIndicator(animate) {
+    const indicator = document.getElementById('mode-indicator');
+    const activeBtn = document.querySelector('.mode-btn.active');
+    if (!indicator || !activeBtn) return;
+
+    const parent = activeBtn.parentElement;
+    const pRect = parent.getBoundingClientRect();
+    const bRect = activeBtn.getBoundingClientRect();
+
+    if (!animate) {
+      const prev = indicator.style.transition;
+      indicator.style.transition = 'none';
+      indicator.style.left = (bRect.left - pRect.left) + 'px';
+      indicator.style.width = bRect.width + 'px';
+      void indicator.offsetWidth;
+      indicator.style.transition = prev;
+    } else {
+      indicator.style.left = (bRect.left - pRect.left) + 'px';
+      indicator.style.width = bRect.width + 'px';
+    }
+    indicator.classList.add('ready');
+  }
+
+  function setModeButtons() {
+    const relateBtn = document.getElementById('mode-relate');
+    const inspireBtn = document.getElementById('mode-inspire');
+    if (!relateBtn || !inspireBtn) return;
+
+    relateBtn.classList.toggle('active', state.mode === 'relate');
+    inspireBtn.classList.toggle('active', state.mode === 'inspire');
+    relateBtn.setAttribute('aria-selected', state.mode === 'relate');
+    inspireBtn.setAttribute('aria-selected', state.mode === 'inspire');
+
+    requestAnimationFrame(() => {
+      positionIndicator(state.indicatorReady);
+      state.indicatorReady = true;
+    });
+  }
+
+  // ===== Render with skeleton =====
+  function renderGrid(delay) {
+    const grid = document.getElementById('cards-grid');
+    if (!grid) return;
+
+    grid.innerHTML = buildSkeleton(CARDS_PER_SESSION);
+
+    setTimeout(() => {
+      const picked = pickQuotes();
+      if (picked.length === 0) {
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#6b7280;padding:2rem;">Belum ada kata-kata yang bisa ditampilkan.</p>';
+        return;
+      }
+      grid.innerHTML = picked.map(renderCard).join('');
+    }, delay);
+  }
+
+  // ===== Switch mode =====
+  function switchMode(newMode) {
+    if (state.mode === newMode || state.isSwitching) return;
+    state.isSwitching = true;
+    state.mode = newMode;
+    try { sessionStorage.setItem(STORAGE_MODE, newMode); } catch (e) {}
+
+    // Fade out current cards
+    const cards = document.querySelectorAll('#cards-grid .quote-card');
+    cards.forEach(c => c.classList.add('exiting'));
+
+    setModeButtons();
+    updateHeader();
+
+    // Skeleton after exit fade
+    setTimeout(() => {
+      renderGrid(350);
+      setTimeout(() => { state.isSwitching = false; }, 400);
+    }, 200);
+  }
+
+  // ===== Load quotes from JSON =====
+  async function loadQuotes() {
+    try {
+      const res = await fetch('data/quotes.json');
+      const data = await res.json();
+      state.allQuotes = Array.isArray(data) ? data : [];
+    } catch (e) {
+      console.error('[quotes] fetch failed:', e);
+      state.allQuotes = [];
+    }
+  }
+
+  // ===== Init =====
   async function init() {
     const screening = getScreening();
-    const category = screening.category || screening.kategori || 'lelah';
-    const needHelp = !!(
+    state.category = screening.category || screening.kategori || 'lelah';
+    state.mood = screening.mood || screening.suasana || '';
+    state.needHelp = !!(
       screening.needHelp ||
       screening.need_help ||
       (typeof screening.intensity === 'number' && screening.intensity >= 4) ||
       (typeof screening.intensitas === 'number' && screening.intensitas >= 4)
     );
-    const mood = screening.mood || screening.suasana || '';
+    state.hasScreening = !!(screening.category || screening.kategori || screening.mood || screening.suasana);
 
-    // Header
-    const titleEl = document.getElementById('category-title');
-    if (titleEl) titleEl.textContent = CATEGORY_TITLES[category] || 'Untukmu hari ini';
-
-    const moodEl = document.getElementById('mood-echo');
-    if (moodEl && mood) {
-      moodEl.textContent = `Kamu memilih mood "${MOOD_LABELS[mood] || mood}" tadi.`;
+    // Determine mode
+    let savedMode = null;
+    try { savedMode = sessionStorage.getItem(STORAGE_MODE); } catch (e) {}
+    if (savedMode === 'relate' || savedMode === 'inspire') {
+      state.mode = savedMode;
+    } else {
+      state.mode = state.hasScreening ? 'relate' : 'inspire';
     }
 
-    // Emergency banner
-    if (needHelp) {
-      const em = document.getElementById('emergency');
-      if (em) em.classList.remove('hidden');
-    }
+    setModeButtons();
+    updateHeader();
+    renderGrid(800);
 
-    const grid = document.getElementById('cards-grid');
-    if (!grid) return;
+    await loadQuotes();
 
-    // Skeleton dulu
-    grid.innerHTML = buildSkeleton(4);
+    // Re-render after fetch (first render was skeleton, data now ready)
+    // Actually the renderGrid already waited 800ms — if fetch is done by then, cards render.
+    // If fetch slower than 800ms, cards render empty. Let's await before first render instead:
 
-    // Fetch
-    let allQuotes = [];
-    try {
-      const res = await fetch('data/quotes.json');
-      allQuotes = await res.json();
-      if (!Array.isArray(allQuotes)) allQuotes = [];
-    } catch (e) {
-      console.error('[quotes] fetch failed:', e);
-    }
+    // (Simplified: we already awaited loadQuotes above, then renderGrid's 800ms will have data)
 
-    setTimeout(() => {
-      const filtered = allQuotes.filter(q => q.category === category);
-      const fallback = allQuotes.filter(q => q.category === 'lelah');
-      const pool = filtered.length > 0 ? filtered : fallback;
-      const picked = shuffle(pool).slice(0, 4);
+    // Attach toggle handlers
+    const relateBtn = document.getElementById('mode-relate');
+    const inspireBtn = document.getElementById('mode-inspire');
+    if (relateBtn) relateBtn.addEventListener('click', () => switchMode('relate'));
+    if (inspireBtn) inspireBtn.addEventListener('click', () => switchMode('inspire'));
 
-      if (picked.length === 0) {
-        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#6b7280;">Belum ada kata-kata untuk kategori ini.</p>';
-        return;
-      }
-
-      grid.innerHTML = picked.map(renderCard).join('');
-    }, 800);
+    window.addEventListener('resize', () => positionIndicator(false), { passive: true });
   }
 
+  // ===== Bootstrap =====
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {

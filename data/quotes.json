@@ -1,36 +1,1016 @@
 [
-  { "id": 1, "category": "lelah", "text": "Almost everything will work again if you unplug it for a few minutes, including you.", "author": "-Anne Lamott" },
-  { "id": 2, "category": "lelah", "text": "Take rest; a field that has rested gives a bountiful crop.", "author": "-Ovid" },
-  { "id": 3, "category": "lelah", "text": "You are allowed to be both a masterpiece and a work in progress, simultaneously.", "author": "-Sophia Bush" },
-  { "id": 4, "category": "lelah", "text": "There is virtue in work and there is virtue in rest. Use both and overlook neither.", "author": "-Alan Cohen" },
-  { "id": 5, "category": "lelah", "text": "Rest is not idleness. To lie sometimes on the grass under trees on a summer's day is by no means a waste of time.", "author": "-John Lubbock" },
-  { "id": 6, "category": "lelah", "text": "Sometimes the most urgent and vital thing you can possibly do is take a complete rest.", "author": "-Ashleigh Brilliant" },
+  { "id": 1,  "category": "lelah", "text": "Hampir semua hal akan berfungsi lagi kalau kamu cabut colokannya sebentar, termasuk kamu sendiri.", "author": "Anne Lamott" },
+  { "id": 2,  "category": "lelah", "text": "Istirahat bukan kemalasan. Ladang yang diistirahatkan memberi panen yang lebih baik.", "author": "Ovid" },
+  { "id": 3,  "category": "lelah", "text": "Kamu boleh menjadi karya yang sedang jadi dan mahakarya pada saat yang sama.", "author": "Sophia Bush" },
+  { "id": 4,  "category": "lelah", "text": "Ada kebaikan dalam bekerja, dan ada kebaikan dalam beristirahat. Gunakan keduanya, jangan abaikan salah satunya.", "author": "Alan Cohen" },
+  { "id": 5,  "category": "lelah", "text": "Kadang hal paling mendesak yang bisa kamu lakukan adalah beristirahat sepenuhnya.", "author": "Ashleigh Brilliant" },
+  { "id": 6,  "category": "lelah", "text": "Tubuhmu bukan mesin. Ia punya hak untuk lelah.", "author": "Pepatah" },
+  { "id": 7,  "category": "lelah", "text": "Tidak apa-apa kalau hari ini kamu cuma bertahan. Bertahan juga bentuk perjuangan.", "author": "Pepatah" },
+  { "id": 8,  "category": "lelah", "text": "Tidur yang cukup bukan kemewahan. Itu kebutuhan.", "author": "Pepatah" },
+  { "id": 9,  "category": "lelah", "text": "Hari yang berat bukan berarti hidupmu berat selamanya.", "author": "Pepatah" },
+  { "id": 10, "category": "lelah", "text": "Rehatlah. Bukan karena kamu lemah, tapi karena kamu tahu kapan harus mengisi ulang.", "author": "Pepatah" },
 
-  { "id": 7, "category": "sendiri", "text": "The greatest thing in the world is to know how to belong to oneself.", "author": "-Michel de Montaigne" },
-  { "id": 8, "category": "sendiri", "text": "The soul that sees beauty may sometimes walk alone.", "author": "-Johann Wolfgang von Goethe" },
-  { "id": 9, "category": "sendiri", "text": "In solitude the mind gains strength and learns to lean upon itself.", "author": "-Laurence Sterne" },
-  { "id": 10, "category": "sendiri", "text": "Maybe you have to know the darkness before you can appreciate the light.", "author": "-Madeleine L'Engle" },
-  { "id": 11, "category": "sendiri", "text": "Let everything happen to you: beauty and terror. Just keep going. No feeling is final.", "author": "-Rainer Maria Rilke" },
-  { "id": 12, "category": "sendiri", "text": "Kesendirian bukan hukuman. Kadang ia adalah ruang untuk mengenal diri lebih jujur.", "author": "-Pepatah" },
+  { "id": 11, "category": "sendiri", "text": "Hal terbesar di dunia adalah tahu bagaimana menjadi milik diri sendiri.", "author": "Michel de Montaigne" },
+  { "id": 12, "category": "sendiri", "text": "Jiwa yang melihat keindahan kadang harus berjalan sendiri.", "author": "Johann Wolfgang von Goethe" },
+  { "id": 13, "category": "sendiri", "text": "Dalam kesunyian, pikiran memperoleh kekuatan dan belajar bersandar pada dirinya sendiri.", "author": "Laurence Sterne" },
+  { "id": 14, "category": "sendiri", "text": "Mungkin kamu harus mengenal gelap dulu, baru bisa menghargai terang.", "author": "Madeleine L'Engle" },
+  { "id": 15, "category": "sendiri", "text": "Biarkan segalanya terjadi padamu: keindahan dan kengerian. Teruslah berjalan. Tidak ada perasaan yang abadi.", "author": "Rainer Maria Rilke" },
+  { "id": 16, "category": "sendiri", "text": "Kesendirian bukan hukuman. Kadang ia ruang untuk mengenal diri lebih jujur.", "author": "Pepatah" },
+  { "id": 17, "category": "sendiri", "text": "Sendiri tidak selalu berarti sepi. Kadang artinya sedang pulang ke diri sendiri.", "author": "Pepatah" },
+  { "id": 18, "category": "sendiri", "text": "Kamu tidak butuh banyak orang. Kamu butuh orang yang tepat.", "author": "Pepatah" },
+  { "id": 19, "category": "sendiri", "text": "Tidak semua yang berjalan sendiri itu tersesat.", "author": "Pepatah" },
+  { "id": 20, "category": "sendiri", "text": "Hari ini mungkin tidak ada yang memahami. Besok mungkin ada. Tapi kamu tetap berharga hari ini.", "author": "Pepatah" },
 
-  { "id": 13, "category": "ragu", "text": "The unexamined life is not worth living.", "author": "-Socrates" },
-  { "id": 14, "category": "ragu", "text": "It is better to know some of the questions than all of the answers.", "author": "-James Thurber" },
-  { "id": 15, "category": "ragu", "text": "You don't have to see the whole staircase, just take the first step.", "author": "-Martin Luther King Jr." },
-  { "id": 16, "category": "ragu", "text": "Doubt kills more dreams than failure ever will.", "author": "-Suzy Kassem" },
-  { "id": 17, "category": "ragu", "text": "I am not afraid of storms, for I am learning how to sail my ship.", "author": "-Louisa May Alcott" },
-  { "id": 18, "category": "ragu", "text": "Kamu tidak harus punya semua jawaban hari ini. Bertanya sudah merupakan langkah pertama.", "author": "-Pepatah" },
+  { "id": 21, "category": "ragu", "text": "Hidup yang tidak diperiksa tidak layak dijalani.", "author": "Socrates" },
+  { "id": 22, "category": "ragu", "text": "Lebih baik tahu sebagian pertanyaan daripada semua jawaban.", "author": "James Thurber" },
+  { "id": 23, "category": "ragu", "text": "Kamu tidak perlu melihat seluruh tangga. Ambil saja satu langkah pertama.", "author": "Martin Luther King Jr." },
+  { "id": 24, "category": "ragu", "text": "Keraguan membunuh lebih banyak mimpi daripada kegagalan.", "author": "Suzy Kassem" },
+  { "id": 25, "category": "ragu", "text": "Aku tidak takut badai, karena aku sedang belajar mengemudikan kapalku.", "author": "Louisa May Alcott" },
+  { "id": 26, "category": "ragu", "text": "Kamu tidak harus punya semua jawaban hari ini. Bertanya sudah jadi langkah pertama.", "author": "Pepatah" },
+  { "id": 27, "category": "ragu", "text": "Bingung itu tanda kamu peduli. Yang tidak peduli tidak pernah bertanya.", "author": "Pepatah" },
+  { "id": 28, "category": "ragu", "text": "Tidak tahu arah bukan berarti tidak punya arah. Mungkin baru sedang mencari kompas.", "author": "Pepatah" },
+  { "id": 29, "category": "ragu", "text": "Ragu adalah jembatan antara tidak tahu dan tahu. Kamu sedang menyeberang.", "author": "Pepatah" },
+  { "id": 30, "category": "ragu", "text": "Kadang jalan yang benar justru yang paling tidak jelas di awal.", "author": "Pepatah" },
 
-  { "id": 19, "category": "berjuang", "text": "The struggle you are in today is developing the strength you need for tomorrow.", "author": "-Robert Tew" },
-  { "id": 20, "category": "berjuang", "text": "It does not matter how slowly you go, as long as you do not stop.", "author": "-Pepatah Tiongkok" },
-  { "id": 21, "category": "berjuang", "text": "The expert in anything was once a beginner.", "author": "-Helen Hayes" },
-  { "id": 22, "category": "berjuang", "text": "Fall seven times, stand up eight.", "author": "-Pepatah Jepang" },
-  { "id": 23, "category": "berjuang", "text": "Success is not final, failure is not fatal. It is the courage to continue that counts.", "author": "-Winston Churchill" },
-  { "id": 24, "category": "berjuang", "text": "Perseverance is not a long race; it is many short races one after the other.", "author": "-Walter Elliot" },
+  { "id": 31, "category": "berjuang", "text": "Perjuangan yang kamu jalani hari ini sedang membentuk kekuatan untuk besok.", "author": "Robert Tew" },
+  { "id": 32, "category": "berjuang", "text": "Tidak masalah seberapa lambat kamu berjalan, selama kamu tidak berhenti.", "author": "Pepatah Tiongkok" },
+  { "id": 33, "category": "berjuang", "text": "Ahli dalam bidang apa pun dulunya adalah pemula.", "author": "Helen Hayes" },
+  { "id": 34, "category": "berjuang", "text": "Jatuh tujuh kali, bangkit delapan kali.", "author": "Pepatah Jepang" },
+  { "id": 35, "category": "berjuang", "text": "Sukses bukan akhir, gagal bukan kematian. Yang penting adalah keberanian untuk terus melangkah.", "author": "Winston Churchill" },
+  { "id": 36, "category": "berjuang", "text": "Ketekunan bukan lomba jarak jauh. Ia banyak lomba pendek berturut-turut.", "author": "Walter Elliot" },
+  { "id": 37, "category": "berjuang", "text": "Kamu tidak harus kelihatan berjuang untuk benar-benar berjuang.", "author": "Pepatah" },
+  { "id": 38, "category": "berjuang", "text": "Kemajuan kecil tetap kemajuan. Jangan remehkan.", "author": "Pepatah" },
+  { "id": 39, "category": "berjuang", "text": "Berhenti sejenak bukan berhenti selamanya. Kamu boleh tarik napas.", "author": "Pepatah" },
+  { "id": 40, "category": "berjuang", "text": "Kamu sudah sampai sejauh ini. Itu bukan kebetulan.", "author": "Pepatah" },
 
-  { "id": 25, "category": "tenang", "text": "You have power over your mind, not outside events. Realize this, and you will find strength.", "author": "-Marcus Aurelius" },
-  { "id": 26, "category": "tenang", "text": "Within you, there is a stillness and a sanctuary to which you can retreat at any time and be yourself.", "author": "-Hermann Hesse" },
-  { "id": 27, "category": "tenang", "text": "Nothing in the world is as soft and yielding as water, yet nothing can surpass it in dissolving the hard and rigid.", "author": "-Lao Tzu" },
-  { "id": 28, "category": "tenang", "text": "Calmness is the cradle of power.", "author": "-J.M. Barrie" },
-  { "id": 29, "category": "tenang", "text": "There is no way to peace; peace is the way.", "author": "-A.J. Muste" },
-  { "id": 30, "category": "tenang", "text": "You cannot always control what goes on outside. But you can always control what goes on inside.", "author": "-Wayne Dyer" }
+  { "id": 41, "category": "tenang", "text": "Kamu punya kuasa atas pikiranmu, bukan atas peristiwa di luar. Sadari ini, dan kamu akan temukan kekuatan.", "author": "Marcus Aurelius" },
+  { "id": 42, "category": "tenang", "text": "Di dalam dirimu ada ketenangan dan tempat berlindung, ke mana pun kamu bisa mundur dan menjadi dirimu sendiri.", "author": "Hermann Hesse" },
+  { "id": 43, "category": "tenang", "text": "Tidak ada yang di dunia ini selembut dan sefleksibel air, tapi tidak ada yang lebih kuat dari air dalam melunakkan yang keras.", "author": "Lao Tzu" },
+  { "id": 44, "category": "tenang", "text": "Ketenangan adalah buaian kekuatan.", "author": "J.M. Barrie" },
+  { "id": 45, "category": "tenang", "text": "Tidak ada jalan menuju damai; damai adalah jalannya.", "author": "A.J. Muste" },
+  { "id": 46, "category": "tenang", "text": "Kamu tidak bisa selalu mengendalikan apa yang terjadi di luar. Tapi kamu selalu bisa mengendalikan apa yang terjadi di dalam.", "author": "Wayne Dyer" },
+  { "id": 47, "category": "tenang", "text": "Tarik napas. Kamu tidak harus menyelesaikan semuanya sekarang.", "author": "Pepatah" },
+  { "id": 48, "category": "tenang", "text": "Damai bukan berarti tidak ada masalah. Tapi percaya bahwa ada yang lebih besar dari masalahmu.", "author": "Pepatah" },
+  { "id": 49, "category": "tenang", "text": "Ketika tidak ada yang bisa kamu lakukan, bernapas adalah tindakan yang cukup.", "author": "Pepatah" },
+  { "id": 50, "category": "tenang", "text": "Kamu tidak harus tenang sepenuhnya. Cukup izinkan diri berhenti dari kekhawatiran sejenak.", "author": "Pepatah" },
+
+  { "id": 51, "category": "lelah", "text": "Kamu tidak harus produktif setiap saat untuk membuktikan bahwa waktumu berharga.", "author": "Anonim" },
+  { "id": 52, "category": "lelah", "text": "Ada hari ketika menyelesaikan satu hal kecil sudah menjadi pencapaian yang besar.", "author": "Anonim" },
+  { "id": 53, "category": "lelah", "text": "Jangan terlalu sibuk mengejar hari esok sampai lupa memberi dirimu kesempatan menikmati hari ini.", "author": "Anonim" },
+  { "id": 54, "category": "lelah", "text": "Kamu boleh menunda beberapa hal. Dunia tidak akan runtuh hanya karena kamu perlu bernapas.", "author": "Anonim" },
+  { "id": 55, "category": "lelah", "text": "Tidak semua kelelahan bisa disembuhkan dengan tidur. Terkadang, kamu hanya perlu merasa dimengerti.", "author": "Anonim" },
+  { "id": 56, "category": "lelah", "text": "Jangan jadikan kesibukan sebagai ukuran seberapa berharganya dirimu.", "author": "Anonim" },
+  { "id": 57, "category": "lelah", "text": "Kamu sudah melakukan yang kamu bisa dengan tenaga yang kamu punya hari ini.", "author": "Anonim" },
+  { "id": 58, "category": "lelah", "text": "Tidak apa-apa jika hari ini langkahmu lebih pendek dari biasanya.", "author": "Anonim" },
+  { "id": 59, "category": "lelah", "text": "Bahkan matahari pun tenggelam setiap hari. Bukan karena kalah, melainkan karena waktunya beristirahat.", "author": "Anonim" },
+  { "id": 60, "category": "lelah", "text": "Berikan dirimu kelembutan yang selama ini terlalu sering kamu berikan kepada orang lain.", "author": "Anonim" },
+
+  { "id": 61, "category": "sendiri", "text": "Tidak semua perjalanan membutuhkan teman. Beberapa memang harus kamu tempuh untuk menemukan dirimu sendiri.", "author": "Anonim" },
+  { "id": 62, "category": "sendiri", "text": "Kamu tetap layak dicintai, bahkan ketika tidak ada seseorang yang sedang mengatakannya.", "author": "Anonim" },
+  { "id": 63, "category": "sendiri", "text": "Jangan menganggap dirimu tidak berarti hanya karena belum menemukan tempat untuk merasa diterima.", "author": "Anonim" },
+  { "id": 64, "category": "sendiri", "text": "Ada banyak hal indah yang bisa ditemukan ketika kamu mulai nyaman dengan kehadiran dirimu sendiri.", "author": "Anonim" },
+  { "id": 65, "category": "sendiri", "text": "Tidak semua orang akan memahami ceritamu, dan kamu tidak harus menjelaskannya kepada semua orang.", "author": "Anonim" },
+  { "id": 66, "category": "sendiri", "text": "Kehadiran seseorang memang berarti, tetapi jangan sampai kamu kehilangan dirimu saat mencarinya.", "author": "Anonim" },
+  { "id": 67, "category": "sendiri", "text": "Sesekali, jadilah teman terbaik bagi dirimu sendiri.", "author": "Anonim" },
+  { "id": 68, "category": "sendiri", "text": "Kamu tidak tertinggal hanya karena perjalananmu berbeda dari orang lain.", "author": "Anonim" },
+  { "id": 69, "category": "sendiri", "text": "Ada ruang dalam hidup yang hanya bisa diisi ketika kamu berhenti membandingkan dirimu dengan orang lain.", "author": "Anonim" },
+  { "id": 70, "category": "sendiri", "text": "Semoga suatu hari kamu tidak lagi merasa harus menjadi orang lain agar bisa diterima.", "author": "Anonim" },
+
+  { "id": 71, "category": "ragu", "text": "Tidak semua keputusan harus terasa benar sejak awal. Terkadang keyakinan tumbuh setelah kamu menjalaninya.", "author": "Anonim" },
+  { "id": 72, "category": "ragu", "text": "Jangan biarkan ketakutan terhadap kemungkinan buruk menghalangi kesempatan baik.", "author": "Anonim" },
+  { "id": 73, "category": "ragu", "text": "Kamu boleh mengubah arah tanpa harus menganggap perjalanan sebelumnya sebagai kesalahan.", "author": "Anonim" },
+  { "id": 74, "category": "ragu", "text": "Tidak tahu apa yang akan terjadi bukan berarti sesuatu yang buruk sedang menunggumu.", "author": "Anonim" },
+  { "id": 75, "category": "ragu", "text": "Terkadang kamu hanya perlu mencoba, bukan terus-menerus menunggu sampai merasa siap.", "author": "Anonim" },
+  { "id": 76, "category": "ragu", "text": "Jangan meminta kepastian dari masa depan yang bahkan belum kamu datangi.", "author": "Anonim" },
+  { "id": 77, "category": "ragu", "text": "Kesalahan tidak selalu menunjukkan bahwa kamu salah jalan. Bisa jadi kamu sedang menemukan cara yang lebih baik.", "author": "Anonim" },
+  { "id": 78, "category": "ragu", "text": "Tidak semua pertanyaan harus dijawab sekarang. Beberapa jawaban membutuhkan waktu untuk ditemukan.", "author": "Anonim" },
+  { "id": 79, "category": "ragu", "text": "Berani bukan berarti tidak memiliki keraguan. Berani adalah tetap memberi kesempatan pada diri sendiri.", "author": "Anonim" },
+  { "id": 80, "category": "ragu", "text": "Masa depan memang belum terlihat, tetapi bukan berarti tidak ada hal baik di sana.", "author": "Anonim" },
+
+  { "id": 81, "category": "berjuang", "text": "Jangan meremehkan dirimu hanya karena hasilnya belum sebanding dengan usaha yang sudah kamu keluarkan.", "author": "Anonim" },
+  { "id": 82, "category": "berjuang", "text": "Kamu tidak sedang berlomba dengan siapa pun. Pastikan saja kamu tidak berhenti menjadi versi dirimu yang lebih baik.", "author": "Anonim" },
+  { "id": 83, "category": "berjuang", "text": "Proses yang tidak terlihat orang lain tetap memiliki arti.", "author": "Anonim" },
+  { "id": 84, "category": "berjuang", "text": "Jangan biarkan satu kegagalan membuatmu lupa pada banyak kesempatan yang masih menunggu.", "author": "Anonim" },
+  { "id": 85, "category": "berjuang", "text": "Mungkin kamu belum sampai, tetapi bukan berarti kamu tidak bergerak.", "author": "Anonim" },
+  { "id": 86, "category": "berjuang", "text": "Hal-hal besar sering kali dimulai dari keputusan kecil yang dilakukan berulang kali.", "author": "Anonim" },
+  { "id": 87, "category": "berjuang", "text": "Jangan hanya menghargai dirimu ketika berhasil. Hargai juga keberanianmu untuk mencoba.", "author": "Anonim" },
+  { "id": 88, "category": "berjuang", "text": "Tidak semua kemajuan bisa diukur dengan angka. Ada keberanian, kedewasaan, dan kesabaran yang ikut tumbuh.", "author": "Anonim" },
+  { "id": 89, "category": "berjuang", "text": "Kamu tidak perlu membuktikan apa pun kepada semua orang. Cukup jalani hidup yang ingin kamu bangun.", "author": "Anonim" },
+  { "id": 90, "category": "berjuang", "text": "Suatu hari, kamu mungkin akan berterima kasih kepada dirimu yang tidak menyerah pada proses.", "author": "Anonim" },
+
+  { "id": 91, "category": "tenang", "text": "Tidak semua hal membutuhkan respons. Terkadang diam adalah cara terbaik untuk menjaga ketenangan.", "author": "Anonim" },
+  { "id": 92, "category": "tenang", "text": "Biarkan hari ini berjalan sebagaimana mestinya. Kamu tidak harus mengatur segalanya.", "author": "Anonim" },
+  { "id": 93, "category": "tenang", "text": "Ada hal-hal yang memang berada di luar kendalimu. Jangan habiskan seluruh energimu untuk mengubahnya.", "author": "Anonim" },
+  { "id": 94, "category": "tenang", "text": "Hidup tidak selalu meminta jawaban cepat. Terkadang ia hanya meminta kita untuk menjalani.", "author": "Anonim" },
+  { "id": 95, "category": "tenang", "text": "Jangan biarkan kekhawatiran tentang hari esok mencuri kesempatanmu untuk menikmati hari ini.", "author": "Anonim" },
+  { "id": 96, "category": "tenang", "text": "Seperti langit setelah hujan, tidak semua yang mendung akan menetap selamanya.", "author": "Anonim" },
+  { "id": 97, "category": "tenang", "text": "Kamu boleh melepaskan hal-hal yang tidak lagi bisa kamu kendalikan.", "author": "Anonim" },
+  { "id": 98, "category": "tenang", "text": "Tidak perlu terburu-buru menemukan kebahagiaan. Kadang ia hadir dalam hal-hal sederhana yang luput kamu perhatikan.", "author": "Anonim" },
+  { "id": 99, "category": "tenang", "text": "Jadikan hari ini tempat untuk hadir, bukan sekadar tempat untuk mengejar hari esok.", "author": "Anonim" },
+  { "id": 100, "category": "tenang", "text": "Semoga kamu menemukan kedamaian, bahkan ketika hidup belum berjalan sesuai rencana.", "author": "Anonim" },
+
+    {
+    "id": 101,
+    "category": "lelah",
+    "text": "Tidak semua hari harus kamu menangkan. Ada hari ketika bertahan saja sudah cukup.",
+    "author": "Anonim"
+  },
+  {
+    "id": 102,
+    "category": "lelah",
+    "text": "Kamu boleh merasa lelah tanpa harus menjelaskan panjang lebar kepada siapa pun.",
+    "author": "Anonim"
+  },
+  {
+    "id": 103,
+    "category": "lelah",
+    "text": "Jangan mengukur seluruh perjalananmu dari satu hari yang terasa berat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 104,
+    "category": "lelah",
+    "text": "Beristirahat bukan berarti kehilangan arah. Terkadang kamu hanya perlu mengumpulkan tenaga.",
+    "author": "Anonim"
+  },
+  {
+    "id": 105,
+    "category": "lelah",
+    "text": "Kamu tidak harus selalu menjadi orang yang paling kuat di ruangan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 106,
+    "category": "lelah",
+    "text": "Ada hal-hal yang memang perlu ditunda agar dirimu tidak ikut terlupakan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 107,
+    "category": "lelah",
+    "text": "Jangan memaksa dirimu berlari ketika hati dan pikiran sedang meminta jeda.",
+    "author": "Anonim"
+  },
+  {
+    "id": 108,
+    "category": "lelah",
+    "text": "Kamu tetap berharga bahkan ketika hari ini tidak menghasilkan apa-apa.",
+    "author": "Anonim"
+  },
+  {
+    "id": 109,
+    "category": "lelah",
+    "text": "Tidak apa-apa jika hari ini kamu hanya mampu melakukan sedikit hal.",
+    "author": "Anonim"
+  },
+  {
+    "id": 110,
+    "category": "lelah",
+    "text": "Dunia tidak akan runtuh hanya karena kamu memilih untuk berhenti sebentar.",
+    "author": "Anonim"
+  },
+  {
+    "id": 111,
+    "category": "lelah",
+    "text": "Kamu tidak perlu menyelesaikan semua persoalan dalam satu waktu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 112,
+    "category": "lelah",
+    "text": "Beri dirimu kesempatan untuk menjadi manusia, bukan mesin yang selalu bekerja.",
+    "author": "Anonim"
+  },
+  {
+    "id": 113,
+    "category": "lelah",
+    "text": "Mungkin yang kamu butuhkan bukan motivasi baru, melainkan istirahat yang cukup.",
+    "author": "Anonim"
+  },
+  {
+    "id": 114,
+    "category": "lelah",
+    "text": "Jangan biarkan tuntutan hari ini membuatmu lupa menikmati hal-hal sederhana.",
+    "author": "Anonim"
+  },
+  {
+    "id": 115,
+    "category": "lelah",
+    "text": "Kamu sudah melakukan yang terbaik dengan kemampuan yang kamu miliki hari ini.",
+    "author": "Anonim"
+  },
+  {
+    "id": 116,
+    "category": "lelah",
+    "text": "Tidak semua kelelahan harus dibalas dengan memaksakan diri lebih keras.",
+    "author": "Anonim"
+  },
+  {
+    "id": 117,
+    "category": "lelah",
+    "text": "Pelan-pelan saja. Hidup bukan perlombaan yang mengharuskanmu selalu berada di depan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 118,
+    "category": "lelah",
+    "text": "Kamu boleh mengubah rencana ketika keadaan ternyata tidak semudah yang dibayangkan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 119,
+    "category": "lelah",
+    "text": "Jangan menjadikan kesibukan sebagai alasan untuk terus mengabaikan dirimu sendiri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 120,
+    "category": "lelah",
+    "text": "Ada kekuatan dalam keputusan sederhana untuk mengambil jeda.",
+    "author": "Anonim"
+  },
+  {
+    "id": 121,
+    "category": "lelah",
+    "text": "Kamu tidak tertinggal hanya karena membutuhkan waktu lebih lama.",
+    "author": "Anonim"
+  },
+  {
+    "id": 122,
+    "category": "lelah",
+    "text": "Hari yang tidak produktif tetap merupakan bagian dari hidup yang berharga.",
+    "author": "Anonim"
+  },
+  {
+    "id": 123,
+    "category": "lelah",
+    "text": "Tidak perlu merasa bersalah karena sesekali memilih dirimu sendiri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 124,
+    "category": "lelah",
+    "text": "Beban yang terasa berat hari ini tidak harus kamu pikul sendirian.",
+    "author": "Anonim"
+  },
+  {
+    "id": 125,
+    "category": "lelah",
+    "text": "Kamu boleh memulai kembali setelah hari yang berantakan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 126,
+    "category": "lelah",
+    "text": "Jangan tuntut dirimu selalu baik-baik saja hanya karena orang lain menganggapmu kuat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 127,
+    "category": "lelah",
+    "text": "Kadang, pencapaian terbaik hari ini adalah berhasil melewati hari dengan penuh kesabaran.",
+    "author": "Anonim"
+  },
+  {
+    "id": 128,
+    "category": "lelah",
+    "text": "Kamu tidak kehilangan potensi hanya karena sedang kehabisan energi.",
+    "author": "Anonim"
+  },
+  {
+    "id": 129,
+    "category": "lelah",
+    "text": "Sisakan sedikit waktu untuk hal-hal yang membuatmu merasa hidup.",
+    "author": "Anonim"
+  },
+  {
+    "id": 130,
+    "category": "lelah",
+    "text": "Semoga kamu tidak terlalu sibuk mengejar hari esok hingga melupakan dirimu hari ini.",
+    "author": "Anonim"
+  },
+
+  {
+    "id": 131,
+    "category": "sendiri",
+    "text": "Merasa sendiri bukan berarti kamu tidak pantas untuk dipahami.",
+    "author": "Anonim"
+  },
+  {
+    "id": 132,
+    "category": "sendiri",
+    "text": "Tidak semua orang harus memahami perjalananmu agar perjalanan itu tetap berarti.",
+    "author": "Anonim"
+  },
+  {
+    "id": 133,
+    "category": "sendiri",
+    "text": "Ada kalanya kamu perlu mendengarkan dirimu sendiri sebelum mencari jawaban dari orang lain.",
+    "author": "Anonim"
+  },
+  {
+    "id": 134,
+    "category": "sendiri",
+    "text": "Kesendirian tidak selalu berarti kesepian. Terkadang itu ruang untuk mengenal diri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 135,
+    "category": "sendiri",
+    "text": "Kamu tetap layak mendapatkan perhatian, bahkan ketika tidak ada yang menyadari perjuanganmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 136,
+    "category": "sendiri",
+    "text": "Tidak perlu mengecilkan perasaanmu hanya agar orang lain merasa nyaman.",
+    "author": "Anonim"
+  },
+  {
+    "id": 137,
+    "category": "sendiri",
+    "text": "Mungkin belum menemukan tempat yang tepat bukan berarti kamu tidak memiliki tempat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 138,
+    "category": "sendiri",
+    "text": "Kamu tidak harus selalu menjadi pendengar bagi semua orang. Kamu juga boleh didengarkan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 139,
+    "category": "sendiri",
+    "text": "Ada banyak orang yang belum kamu temui dan mungkin akan menghargai kehadiranmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 140,
+    "category": "sendiri",
+    "text": "Jangan menyimpulkan bahwa kamu tidak berarti hanya karena seseorang gagal melihat nilaimu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 141,
+    "category": "sendiri",
+    "text": "Kamu boleh merindukan seseorang tanpa harus kembali ke keadaan yang menyakitkan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 142,
+    "category": "sendiri",
+    "text": "Tidak semua hubungan harus dipertahankan dengan mengorbankan ketenangan diri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 143,
+    "category": "sendiri",
+    "text": "Kehadiranmu tidak perlu dibuktikan dengan terus-menerus berusaha menyenangkan semua orang.",
+    "author": "Anonim"
+  },
+  {
+    "id": 144,
+    "category": "sendiri",
+    "text": "Belajarlah menikmati waktu bersama diri sendiri tanpa merasa harus selalu mencari keramaian.",
+    "author": "Anonim"
+  },
+  {
+    "id": 145,
+    "category": "sendiri",
+    "text": "Kamu tidak aneh hanya karena cara berpikirmu berbeda dari kebanyakan orang.",
+    "author": "Anonim"
+  },
+  {
+    "id": 146,
+    "category": "sendiri",
+    "text": "Ada perasaan yang sulit dijelaskan, tetapi tetap layak untuk dihargai.",
+    "author": "Anonim"
+  },
+  {
+    "id": 147,
+    "category": "sendiri",
+    "text": "Jangan menunggu seseorang datang untuk mulai memperlakukan dirimu dengan baik.",
+    "author": "Anonim"
+  },
+  {
+    "id": 148,
+    "category": "sendiri",
+    "text": "Kamu boleh membutuhkan orang lain. Meminta ditemani bukan tanda kelemahan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 149,
+    "category": "sendiri",
+    "text": "Tidak semua percakapan harus ramai. Terkadang satu orang yang mau mendengarkan sudah berarti.",
+    "author": "Anonim"
+  },
+  {
+    "id": 150,
+    "category": "sendiri",
+    "text": "Jangan biarkan pengalaman ditinggalkan membuatmu percaya bahwa kamu sulit dicintai.",
+    "author": "Anonim"
+  },
+  {
+    "id": 151,
+    "category": "sendiri",
+    "text": "Kamu boleh membangun kehidupan yang menyenangkan meskipun sedang tidak ditemani siapa pun.",
+    "author": "Anonim"
+  },
+  {
+    "id": 152,
+    "category": "sendiri",
+    "text": "Tidak semua orang akan menetap, tetapi setiap pertemuan bisa mengajarkan sesuatu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 153,
+    "category": "sendiri",
+    "text": "Jadilah tempat pulang yang baik bagi dirimu sendiri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 154,
+    "category": "sendiri",
+    "text": "Kamu tidak harus memiliki banyak teman untuk memiliki kehidupan yang bermakna.",
+    "author": "Anonim"
+  },
+  {
+    "id": 155,
+    "category": "sendiri",
+    "text": "Ada perbedaan antara menikmati kesendirian dan memendam semua perasaan sendirian.",
+    "author": "Anonim"
+  },
+  {
+    "id": 156,
+    "category": "sendiri",
+    "text": "Jangan takut membuka ruang bagi orang-orang yang benar-benar menghargaimu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 157,
+    "category": "sendiri",
+    "text": "Kehilangan satu tempat bukan berarti seluruh dunia tertutup untukmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 158,
+    "category": "sendiri",
+    "text": "Kamu tidak perlu menjadi orang lain agar bisa diterima.",
+    "author": "Anonim"
+  },
+  {
+    "id": 159,
+    "category": "sendiri",
+    "text": "Mungkin hari ini terasa sepi, tetapi kesempatan untuk bertemu hal baik masih terbuka.",
+    "author": "Anonim"
+  },
+  {
+    "id": 160,
+    "category": "sendiri",
+    "text": "Semoga kamu bertemu orang-orang yang membuatmu merasa cukup menjadi dirimu sendiri.",
+    "author": "Anonim"
+  },
+
+  {
+    "id": 161,
+    "category": "ragu",
+    "text": "Tidak semua keputusan harus terasa sempurna sebelum kamu berani mengambil langkah.",
+    "author": "Anonim"
+  },
+  {
+    "id": 162,
+    "category": "ragu",
+    "text": "Kamu tidak akan menemukan semua jawaban hanya dengan terus memikirkannya.",
+    "author": "Anonim"
+  },
+  {
+    "id": 163,
+    "category": "ragu",
+    "text": "Keraguan boleh hadir, tetapi jangan biarkan ia mengambil seluruh kesempatanmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 164,
+    "category": "ragu",
+    "text": "Tidak tahu bagaimana hasilnya bukan alasan untuk tidak pernah mencoba.",
+    "author": "Anonim"
+  },
+  {
+    "id": 165,
+    "category": "ragu",
+    "text": "Kamu boleh belajar sambil berjalan. Tidak semua hal harus dikuasai sejak awal.",
+    "author": "Anonim"
+  },
+  {
+    "id": 166,
+    "category": "ragu",
+    "text": "Jangan membandingkan langkah pertamamu dengan perjalanan panjang orang lain.",
+    "author": "Anonim"
+  },
+  {
+    "id": 167,
+    "category": "ragu",
+    "text": "Kesalahan bukan bukti bahwa kamu tidak mampu. Itu bagian dari proses memahami.",
+    "author": "Anonim"
+  },
+  {
+    "id": 168,
+    "category": "ragu",
+    "text": "Terkadang keberanian muncul bukan karena kamu yakin, tetapi karena kamu bersedia mencoba.",
+    "author": "Anonim"
+  },
+  {
+    "id": 169,
+    "category": "ragu",
+    "text": "Jangan biarkan ketakutan terhadap penilaian orang lain menentukan seluruh pilihan hidupmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 170,
+    "category": "ragu",
+    "text": "Kamu tidak harus mengetahui seluruh perjalanan untuk menentukan langkah berikutnya.",
+    "author": "Anonim"
+  },
+  {
+    "id": 171,
+    "category": "ragu",
+    "text": "Kesempatan tidak selalu datang ketika kamu sudah merasa siap.",
+    "author": "Anonim"
+  },
+  {
+    "id": 172,
+    "category": "ragu",
+    "text": "Berani bertanya jauh lebih baik daripada terus berpura-pura memahami.",
+    "author": "Anonim"
+  },
+  {
+    "id": 173,
+    "category": "ragu",
+    "text": "Jangan menjadikan satu kegagalan sebagai ukuran kemampuanmu selamanya.",
+    "author": "Anonim"
+  },
+  {
+    "id": 174,
+    "category": "ragu",
+    "text": "Kamu berhak mencoba sesuatu yang baru meskipun belum ada jaminan keberhasilan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 175,
+    "category": "ragu",
+    "text": "Kadang keputusan terbaik bukan yang paling mudah, melainkan yang paling jujur terhadap dirimu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 176,
+    "category": "ragu",
+    "text": "Tidak perlu menunggu rasa takut menghilang untuk mulai melangkah.",
+    "author": "Anonim"
+  },
+  {
+    "id": 177,
+    "category": "ragu",
+    "text": "Kamu boleh mengubah pilihan setelah mendapatkan pemahaman yang lebih baik.",
+    "author": "Anonim"
+  },
+  {
+    "id": 178,
+    "category": "ragu",
+    "text": "Jangan terlalu sibuk mencari kepastian hingga melewatkan kesempatan untuk berkembang.",
+    "author": "Anonim"
+  },
+  {
+    "id": 179,
+    "category": "ragu",
+    "text": "Setiap orang pernah menjadi pemula. Tidak ada alasan untuk malu memulai.",
+    "author": "Anonim"
+  },
+  {
+    "id": 180,
+    "category": "ragu",
+    "text": "Kepercayaan diri juga tumbuh setelah kamu membuktikan kepada diri sendiri bahwa kamu mampu mencoba.",
+    "author": "Anonim"
+  },
+  {
+    "id": 181,
+    "category": "ragu",
+    "text": "Jangan biarkan kemungkinan buruk menghapus semua kemungkinan baik.",
+    "author": "Anonim"
+  },
+  {
+    "id": 182,
+    "category": "ragu",
+    "text": "Kamu tidak harus memiliki jawaban yang sama dengan orang-orang di sekitarmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 183,
+    "category": "ragu",
+    "text": "Pilihlah berdasarkan nilai yang kamu yakini, bukan hanya karena takut berbeda.",
+    "author": "Anonim"
+  },
+  {
+    "id": 184,
+    "category": "ragu",
+    "text": "Satu langkah kecil dapat memberikan jawaban yang tidak ditemukan dalam seribu pertimbangan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 185,
+    "category": "ragu",
+    "text": "Tidak semua peluang harus diambil, tetapi jangan menolaknya hanya karena merasa tidak pantas.",
+    "author": "Anonim"
+  },
+  {
+    "id": 186,
+    "category": "ragu",
+    "text": "Belajar mempercayai diri sendiri dimulai dari menghargai keputusan-keputusan kecil.",
+    "author": "Anonim"
+  },
+  {
+    "id": 187,
+    "category": "ragu",
+    "text": "Jangan menunggu pengakuan orang lain untuk percaya pada potensi yang sedang kamu bangun.",
+    "author": "Anonim"
+  },
+  {
+    "id": 188,
+    "category": "ragu",
+    "text": "Kamu mungkin belum ahli sekarang, tetapi kamu selalu punya ruang untuk belajar.",
+    "author": "Anonim"
+  },
+  {
+    "id": 189,
+    "category": "ragu",
+    "text": "Keputusan yang tidak sempurna tetap bisa menjadi awal dari pengalaman yang berharga.",
+    "author": "Anonim"
+  },
+  {
+    "id": 190,
+    "category": "ragu",
+    "text": "Percayalah bahwa dirimu mampu belajar menghadapi hal-hal yang belum pernah kamu temui.",
+    "author": "Anonim"
+  },
+
+  {
+    "id": 191,
+    "category": "berjuang",
+    "text": "Hasil yang besar sering kali dibangun dari usaha kecil yang dilakukan berulang kali.",
+    "author": "Anonim"
+  },
+  {
+    "id": 192,
+    "category": "berjuang",
+    "text": "Jangan berhenti menghargai proses hanya karena hasilnya belum terlihat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 193,
+    "category": "berjuang",
+    "text": "Setiap langkah yang kamu ambil hari ini sedang membentuk kemungkinan untuk hari esok.",
+    "author": "Anonim"
+  },
+  {
+    "id": 194,
+    "category": "berjuang",
+    "text": "Kamu tidak harus bergerak cepat. Yang penting, jangan kehilangan alasan untuk terus bertumbuh.",
+    "author": "Anonim"
+  },
+  {
+    "id": 195,
+    "category": "berjuang",
+    "text": "Perjalanan panjang tetap dimulai dari satu keputusan sederhana untuk mencoba.",
+    "author": "Anonim"
+  },
+  {
+    "id": 196,
+    "category": "berjuang",
+    "text": "Jangan menyerah pada tujuan hanya karena prosesnya tidak berjalan sesuai rencana.",
+    "author": "Anonim"
+  },
+  {
+    "id": 197,
+    "category": "berjuang",
+    "text": "Kamu sedang membangun sesuatu yang mungkin belum bisa dilihat orang lain.",
+    "author": "Anonim"
+  },
+  {
+    "id": 198,
+    "category": "berjuang",
+    "text": "Konsistensi kecil sering kali lebih berarti daripada semangat besar yang hanya sesaat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 199,
+    "category": "berjuang",
+    "text": "Jangan biarkan perjalanan yang sulit membuatmu lupa alasan pertama kamu memulai.",
+    "author": "Anonim"
+  },
+  {
+    "id": 200,
+    "category": "berjuang",
+    "text": "Kemajuan tidak selalu terlihat, tetapi usaha yang kamu lakukan tetap memiliki arti.",
+    "author": "Anonim"
+  },
+  {
+    "id": 201,
+    "category": "berjuang",
+    "text": "Boleh mengubah strategi, tetapi jangan terburu-buru menganggap dirimu gagal.",
+    "author": "Anonim"
+  },
+  {
+    "id": 202,
+    "category": "berjuang",
+    "text": "Masa depan dibentuk oleh banyak pilihan kecil yang kamu ambil hari ini.",
+    "author": "Anonim"
+  },
+  {
+    "id": 203,
+    "category": "berjuang",
+    "text": "Kamu tidak harus membuktikan apa pun kepada semua orang. Fokuslah pada pertumbuhanmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 204,
+    "category": "berjuang",
+    "text": "Jadikan kesulitan sebagai kesempatan untuk mengenali kemampuan yang belum pernah kamu gunakan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 205,
+    "category": "berjuang",
+    "text": "Jangan menunggu semuanya mudah untuk mulai melakukan sesuatu yang berarti.",
+    "author": "Anonim"
+  },
+  {
+    "id": 206,
+    "category": "berjuang",
+    "text": "Kamu boleh memulai dari tempat yang sederhana dengan impian yang besar.",
+    "author": "Anonim"
+  },
+  {
+    "id": 207,
+    "category": "berjuang",
+    "text": "Satu hari buruk tidak menghapus semua usaha baik yang sudah kamu lakukan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 208,
+    "category": "berjuang",
+    "text": "Jangan takut mengulang proses. Terkadang pengulangan adalah cara terbaik untuk memahami.",
+    "author": "Anonim"
+  },
+  {
+    "id": 209,
+    "category": "berjuang",
+    "text": "Tidak semua perjuangan mendapatkan tepuk tangan, tetapi bukan berarti perjuangan itu sia-sia.",
+    "author": "Anonim"
+  },
+  {
+    "id": 210,
+    "category": "berjuang",
+    "text": "Berikan kesempatan kepada dirimu untuk berkembang melebihi versi kemarin.",
+    "author": "Anonim"
+  },
+  {
+    "id": 211,
+    "category": "berjuang",
+    "text": "Jangan mengabaikan kemajuan hanya karena kamu masih memiliki banyak hal untuk dipelajari.",
+    "author": "Anonim"
+  },
+  {
+    "id": 212,
+    "category": "berjuang",
+    "text": "Kamu tidak perlu melihat garis akhir untuk mengetahui bahwa langkahmu berarti.",
+    "author": "Anonim"
+  },
+  {
+    "id": 213,
+    "category": "berjuang",
+    "text": "Keberhasilan bukan hanya tentang sampai di tujuan, tetapi juga tentang siapa dirimu selama perjalanan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 214,
+    "category": "berjuang",
+    "text": "Teruslah belajar, sebab kemampuan yang kamu miliki hari ini masih bisa berkembang.",
+    "author": "Anonim"
+  },
+  {
+    "id": 215,
+    "category": "berjuang",
+    "text": "Kegagalan dapat menjadi bahan evaluasi, bukan alasan untuk meragukan seluruh kemampuanmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 216,
+    "category": "berjuang",
+    "text": "Hal-hal besar membutuhkan kesabaran untuk melewati bagian-bagian yang tidak menyenangkan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 217,
+    "category": "berjuang",
+    "text": "Jangan terlalu keras pada diri sendiri ketika sedang belajar menjadi lebih baik.",
+    "author": "Anonim"
+  },
+  {
+    "id": 218,
+    "category": "berjuang",
+    "text": "Setiap usaha yang dilakukan dengan kesungguhan dapat menjadi bekal untuk langkah berikutnya.",
+    "author": "Anonim"
+  },
+  {
+    "id": 219,
+    "category": "berjuang",
+    "text": "Tetaplah melangkah, meskipun hari ini kemajuanmu hanya sebesar satu langkah kecil.",
+    "author": "Anonim"
+  },
+  {
+    "id": 220,
+    "category": "berjuang",
+    "text": "Suatu hari nanti, kamu mungkin akan berterima kasih kepada dirimu yang tidak berhenti belajar.",
+    "author": "Anonim"
+  },
+
+  {
+    "id": 221,
+    "category": "tenang",
+    "text": "Tidak semua hal membutuhkan respons seketika. Beri dirimu waktu untuk memahami.",
+    "author": "Anonim"
+  },
+  {
+    "id": 222,
+    "category": "tenang",
+    "text": "Ketenangan dimulai ketika kamu berhenti memaksa segala sesuatu berjalan sesuai keinginan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 223,
+    "category": "tenang",
+    "text": "Nikmati hal sederhana yang masih bisa kamu temukan di tengah kesibukan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 224,
+    "category": "tenang",
+    "text": "Kamu tidak harus membawa semua kekhawatiran hari ini ke dalam hari esok.",
+    "author": "Anonim"
+  },
+  {
+    "id": 225,
+    "category": "tenang",
+    "text": "Ada hal yang bisa diperbaiki, ada yang perlu diterima, dan ada yang harus dilepaskan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 226,
+    "category": "tenang",
+    "text": "Jangan biarkan pikiran tentang masa depan mencuri kesempatanmu menikmati hari ini.",
+    "author": "Anonim"
+  },
+  {
+    "id": 227,
+    "category": "tenang",
+    "text": "Terkadang, jawaban terbaik datang setelah kamu memberi pikiranmu ruang untuk beristirahat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 228,
+    "category": "tenang",
+    "text": "Kamu boleh menerima bahwa tidak semua hal berada dalam kendalimu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 229,
+    "category": "tenang",
+    "text": "Tidak perlu terburu-buru memahami semuanya. Beberapa hal membutuhkan waktu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 230,
+    "category": "tenang",
+    "text": "Biarkan hari ini berjalan satu per satu, tanpa harus memikirkan semuanya sekaligus.",
+    "author": "Anonim"
+  },
+  {
+    "id": 231,
+    "category": "tenang",
+    "text": "Ketenangan bukan tentang hidup tanpa masalah, melainkan belajar menghadapinya dengan lebih bijak.",
+    "author": "Anonim"
+  },
+  {
+    "id": 232,
+    "category": "tenang",
+    "text": "Jangan mencari kedamaian dengan terus membandingkan hidupmu dengan kehidupan orang lain.",
+    "author": "Anonim"
+  },
+  {
+    "id": 233,
+    "category": "tenang",
+    "text": "Tarik napas dan ingat bahwa kamu sedang menjalani hidup, bukan mengejar kesempurnaan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 234,
+    "category": "tenang",
+    "text": "Ada keindahan dalam menerima bahwa hidup tidak selalu berjalan sesuai perkiraan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 235,
+    "category": "tenang",
+    "text": "Jangan biarkan hal yang belum terjadi mengganggu hal baik yang sedang berlangsung.",
+    "author": "Anonim"
+  },
+  {
+    "id": 236,
+    "category": "tenang",
+    "text": "Kamu boleh memilih untuk tidak terlibat dalam setiap hal yang mengusik pikiranmu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 237,
+    "category": "tenang",
+    "text": "Tidak semua pertanyaan harus dijawab hari ini.",
+    "author": "Anonim"
+  },
+  {
+    "id": 238,
+    "category": "tenang",
+    "text": "Belajar menerima keadaan bukan berarti berhenti berusaha memperbaikinya.",
+    "author": "Anonim"
+  },
+  {
+    "id": 239,
+    "category": "tenang",
+    "text": "Sesekali, jauhkan dirimu dari kebisingan agar bisa mendengar apa yang sebenarnya kamu butuhkan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 240,
+    "category": "tenang",
+    "text": "Jangan terlalu lama tinggal dalam penyesalan atas sesuatu yang sudah berlalu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 241,
+    "category": "tenang",
+    "text": "Hidup tidak selalu meminta jawaban cepat. Terkadang cukup dijalani dengan penuh kesadaran.",
+    "author": "Anonim"
+  },
+  {
+    "id": 242,
+    "category": "tenang",
+    "text": "Kamu bisa mengusahakan yang terbaik tanpa harus mengendalikan seluruh hasilnya.",
+    "author": "Anonim"
+  },
+  {
+    "id": 243,
+    "category": "tenang",
+    "text": "Jangan lupa bahwa ada banyak hal baik yang tetap hadir meskipun hari sedang sulit.",
+    "author": "Anonim"
+  },
+  {
+    "id": 244,
+    "category": "tenang",
+    "text": "Berdamailah dengan proses yang tidak bisa kamu percepat.",
+    "author": "Anonim"
+  },
+  {
+    "id": 245,
+    "category": "tenang",
+    "text": "Kamu tidak harus mengikuti setiap suara yang menuntutmu menjadi sesuatu.",
+    "author": "Anonim"
+  },
+  {
+    "id": 246,
+    "category": "tenang",
+    "text": "Sisihkan waktu untuk diam, memperhatikan, dan menyadari bahwa kamu masih memiliki banyak hal untuk disyukuri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 247,
+    "category": "tenang",
+    "text": "Jangan biarkan satu kejadian menentukan bagaimana kamu memandang seluruh kehidupan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 248,
+    "category": "tenang",
+    "text": "Kamu boleh melepaskan sesuatu yang tidak lagi bisa kamu kendalikan.",
+    "author": "Anonim"
+  },
+  {
+    "id": 249,
+    "category": "tenang",
+    "text": "Hari ini tidak harus sempurna untuk tetap memiliki sesuatu yang patut disyukuri.",
+    "author": "Anonim"
+  },
+  {
+    "id": 250,
+    "category": "tenang",
+    "text": "Semoga kamu menemukan kedamaian dalam perjalanan, bukan hanya ketika sudah sampai tujuan.",
+    "author": "Anonim"
+  }
 ]
