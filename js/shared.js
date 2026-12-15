@@ -1,4 +1,4 @@
-// === SAFE'space — Shared v16 (day + night mode) ===
+// === SAFE'space — Shared v17 (day + night mode + perf) ===
 (function () {
   const CSS = `
   :root{--sage:#7CA36B;--lavender:#AE93CB;--cream:#F2EBDC;--blush:#DA9C9C;--gold:#C79A58}
@@ -14,11 +14,11 @@
   }
   body{
     background:transparent;isolation:isolate;padding-bottom:130px;
-    opacity:0;animation:ssBodyIn .32s ease-out .02s forwards;will-change:opacity;
+    opacity:0;animation:ssBodyIn .18s ease-out .02s forwards;will-change:opacity;
     -webkit-tap-highlight-color:transparent;
   }
   @keyframes ssBodyIn{to{opacity:1}}
-  body.ss-exit{animation:none!important;opacity:0!important;transition:opacity .16s ease!important;pointer-events:none}
+  body.ss-exit{animation:none!important;opacity:0!important;transition:opacity .10s ease!important;pointer-events:none}
 
   @keyframes ssLava1{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(4vw,-4vw) scale(1.08)}66%{transform:translate(-2vw,3vw) scale(.96)}}
   @keyframes ssLava2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-5vw,-3vw) scale(1.06)}}
@@ -427,6 +427,24 @@
     .ss-bn-pill{filter:none!important}
     .ss-bn-item{transition:none!important}
   }
+
+  /* ===== PERFORMANCE: blur ringan di mobile (desktop tetap full) ===== */
+  @media (max-width: 768px) {
+    #island,
+    .ss-brand,
+    .ss-theme-btn,
+    .ss-feedback,
+    .ss-bottomnav-inner::before,
+    .ss-bn-pill,
+    .ss-help-card,
+    .glass-card,
+    .info-card,
+    .quote-card,
+    .contact-card {
+      backdrop-filter: blur(8px) !important;
+      -webkit-backdrop-filter: blur(8px) !important;
+    }
+  }
   `;
 
   const styleEl = document.createElement('style');
@@ -644,7 +662,7 @@
       if (!href.endsWith('.html')) return;
       e.preventDefault();
       document.body.classList.add('ss-exit');
-      setTimeout(() => { window.location.href = href; }, 160);
+      setTimeout(() => { window.location.href = href; }, 100);
     });
   }
 
@@ -745,7 +763,7 @@
           active = item;
           setTimeout(() => {
             document.body.classList.add('ss-exit');
-            setTimeout(() => { window.location.href = item.getAttribute('href'); }, 160);
+            setTimeout(() => { window.location.href = item.getAttribute('href'); }, 100);
           }, 120);
         } else {
           const from = active ? getPos(active) : { x: 0, w: 0 };
@@ -766,7 +784,7 @@
             setPill(item, true);
             setTimeout(() => {
               document.body.classList.add('ss-exit');
-              setTimeout(() => { window.location.href = item.getAttribute('href'); }, 160);
+              setTimeout(() => { window.location.href = item.getAttribute('href'); }, 100);
             }, 280);
           }, 180);
         }
