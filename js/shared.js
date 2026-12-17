@@ -1,4 +1,4 @@
-// === SAFE'space — Shared v18 (day + night mode + perf + touch) ===
+// === SAFE'space — Shared v19 (day + night + touch + feedback modal) ===
 (function () {
   const CSS = `
   :root{--sage:#7CA36B;--lavender:#AE93CB;--cream:#F2EBDC;--blush:#DA9C9C;--gold:#C79A58}
@@ -139,6 +139,7 @@
     display:inline-flex;align-items:center;gap:7px;
     height:52px;padding:0 20px;border-radius:999px;
     color:#3f5940;font-size:13px;font-weight:700;text-decoration:none;
+    font-family:inherit;cursor:pointer;
     transition:transform .3s cubic-bezier(.34,1.56,.64,1),color .25s;
     position:relative;
     background:rgba(255,255,255,.22);
@@ -250,6 +251,202 @@
   }
 
   /* ========================================================
+     ========== FEEDBACK MODAL ==============================
+     ======================================================== */
+  .ss-modal-backdrop{
+    position:fixed;inset:0;
+    background:rgba(21,20,32,.55);
+    z-index:100;
+    display:flex;align-items:center;justify-content:center;
+    padding:16px;
+    opacity:0;visibility:hidden;
+    transition:opacity .25s ease, visibility .25s ease;
+  }
+  .ss-modal-backdrop.show{opacity:1;visibility:visible}
+
+  .ss-modal{
+    position:relative;
+    background:rgba(255,255,255,.92);
+    backdrop-filter:blur(24px) saturate(220%);
+    -webkit-backdrop-filter:blur(24px) saturate(220%);
+    border:1.5px solid rgba(255,255,255,.85);
+    border-radius:26px;
+    box-shadow:
+      inset 0 3px 6px rgba(255,255,255,.92),
+      0 24px 60px rgba(55,65,81,.35),
+      0 8px 20px rgba(55,65,81,.15);
+    max-width:460px;
+    width:100%;
+    max-height:90vh;
+    max-height:90dvh;
+    display:flex;flex-direction:column;
+    transform:scale(.94) translateY(12px);
+    transition:transform .3s cubic-bezier(.34,1.56,.64,1);
+    color:#1f2937;
+    overflow:hidden;
+  }
+  .ss-modal-backdrop.show .ss-modal{transform:scale(1) translateY(0)}
+
+  .ss-modal-header{
+    flex-shrink:0;
+    padding:20px 24px 14px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    border-bottom:1px solid rgba(124,163,107,.15);
+  }
+  .ss-modal-title{
+    font-size:18px;font-weight:700;color:#1f2937;
+    margin:0;letter-spacing:-.01em;
+  }
+  .ss-modal-close{
+    width:32px;height:32px;border-radius:999px;border:none;
+    background:rgba(124,163,107,.12);color:#4b5563;
+    font-size:20px;font-weight:700;line-height:1;
+    cursor:pointer;display:flex;align-items:center;justify-content:center;
+    transition:background .2s ease, color .2s ease;
+    font-family:inherit;
+  }
+  .ss-modal-close:hover{background:rgba(124,163,107,.25);color:#1f2937}
+
+  .ss-modal-body{
+    flex:1;padding:16px 24px 8px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+  }
+  .ss-modal-intro{
+    font-size:13px;color:#6b7280;line-height:1.5;
+    margin:0 0 16px;
+  }
+  .ss-modal-label{
+    display:block;
+    font-size:12px;font-weight:700;color:#4b5563;
+    margin-bottom:6px;
+    margin-top:14px;
+  }
+  .ss-modal-label:first-of-type{margin-top:0}
+
+  .ss-modal-pills{
+    display:flex;flex-wrap:wrap;gap:6px;
+    margin-bottom:4px;
+  }
+  .ss-modal-pill{
+    padding:8px 14px;border-radius:999px;
+    background:rgba(255,255,255,.7);
+    border:1.5px solid rgba(124,163,107,.25);
+    font-family:inherit;font-size:13px;font-weight:600;color:#4b5563;
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .ss-modal-pill:hover{background:rgba(124,163,107,.12);border-color:rgba(124,163,107,.4)}
+  .ss-modal-pill.selected{
+    background:linear-gradient(180deg,#8DBA7A 0%,#6B9159 100%);
+    color:#fff;
+    border-color:rgba(255,255,255,.6);
+    box-shadow:0 4px 12px rgba(124,163,107,.35);
+  }
+  .ss-modal-pill:active{transform:scale(.96)}
+
+  .ss-modal-input,
+  .ss-modal-textarea{
+    width:100%;
+    padding:12px 16px;
+    border-radius:14px;
+    background:rgba(255,255,255,.75);
+    border:1.5px solid rgba(255,255,255,.85);
+    font-family:inherit;font-size:14px;color:#1f2937;
+    transition:border-color .3s, box-shadow .3s, background .3s;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.04);
+  }
+  .ss-modal-input::placeholder,
+  .ss-modal-textarea::placeholder{color:#9ca3af;font-weight:500}
+  .ss-modal-input:focus,
+  .ss-modal-textarea:focus{
+    outline:none;
+    border-color:rgba(124,163,107,.65);
+    box-shadow:0 0 0 3px rgba(124,163,107,.15);
+    background:rgba(255,255,255,.95);
+  }
+  .ss-modal-textarea{
+    resize:vertical;
+    min-height:100px;
+    line-height:1.5;
+  }
+
+  .ss-modal-footer{
+    flex-shrink:0;
+    padding:14px 24px 20px;
+    display:flex;gap:8px;justify-content:flex-end;
+    border-top:1px solid rgba(124,163,107,.15);
+  }
+  .ss-modal-btn-primary{
+    background:linear-gradient(180deg,#8DBA7A 0%,#6B9159 100%);
+    color:#fff;
+    padding:12px 24px;border-radius:999px;
+    border:1.5px solid rgba(255,255,255,.5);
+    font-family:inherit;font-weight:700;font-size:14px;
+    cursor:pointer;
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,.5),
+      0 6px 16px rgba(124,163,107,.35);
+    transition:transform .25s ease, opacity .25s ease, box-shadow .25s ease;
+  }
+  .ss-modal-btn-primary:not(:disabled):hover{
+    transform:translateY(-1px);
+    box-shadow:
+      inset 0 2px 4px rgba(255,255,255,.55),
+      0 10px 22px rgba(124,163,107,.45);
+  }
+  .ss-modal-btn-primary:not(:disabled):active{transform:scale(.97)}
+  .ss-modal-btn-primary:disabled{opacity:.4;cursor:not-allowed}
+
+  .ss-modal-btn-secondary{
+    background:transparent;
+    color:#6b7280;
+    padding:12px 24px;border-radius:999px;
+    border:1.5px solid rgba(124,163,107,.25);
+    font-family:inherit;font-weight:700;font-size:14px;
+    cursor:pointer;
+    transition:background .25s ease, color .25s ease;
+  }
+  .ss-modal-btn-secondary:hover{background:rgba(124,163,107,.08);color:#3f5940}
+
+  /* Night mode — modal */
+  html.theme-night .ss-modal{
+    background:rgba(40,36,55,.92);
+    border-color:rgba(255,255,255,.15);
+    color:#ece5d5;
+  }
+  html.theme-night .ss-modal-title{color:#ece5d5}
+  html.theme-night .ss-modal-close{background:rgba(255,255,255,.1);color:#c5bfaf}
+  html.theme-night .ss-modal-close:hover{background:rgba(255,255,255,.15);color:#fff}
+  html.theme-night .ss-modal-intro{color:#a8a29a}
+  html.theme-night .ss-modal-label{color:#b8b2a5}
+  html.theme-night .ss-modal-header{border-bottom-color:rgba(255,255,255,.1)}
+  html.theme-night .ss-modal-footer{border-top-color:rgba(255,255,255,.1)}
+  html.theme-night .ss-modal-input,
+  html.theme-night .ss-modal-textarea{
+    background:rgba(20,18,30,.5);
+    border-color:rgba(255,255,255,.15);
+    color:#ece5d5;
+    box-shadow:inset 0 2px 4px rgba(0,0,0,.25);
+  }
+  html.theme-night .ss-modal-input::placeholder,
+  html.theme-night .ss-modal-textarea::placeholder{color:#6b6558}
+  html.theme-night .ss-modal-input:focus,
+  html.theme-night .ss-modal-textarea:focus{
+    border-color:rgba(143,188,120,.7);
+    box-shadow:0 0 0 3px rgba(143,188,120,.2);
+    background:rgba(30,28,42,.7);
+  }
+  html.theme-night .ss-modal-pill{
+    background:rgba(255,255,255,.08);
+    border-color:rgba(255,255,255,.15);
+    color:#c5bfaf;
+  }
+  html.theme-night .ss-modal-pill:hover{background:rgba(255,255,255,.12)}
+  html.theme-night .ss-modal-btn-secondary{color:#c5bfaf;border-color:rgba(255,255,255,.15)}
+  html.theme-night .ss-modal-btn-secondary:hover{background:rgba(255,255,255,.08);color:#fff}
+
+  /* ========================================================
      ========== NIGHT MODE ==================================
      ======================================================== */
   html.theme-night{
@@ -262,19 +459,16 @@
   }
   html.theme-night body{color:#ece5d5}
 
-  /* Lava */
   html.theme-night .ss-lava-blob{opacity:.36}
   html.theme-night .ss-lava-1{background:radial-gradient(circle,rgba(100,160,80,.85) 0%,transparent 62%)}
   html.theme-night .ss-lava-2{background:radial-gradient(circle,rgba(150,120,200,.85) 0%,transparent 62%)}
   html.theme-night .ss-lava-3{background:radial-gradient(circle,rgba(200,120,140,.7) 0%,transparent 62%);opacity:.28}
   html.theme-night .ss-lava-4{background:radial-gradient(circle,rgba(180,140,80,.65) 0%,transparent 62%);opacity:.22}
 
-  /* Cursor lava */
   html.theme-night .ss-cursor-lava-1{background:radial-gradient(circle,rgba(150,120,200,.5) 0%,rgba(150,120,200,.12) 40%,transparent 72%)}
   html.theme-night .ss-cursor-lava-2{background:radial-gradient(circle,rgba(200,120,140,.45) 0%,rgba(200,120,140,.1) 40%,transparent 72%)}
   html.theme-night .ss-cursor-lava-3{background:radial-gradient(circle,rgba(100,160,80,.45) 0%,rgba(100,160,80,.12) 35%,transparent 70%)}
 
-  /* Island */
   html.theme-night #island{
     color:#ece5d5;
     background:rgba(40,36,55,.6);
@@ -291,7 +485,6 @@
     background:radial-gradient(ellipse 60% 50% at 50% 6%, rgba(255,255,255,.3) 0%, rgba(255,255,255,.1) 35%, transparent 60%);
   }
 
-  /* Top bar buttons */
   html.theme-night .ss-brand,
   html.theme-night .ss-feedback,
   html.theme-night .ss-theme-btn{
@@ -322,7 +515,6 @@
   html.theme-night .ss-theme-btn .icon-sun{display:block}
   html.theme-night .ss-theme-btn .icon-moon{display:none}
 
-  /* Bottom nav */
   html.theme-night .ss-bottomnav-inner::before{
     background:
       radial-gradient(ellipse 55% 40% at 50% 4%, rgba(255,255,255,.25) 0%, rgba(255,255,255,.06) 30%, transparent 65%),
@@ -354,14 +546,12 @@
   html.theme-night .ss-bn-item.is-hovered{color:#fff}
   html.theme-night .ss-bottomnav-inner.nav-hovering .ss-bn-item.is-active:not(.is-hovered){color:#8a8578}
 
-  /* Footer */
   html.theme-night .ss-footer{background:linear-gradient(180deg,rgba(30,28,42,.55) 0%,rgba(60,55,80,.5) 100%)}
   html.theme-night .ss-footer-link{background:rgba(40,36,55,.6);color:#c5bfaf;border-color:rgba(255,255,255,.15)}
   html.theme-night .ss-footer-link:hover{background:rgba(60,55,80,.85);color:#fff}
   html.theme-night .ss-help-card{background:rgba(40,36,55,.75);border-color:rgba(200,120,140,.4)}
   html.theme-night .ss-footer p{color:#a8a29a}
 
-  /* Tailwind common overrides */
   html.theme-night .text-gray-800{color:#f5f0e0 !important}
   html.theme-night .text-gray-700{color:#d8d2c4 !important}
   html.theme-night .text-gray-600{color:#b8b2a5 !important}
@@ -394,7 +584,6 @@
     box-shadow:0 4px 20px rgba(0,0,0,.35) !important;
   }
 
-  /* ===== Smooth theme transition ===== */
   html.theme-transitioning,
   html.theme-transitioning body,
   html.theme-transitioning .ss-brand,
@@ -408,7 +597,8 @@
   html.theme-transitioning .glass-card,
   html.theme-transitioning .info-card,
   html.theme-transitioning .quote-card,
-  html.theme-transitioning .contact-card{
+  html.theme-transitioning .contact-card,
+  html.theme-transitioning .ss-modal{
     transition:background .4s ease, background-color .4s ease, color .4s ease, border-color .4s ease, box-shadow .4s ease !important;
   }
   html.theme-transitioning .ss-bottomnav-inner::before{
@@ -428,7 +618,7 @@
     .ss-bn-item{transition:none!important}
   }
 
-  /* ===== PERFORMANCE: blur ringan di mobile (desktop tetap full) ===== */
+  /* PERFORMANCE: blur ringan di mobile */
   @media (max-width: 768px) {
     #island,
     .ss-brand,
@@ -440,7 +630,8 @@
     .glass-card,
     .info-card,
     .quote-card,
-    .contact-card {
+    .contact-card,
+    .ss-modal {
       backdrop-filter: blur(8px) !important;
       -webkit-backdrop-filter: blur(8px) !important;
     }
@@ -569,6 +760,41 @@
     </div>
   </footer>`;
 
+  // ===== Feedback modal markup =====
+  const FEEDBACK_MODAL = `
+  <div id="ss-fb-modal" class="ss-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ss-fb-title">
+    <div class="ss-modal">
+      <div class="ss-modal-header">
+        <h3 id="ss-fb-title" class="ss-modal-title">Kritik & Saran</h3>
+        <button class="ss-modal-close" type="button" aria-label="Tutup">×</button>
+      </div>
+      <div class="ss-modal-body">
+        <p class="ss-modal-intro">Bantu SAFE'space jadi lebih baik. Ceritakan pengalaman, saran, atau temuan bug-mu.</p>
+
+        <label class="ss-modal-label">Kategori (opsional)</label>
+        <div class="ss-modal-pills">
+          <button type="button" class="ss-modal-pill" data-cat="bug">🐛 Bug</button>
+          <button type="button" class="ss-modal-pill" data-cat="fitur">✨ Saran Fitur</button>
+          <button type="button" class="ss-modal-pill" data-cat="pujian">💚 Pujian</button>
+          <button type="button" class="ss-modal-pill" data-cat="lainnya">💬 Lainnya</button>
+        </div>
+
+        <label class="ss-modal-label" for="ss-fb-pesan">Pesan *</label>
+        <textarea id="ss-fb-pesan" class="ss-modal-textarea" placeholder="Tulis di sini..." maxlength="1000" rows="4"></textarea>
+
+        <label class="ss-modal-label" for="ss-fb-nama">Nama (opsional)</label>
+        <input id="ss-fb-nama" class="ss-modal-input" type="text" placeholder="Nama panggilanmu" maxlength="50" autocomplete="off">
+
+        <label class="ss-modal-label" for="ss-fb-kontak">Kontak (opsional)</label>
+        <input id="ss-fb-kontak" class="ss-modal-input" type="text" placeholder="WA atau email kalau mau dibalas" maxlength="80" autocomplete="off">
+      </div>
+      <div class="ss-modal-footer">
+        <button type="button" class="ss-modal-btn-secondary">Batal</button>
+        <button type="button" class="ss-modal-btn-primary ss-modal-submit" disabled>Kirim</button>
+      </div>
+    </div>
+  </div>`;
+
   document.body.insertAdjacentHTML('afterbegin', NAV);
 
   // ===== Dynamic Island =====
@@ -693,7 +919,6 @@
       pill.style.width = (p.w - 12) + 'px';
     }
 
-    // Dock zoom helper — dipakai bareng oleh mouse + touch
     function applyDockAt(clientX) {
       const cr = container.getBoundingClientRect();
       const innerLeft = cr.left + container.clientLeft;
@@ -730,7 +955,6 @@
 
     window.addEventListener('resize', () => setPill(hovered || active, false), { passive: true });
 
-    // ===== HOVER (desktop mouse) =====
     container.addEventListener('mousemove', (e) => {
       const closest = applyDockAt(e.clientX);
       if (closest === active) {
@@ -749,7 +973,6 @@
 
     container.addEventListener('mouseleave', resetDock);
 
-    // ===== TOUCH (mobile) =====
     container.addEventListener('touchstart', (e) => {
       if (!e.touches || !e.touches[0]) return;
       const closest = applyDockAt(e.touches[0].clientX);
@@ -778,8 +1001,6 @@
     }, { passive: true });
 
     container.addEventListener('touchend', () => {
-      // Jangan langsung reset kalau barusan tap tab — biar click handler yang urus
-      // Reset cuma kalau user swipe dan nggak jadi tap
       setTimeout(() => {
         if (hovered === null) {
           items.forEach(el => { el.style.transform = ''; });
@@ -792,7 +1013,6 @@
 
     container.addEventListener('touchcancel', resetDock, { passive: true });
 
-    // ===== Click handler =====
     items.forEach(item => {
       item.addEventListener('click', (e) => {
         if (item === active && !hovered) return;
@@ -844,6 +1064,115 @@
     });
   }
 
+  // ===== Feedback Modal =====
+  const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxtQjX3vr6VWI7vAh_qHnPuPMEIkzd4HnTM26_hxQd4wrQDb9R3It8iOmLZfYCPIbLz/exec';
+
+  function setupFeedbackModal() {
+    document.body.insertAdjacentHTML('beforeend', FEEDBACK_MODAL);
+
+    const backdrop = document.getElementById('ss-fb-modal');
+    const closeBtn = backdrop.querySelector('.ss-modal-close');
+    const cancelBtn = backdrop.querySelector('.ss-modal-btn-secondary');
+    const submitBtn = backdrop.querySelector('.ss-modal-submit');
+    const textarea = backdrop.querySelector('#ss-fb-pesan');
+    const namaInput = backdrop.querySelector('#ss-fb-nama');
+    const kontakInput = backdrop.querySelector('#ss-fb-kontak');
+    const pills = backdrop.querySelectorAll('.ss-modal-pill');
+
+    let selectedKategori = '';
+
+    const triggerBtn = document.querySelector('.ss-feedback');
+    if (triggerBtn) {
+      triggerBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        openModal();
+      });
+    }
+
+    function openModal() {
+      backdrop.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => textarea.focus(), 280);
+    }
+
+    function closeModal() {
+      backdrop.classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    function resetForm() {
+      textarea.value = '';
+      namaInput.value = '';
+      kontakInput.value = '';
+      selectedKategori = '';
+      pills.forEach(p => p.classList.remove('selected'));
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Kirim';
+    }
+
+    closeBtn.addEventListener('click', closeModal);
+    cancelBtn.addEventListener('click', closeModal);
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.classList.contains('show')) closeModal();
+    });
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        pills.forEach(p => p.classList.remove('selected'));
+        pill.classList.add('selected');
+        selectedKategori = pill.dataset.cat;
+      });
+    });
+
+    textarea.addEventListener('input', () => {
+      submitBtn.disabled = !textarea.value.trim();
+    });
+
+    submitBtn.addEventListener('click', async () => {
+      const pesan = textarea.value.trim();
+      if (!pesan) return;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Mengirim...';
+
+      const formData = new URLSearchParams();
+      formData.append('type', 'kritik');
+      formData.append('kategori', selectedKategori || '');
+      formData.append('pesan', pesan);
+      formData.append('nama', namaInput.value.trim() || '');
+      formData.append('kontak', kontakInput.value.trim() || '');
+
+      try {
+        await Promise.race([
+          fetch(WEB_APP_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            redirect: 'follow',
+            body: formData,
+          }),
+          new Promise(resolve => setTimeout(resolve, 2000))
+        ]);
+
+        closeModal();
+        resetForm();
+
+        setTimeout(() => {
+          if (typeof window.ssShowIsland === 'function') {
+            window.ssShowIsland('Terima kasih! Masukanmu sangat berarti. 🌿', 2800);
+          }
+        }, 300);
+
+      } catch (err) {
+        console.error('Feedback error:', err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Kirim';
+      }
+    });
+  }
+
   // ===== Setup =====
   function setup() {
     document.body.insertAdjacentHTML('beforeend', FOOTER);
@@ -856,6 +1185,7 @@
     });
 
     setupBottomTabs();
+    setupFeedbackModal();
 
     let islandText = '';
     const existingIsland = document.getElementById('island');
