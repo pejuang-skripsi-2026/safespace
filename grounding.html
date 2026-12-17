@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="view-transition" content="same-origin">
+<title>Grounding — SAFE'space</title>
+
+<!-- Critical CSS: cegah kilatan putih sebelum theme-init & fade-in dari shared.js -->
+<style>
+  html{background:#EFE4D0}
+  html.theme-night{background:#151420}
+  body{opacity:0}
+</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="js/theme-init.js"></script>
+
+<!-- ⚠ CEK: 5 prefetch + speculationrules + tailwind.config di bawah aku susun ulang dari daftar kamu.
+     Kalau isi aslinya beda (nama halaman), salin dari grounding.html lamamu. -->
+<link rel="prefetch" href="index.html">
+<link rel="prefetch" href="mood.html">
+<link rel="prefetch" href="jurnal.html">
+<link rel="prefetch" href="doa.html">
+<link rel="prefetch" href="tentang.html">
+<script type="speculationrules">
+{"prerender":[{"source":"list","urls":["index.html","mood.html","jurnal.html","doa.html","tentang.html"],"eagerness":"moderate"}]}
+</script>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    colors: { sage:'#7CA36B', lavender:'#AE93CB', cream:'#EFE9DC', blush:'#DA9C9C', gold:'#C79A58' },
+    fontFamily: { sans:['Quicksand','sans-serif'] }
+  } }
+}
+</script>
+
+<!-- ================= CSS ANIMASI BARU (bh-*, br-*, gr-*) ================= -->
+<style>
+/* Hanya transform/opacity yang dianimasikan (kecuali warna orb lewat @property: repaint saja, tanpa layout) */
+.bh-svg,.br-svg,.gr-svg{width:100%;height:auto;display:block;overflow:visible}
+.bh-svg{max-width:300px}.br-svg{max-width:330px}.gr-svg{max-width:340px}
+.bh-svg *,.br-svg *,.gr-svg *{transform-box:fill-box;transform-origin:center}
+
+/* ============ 1. BUTTERFLY HUG (siklus 4s: tap kiri puncak 1s, tap kanan 3s) ============ */
+.bh-s1{stop-color:#fbf8f1}.bh-s2{stop-color:#e6dcf0}
+.bh-h1{stop-color:#D9C8EC}.bh-h2{stop-color:#AE93CB}
+.bh-k1{stop-color:#f6dfcf}.bh-k2{stop-color:#e2b9a0}
+.bh-body{fill:url(#bhBody)}
+.bh-hijab{fill:url(#bhHij)}
+.bh-face{fill:url(#bhSkin)}
+.bh-line{fill:none;stroke:#8a6a78;stroke-width:2;stroke-linecap:round;opacity:.7}
+.bh-rim{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2}
+.bh-armL{fill:none;stroke:url(#bhLav);stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+.bh-armR{fill:none;stroke:url(#bhSage);stroke-width:25;stroke-linecap:round;stroke-linejoin:round}
+.bh-sheen{fill:none;stroke:rgba(255,255,255,.28);stroke-width:5;stroke-linecap:round}
+.bh-chest{opacity:0}
+.bh-rip{fill:none;stroke:#AE93CB;stroke-width:2.5;opacity:0}
+.bh-rip.r{stroke:#7CA36B}
+.bh-part{fill:#fff;opacity:0}
+.bh-pulse{font-size:15px;font-weight:700;color:#6b7280;text-align:center;min-height:22px;letter-spacing:.02em;transition:color .4s}
+.bh-pulse.is-on{color:#3f5940}
+.bh-svg.playing .bh-handL{animation:bhTapL 4s cubic-bezier(.4,0,.2,1) infinite}
+.bh-svg.playing .bh-handR{animation:bhTapR 4s cubic-bezier(.4,0,.2,1) infinite}
+.bh-svg.playing .bh-chest.l{animation:bhChest 4s ease-in-out infinite}
+.bh-svg.playing .bh-chest.r{animation:bhChest 4s ease-in-out infinite 2s}
+.bh-svg.playing .bh-rip.l{animation:bhRip 4s ease-out infinite}
+.bh-svg.playing .bh-rip.l.b{animation-delay:.3s}
+.bh-svg.playing .bh-rip.r{animation:bhRip 4s ease-out infinite 2s}
+.bh-svg.playing .bh-rip.r.b{animation-delay:2.3s}
+.bh-svg.playing .bh-part{animation:bhPart 4s ease-out infinite;animation-delay:calc(var(--t) + 1s)}
+.bh-svg.playing .bh-glow{animation:bhGlow 6s ease-in-out infinite}
+.bh-svg.playing .bh-breath{animation:bhBreath 6s ease-in-out infinite}
+@keyframes bhTapL{0%,100%{transform:translate(0,0) scale(1)}12%{transform:translate(0,0) scale(1)}25%{transform:translate(3px,4px) scale(.92)}32%{transform:translate(2px,2px) scale(.96)}48%{transform:translate(0,0) scale(1)}}
+@keyframes bhTapR{0%,50%,100%{transform:translate(0,0) scale(1)}62%{transform:translate(0,0) scale(1)}75%{transform:translate(-3px,4px) scale(.92)}82%{transform:translate(-2px,2px) scale(.96)}98%{transform:translate(0,0) scale(1)}}
+@keyframes bhChest{0%,100%{opacity:0;transform:scale(.7)}25%{opacity:.9;transform:scale(1.15)}60%{opacity:0;transform:scale(1.4)}}
+@keyframes bhRip{0%,18%{transform:scale(.3);opacity:0}28%{opacity:.7}65%{transform:scale(2.8);opacity:0}100%{transform:scale(2.8);opacity:0}}
+@keyframes bhPart{0%{opacity:0;transform:translate(0,6px) scale(.6)}20%{opacity:.8}70%{opacity:0;transform:translate(var(--dx),-26px) scale(1)}100%{opacity:0}}
+@keyframes bhGlow{0%,100%{opacity:.55;transform:scale(1)}50%{opacity:1;transform:scale(1.07)}}
+@keyframes bhBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+
+/* ============ 2. PERNAPASAN 4-7-8 — "breathing field" ============ */
+@property --c1{syntax:'<color>';inherits:true;initial-value:#DCCDEC}
+@property --c2{syntax:'<color>';inherits:true;initial-value:#AE93CB}
+@property --c3{syntax:'<color>';inherits:true;initial-value:#8466a6}
+/* warna per fase: Tarik = sage, Tahan = lavender, Buang = gold */
+.br-svg{--c1:#DCCDEC;--c2:#AE93CB;--c3:#8466a6;transition:--c1 1.6s ease,--c2 1.6s ease,--c3 1.6s ease}
+.br-svg[data-phase="in"]{--c1:#D4E8C8;--c2:#7CA36B;--c3:#4f7a40}
+.br-svg[data-phase="hold"]{--c1:#DCCDEC;--c2:#AE93CB;--c3:#8466a6}
+.br-svg[data-phase="out"]{--c1:#F4E0BC;--c2:#C79A58;--c3:#9a6f33}
+.cs1{stop-color:var(--c1)}.cs2{stop-color:var(--c2)}.cs3{stop-color:var(--c3)}
+.br-ring{fill:none;stroke:var(--c2);stroke-width:1;opacity:.35}
+.br-hint{font-size:12px;font-weight:600;color:#6b7280;text-align:center}
+.br-phase-text{font:700 15px 'Quicksand',sans-serif;fill:#fff;letter-spacing:.06em;paint-order:stroke;stroke:rgba(70,50,100,.3);stroke-width:3px}
+.br-count-text{font:800 58px 'Quicksand',sans-serif;fill:#fff;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:rgba(70,50,100,.3);stroke-width:5px}
+.br-count-text.tick{animation:brTick .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes brTick{from{opacity:.3;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.br-p{fill:#fff;opacity:0}
+.br-svg[data-phase="in"] .br-p{animation:brUp 4s ease-out infinite;animation-delay:var(--t)}
+.br-svg[data-phase="hold"] .br-p{animation:brHold 5s ease-in-out infinite;animation-delay:var(--t)}
+.br-svg[data-phase="out"] .br-p{animation:brDown 8s ease-in infinite;animation-delay:calc(var(--t)*1.5)}
+@keyframes brUp{0%{opacity:0;transform:translate(0,22px)}35%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),-26px)}}
+@keyframes brHold{0%,100%{opacity:.15}50%{opacity:.7}}
+@keyframes brDown{0%{opacity:0;transform:translate(0,-24px)}40%{opacity:.8}100%{opacity:0;transform:translate(var(--dx),26px)}}
+/* 4 lapisan blob: rotasi + squash/stretch berbeda → medan yang mengalir, bukan satu bentuk */
+.br-svg.playing .brL1{animation:brW1 11s ease-in-out infinite}
+.br-svg.playing .brL2{animation:brW2 15s ease-in-out infinite}
+.br-svg.playing .brL3{animation:brW3 19s ease-in-out infinite}
+.br-svg.playing .brL4{animation:brW1 9s ease-in-out infinite reverse}
+@keyframes brW1{0%,100%{transform:rotate(0) scale(1,1)}33%{transform:rotate(38deg) scale(1.06,.95)}66%{transform:rotate(-22deg) scale(.96,1.05)}}
+@keyframes brW2{0%,100%{transform:rotate(0) scale(1,1)}40%{transform:rotate(-46deg) scale(.95,1.06)}75%{transform:rotate(24deg) scale(1.05,.96)}}
+@keyframes brW3{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(60deg) scale(1.04,.97)}}
+
+/* ============ 3. 5-4-3-2-1 GROUNDING ============ */
+.gr-prompt{font-size:18px;font-weight:800;color:#1f2937;text-align:center;max-width:300px;line-height:1.35;min-height:50px}
+.gr-progress{font-size:11px;font-weight:700;color:#9ca3af;letter-spacing:.08em;text-transform:uppercase}
+.gr-number{font:800 58px 'Quicksand',sans-serif;fill:#D6B078;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.gr-number.bump{transform:scale(1.18)}
+.gr-track{fill:rgba(174,147,203,.25)}
+.gr-prog{fill:#D6B078;transform:scaleX(0);transform-origin:0 50%!important}
+.gr-svg.playing .gr-prog{animation:grProg 75s linear forwards}
+.gr-svg[data-step="done"] .gr-prog{transform:scaleX(1);animation:none}
+@keyframes grProg{to{transform:scaleX(1)}}
+.gr-dot{fill:#ddd0e8;transition:fill .4s ease,transform .4s cubic-bezier(.34,1.56,.64,1)}
+.gr-dot.active{fill:#D6B078;transform:scale(1.5)}
+.gr-dot.done{fill:#8DBA7A}
+.gr-ic{display:none;animation:grIn .7s cubic-bezier(.4,0,.2,1)}
+.gr-svg[data-step="0"] .ic-eye,.gr-svg[data-step="1"] .ic-hand,.gr-svg[data-step="2"] .ic-ear,
+.gr-svg[data-step="3"] .ic-nose,.gr-svg[data-step="4"] .ic-heart,.gr-svg[data-step="done"] .ic-done{display:inline}
+@keyframes grIn{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:none}}
+.gk1{stop-color:#f6dfcf}.gk2{stop-color:#e2b9a0}
+.gl{fill:none;stroke:#AE93CB;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.gl.g{stroke:#C79A58}.gl.s{stroke:#7CA36B}
+.skin{fill:url(#grSkin);stroke:rgba(160,110,90,.4);stroke-width:1.2;stroke-linejoin:round}
+.skin-d{fill:none;stroke:rgba(150,100,80,.55);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.g-dotE,.g-aroma,.g-wave{opacity:.2}
+.g-rip{opacity:0}
+/* mata: kedip natural + pupil berdilatasi; 5 titik menyala 3 dtk sekali */
+.gr-svg.playing .g-dotE{animation:grLit .8s ease forwards;animation-delay:calc(var(--i)*3s)}
+@keyframes grLit{to{opacity:1;transform:scale(1.5)}}
+.gr-svg.playing .g-blink{animation:grBlink 5.5s ease-in-out infinite}
+@keyframes grBlink{0%,88%,100%{transform:scaleY(1)}91%{transform:scaleY(.08)}94%{transform:scaleY(1)}96%{transform:scaleY(.2)}98%{transform:scaleY(1)}}
+.gr-svg.playing .g-pupil{animation:grPupil 6s ease-in-out infinite}
+@keyframes grPupil{0%,100%{transform:scale(.8)}50%{transform:scale(1.3)}}
+/* tangan: sentuh permukaan → ripple */
+.gr-svg.playing .g-tap{animation:grTap 3.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes grTap{0%,100%{transform:translateY(-4px)}22%{transform:translateY(5px)}40%{transform:translateY(-4px)}}
+.gr-svg.playing .g-rip{animation:grRip 3.6s ease-out infinite;animation-delay:calc(var(--i)*.3s + .55s)}
+@keyframes grRip{0%{transform:scale(.2);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+/* telinga: gelombang bergerak menuju telinga */
+.gr-svg.playing .g-wave{animation:grWave 3s ease-in-out infinite;animation-delay:calc((2 - var(--i))*.45s)}
+@keyframes grWave{0%{opacity:0;transform:translateX(-10px)}40%{opacity:1}100%{opacity:0;transform:translateX(8px)}}
+/* hidung: aroma naik melayang */
+.gr-svg.playing .g-aroma{animation:grAroma 4s ease-in-out infinite;animation-delay:calc(var(--i)*1.6s)}
+@keyframes grAroma{0%{opacity:0;transform:translateY(14px) scaleY(.8)}40%{opacity:.95}100%{opacity:0;transform:translateY(-16px) scaleY(1.05)}}
+/* hati: lub-dub natural + 1 pulse besar */
+.gr-svg.playing .g-heart{animation:grBeat 1.6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes grBeat{0%{transform:scale(1)}10%{transform:scale(1.13)}20%{transform:scale(1.01)}32%{transform:scale(1.2)}48%{transform:scale(1)}100%{transform:scale(1)}}
+.gr-svg.playing .g-big{animation:grBig 1.6s ease-out infinite;animation-delay:.25s}
+@keyframes grBig{0%{transform:scale(.5);opacity:.7}100%{transform:scale(2.8);opacity:0}}
+
+/* ============ NIGHT MODE ============ */
+html.theme-night .bh-s1{stop-color:#4d4863}html.theme-night .bh-s2{stop-color:#2c2842}
+html.theme-night .bh-h1{stop-color:#8d74ad}html.theme-night .bh-h2{stop-color:#5f4a82}
+html.theme-night .bh-k1{stop-color:#e8cdbd}html.theme-night .bh-k2{stop-color:#c79b85}
+html.theme-night .bh-line{stroke:#d9c3cf}
+html.theme-night .bh-rip{stroke:#cbb6e4}html.theme-night .bh-rip.r{stroke:#a9d093}
+html.theme-night .bh-pulse,html.theme-night .br-hint{color:#a8a29a}
+html.theme-night .bh-pulse.is-on{color:#b8dfa0}
+html.theme-night .gr-prompt{color:#f5f0e0}html.theme-night .gr-progress{color:#88827a}
+html.theme-night .gr-track{fill:rgba(200,180,230,.2)}
+html.theme-night .gr-dot{fill:rgba(200,180,230,.35)}
+html.theme-night .gr-dot.active{fill:#D6B078}html.theme-night .gr-dot.done{fill:#8FBC78}
+html.theme-night .gl{stroke:#cbb6e4}html.theme-night .gl.g{stroke:#e0bd85}html.theme-night .gl.s{stroke:#a9d093}
+
+/* ============ REDUCED MOTION ============ */
+@media (prefers-reduced-motion:reduce){
+  .bh-svg *,.br-svg *,.gr-svg *{animation:none!important;transition:none!important}
+}
+/* ============ MOBILE ============ */
+@media (max-width:420px){
+  .bh-svg{max-width:260px}.br-svg{max-width:290px}.gr-svg{max-width:300px}
+  .gr-prompt{font-size:16px}
+}
+</style>
+
+<!-- ================= CSS HALAMAN GROUNDING (badge, kartu, tombol) ================= -->
+<style>
+.gr-badge{display:inline-flex;align-items:center;gap:6px;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:700;color:#3f5940;
+  background:rgba(255,255,255,.4);backdrop-filter:blur(18px) saturate(200%);-webkit-backdrop-filter:blur(18px) saturate(200%);
+  border:1.5px solid rgba(255,255,255,.7);box-shadow:inset 0 2px 2px rgba(255,255,255,.9),inset 0 -2px 4px rgba(124,163,107,.18),0 6px 16px rgba(80,70,110,.1)}
+.tech-card{max-width:640px;margin-left:auto;margin-right:auto;padding:26px 22px 24px;border-radius:32px;
+  background:rgba(255,255,255,.34);backdrop-filter:blur(26px) saturate(220%) brightness(1.02);-webkit-backdrop-filter:blur(26px) saturate(220%) brightness(1.02);
+  border:1.5px solid rgba(255,255,255,.75);
+  box-shadow:inset 0 2px 3px rgba(255,255,255,.95),inset 0 -4px 8px rgba(174,147,203,.2),inset 3px 0 5px rgba(255,255,255,.45),inset -3px 0 5px rgba(255,255,255,.45),0 12px 32px rgba(80,70,110,.13),0 3px 8px rgba(80,70,110,.08)}
+.tech-title{font-size:20px;font-weight:800;color:#2f3a2b;margin:0 0 6px;text-align:center}
+.tech-desc{font-size:14px;font-weight:500;line-height:1.55;color:#5b6270;text-align:center;margin:0 auto 14px;max-width:460px}
+.tech-stage{display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0}
+.tech-btn{display:block;margin:16px auto 0;min-width:150px;padding:11px 34px;border-radius:999px;font:700 15px 'Quicksand',sans-serif;color:#fff;cursor:pointer;
+  background:linear-gradient(180deg,#8DB87B,#6B9159);border:1.5px solid rgba(255,255,255,.7);
+  box-shadow:inset 0 2px 2px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.12),0 8px 18px rgba(107,145,89,.32);
+  transition:transform .25s cubic-bezier(.34,1.56,.64,1),box-shadow .25s ease}
+.tech-btn:hover{transform:translateY(-2px)}.tech-btn:active{transform:scale(.97)}
+.tech-btn:focus-visible{outline:3px solid #AE93CB;outline-offset:3px}
+.tech-btn.is-active{background:linear-gradient(180deg,#E6B1B1,#D08A8A);box-shadow:inset 0 2px 2px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.12),0 8px 18px rgba(218,156,156,.4)}
+html.theme-night h1,html.theme-night .gr-sub{color:#f5f0e0}
+html.theme-night .gr-badge{color:#cfe8bf;background:rgba(40,36,55,.55);border-color:rgba(255,255,255,.15)}
+html.theme-night .tech-card{background:rgba(40,36,55,.55);border-color:rgba(255,255,255,.15);
+  box-shadow:inset 0 1px 2px rgba(255,255,255,.12),inset 0 -4px 8px rgba(0,0,0,.25),0 12px 32px rgba(0,0,0,.4)}
+html.theme-night .tech-title{color:#f5f0e0}html.theme-night .tech-desc{color:#b9b3a8}
+@media (max-width:420px){.tech-card{padding:22px 16px 20px;border-radius:28px}.tech-title{font-size:18px}}
+</style>
+</head>
+
+<body class="font-sans text-gray-800 min-h-screen flex flex-col">
+<div id="island" class="island" data-island-text="Tarik napas, kamu aman."></div>
+
+<main class="flex-1 px-6 md:px-10 pb-16 pt-10">
+  <header class="text-center mb-8">
+    <span class="gr-badge">🌿 Teknik calming</span>
+    <h1 class="text-3xl md:text-4xl font-extrabold mt-4 mb-2 text-gray-800">Pelan-pelan saja.</h1>
+    <p class="gr-sub text-gray-600 max-w-md mx-auto">Pilih satu teknik, lalu ikuti gerakannya. Tidak ada yang salah di sini.</p>
+  </header>
+
+  <!-- ================= 1. BUTTERFLY HUG ================= -->
+  <div class="tech-card mb-6">
+    <h2 class="tech-title">🦋 Butterfly Hug</h2>
+    <p class="tech-desc">Silangkan tangan di dada, tap lembut bergantian kiri-kanan. Membantu menenangkan sistem saraf dan menurunkan kecemasan.</p>
+    <div class="tech-stage">
+      <svg viewBox="0 0 280 270" class="bh-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Siluet perempuan berhijab menyilangkan tangan di dada">
+        <defs>
+          <linearGradient id="bhBody" x1="0" y1="0" x2="0" y2="1"><stop class="bh-s1" offset="0"/><stop class="bh-s2" offset="1"/></linearGradient>
+          <linearGradient id="bhHij" x1="0" y1="0" x2="1" y2="1"><stop class="bh-h1" offset="0"/><stop class="bh-h2" offset="1"/></linearGradient>
+          <linearGradient id="bhSkin" x1="0" y1="0" x2="0" y2="1"><stop class="bh-k1" offset="0"/><stop class="bh-k2" offset="1"/></linearGradient>
+          <linearGradient id="bhLav" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CDB7E3"/><stop offset=".55" stop-color="#AE93CB"/><stop offset="1" stop-color="#8E72AE"/></linearGradient>
+          <linearGradient id="bhSage" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A5CB93"/><stop offset=".55" stop-color="#7CA36B"/><stop offset="1" stop-color="#628553"/></linearGradient>
+          <radialGradient id="bhGlowG"><stop offset="0" stop-color="#AE93CB" stop-opacity=".5"/><stop offset=".6" stop-color="#7CA36B" stop-opacity=".15"/><stop offset="1" stop-color="#AE93CB" stop-opacity="0"/></radialGradient>
+          <radialGradient id="bhChestG"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".4" stop-color="#E4D4F2" stop-opacity=".55"/><stop offset="1" stop-color="#AE93CB" stop-opacity="0"/></radialGradient>
+          <filter id="bhSh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#5a4678" flood-opacity=".2"/></filter>
+          <!-- tangan: telapak + 4 jari + jempol, ujung jari menghadap kiri (lokal) -->
+          <g id="bhHand" fill="url(#bhSkin)" stroke="rgba(150,100,80,.4)" stroke-width=".9">
+            <rect x="-10" y="-14" width="26" height="28" rx="12"/>
+            <rect x="-38" y="-14" width="31" height="7.5" rx="3.75" transform="rotate(-5 -8 -10)"/>
+            <rect x="-43" y="-6" width="35" height="7.5" rx="3.75"/>
+            <rect x="-40" y="2" width="32" height="7.5" rx="3.75" transform="rotate(4 -8 6)"/>
+            <rect x="-33" y="10" width="25" height="7" rx="3.5" transform="rotate(10 -8 13)"/>
+            <rect x="-16" y="-23" width="23" height="8" rx="4" transform="rotate(-24 4 -19)"/>
+          </g>
+        </defs>
+
+        <circle class="bh-glow" cx="140" cy="145" r="128" fill="url(#bhGlowG)"/>
+
+        <g class="bh-breath" filter="url(#bhSh)">
+          <!-- badan / gamis -->
+          <path class="bh-body" d="M92 112 C70 118 54 132 50 162 L44 270 L236 270 L230 162 C226 132 210 118 188 112 C170 108 160 104 160 96 L120 96 C120 104 110 108 92 112 Z"/>
+          <!-- hijab: kepala + jatuh ke bahu -->
+          <path class="bh-hijab" d="M140 10 C176 10 190 40 186 68 C184 86 196 100 214 114 C227 125 233 136 233 152 Q140 178 47 152 C47 136 53 125 66 114 C84 100 96 86 94 68 C90 40 104 10 140 10 Z"/>
+          <path class="bh-rim" d="M104 30 C112 16 128 12 140 12"/>
+          <!-- wajah tenang -->
+          <ellipse class="bh-face" cx="140" cy="62" rx="24" ry="30"/>
+          <path class="bh-line" d="M127 62 q5 4 10 0 M143 62 q5 4 10 0 M134 79 q6 4 12 0"/>
+          <ellipse cx="124" cy="72" rx="5" ry="3" fill="#DA9C9C" opacity=".35"/><ellipse cx="156" cy="72" rx="5" ry="3" fill="#DA9C9C" opacity=".35"/>
+        </g>
+
+        <!-- cahaya & ripple di dada -->
+        <ellipse class="bh-chest l" cx="112" cy="136" rx="34" ry="30" fill="url(#bhChestG)"/>
+        <ellipse class="bh-chest r" cx="168" cy="136" rx="34" ry="30" fill="url(#bhChestG)"/>
+        <circle class="bh-rip l" cx="112" cy="136" r="14"/><circle class="bh-rip l b" cx="112" cy="136" r="14"/>
+        <circle class="bh-rip r" cx="168" cy="136" r="14"/><circle class="bh-rip r b" cx="168" cy="136" r="14"/>
+
+        <!-- lengan menyilang X -->
+        <g filter="url(#bhSh)">
+          <path class="bh-armR" d="M82 118 C52 140 48 172 58 198 C96 184 132 160 152 140"/>
+          <path class="bh-sheen" d="M78 124 C54 146 53 172 61 192"/>
+          <path class="bh-armL" d="M198 118 C228 140 232 172 222 198 C184 184 148 160 128 140"/>
+          <path class="bh-sheen" d="M202 124 C226 146 227 172 219 192"/>
+        </g>
+
+        <!-- tangan: <g> luar = posisi, <g> dalam = animasi tap -->
+        <g transform="translate(168 134) scale(-1 1) rotate(28)"><g class="bh-handR"><use href="#bhHand"/></g></g>
+        <g transform="translate(112 134) rotate(28)"><g class="bh-handL"><use href="#bhHand"/></g></g>
+
+        <!-- partikel lembut -->
+        <circle class="bh-part" style="--t:0s;--dx:-6px"  cx="92"  cy="120" r="2.5"/>
+        <circle class="bh-part" style="--t:.3s;--dx:4px"  cx="104" cy="108" r="2"/>
+        <circle class="bh-part" style="--t:.6s;--dx:-3px" cx="84"  cy="132" r="2"/>
+        <circle class="bh-part" style="--t:2s;--dx:6px"   cx="188" cy="120" r="2.5"/>
+        <circle class="bh-part" style="--t:2.3s;--dx:-4px" cx="176" cy="108" r="2"/>
+        <circle class="bh-part" style="--t:2.6s;--dx:3px" cx="196" cy="132" r="2"/>
+      </svg>
+      <p class="bh-pulse">Ikuti gerakannya</p>
+    </div>
+    <button type="button" class="tech-btn" data-start="butterfly">Mulai</button>
+  </div>
+
+  <!-- ================= 2. PERNAPASAN 4-7-8 ================= -->
+  <div class="tech-card mb-6">
+    <h2 class="tech-title">🌬️ Pernapasan 4-7-8</h2>
+    <p class="tech-desc">Tarik napas 4 detik, tahan 7 detik, buang 8 detik. Teknik pernapasan untuk menenangkan sistem saraf.</p>
+    <div class="tech-stage">
+      <svg viewBox="0 0 320 320" class="br-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Medan napas yang membesar, menahan, lalu mengecil">
+        <defs>
+          <radialGradient id="brField"><stop class="cs2" offset="0" stop-opacity=".5"/><stop class="cs2" offset=".65" stop-opacity=".18"/><stop class="cs2" offset="1" stop-opacity="0"/></radialGradient>
+          <radialGradient id="brG1" cx=".38" cy=".32" r=".9"><stop class="cs1" offset="0"/><stop class="cs2" offset=".6"/><stop class="cs3" offset="1"/></radialGradient>
+          <radialGradient id="brG2" cx=".62" cy=".68" r=".85"><stop class="cs1" offset="0" stop-opacity=".85"/><stop class="cs2" offset="1" stop-opacity=".45"/></radialGradient>
+          <radialGradient id="brG3" cx=".5" cy=".5" r=".7"><stop class="cs2" offset="0" stop-opacity=".55"/><stop class="cs3" offset="1" stop-opacity=".35"/></radialGradient>
+          <radialGradient id="brG4" cx=".4" cy=".35" r=".8"><stop class="cs1" offset="0" stop-opacity=".9"/><stop class="cs2" offset="1" stop-opacity="0"/></radialGradient>
+          <filter id="brBlur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+          <filter id="brBlurS" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+        </defs>
+
+        <!-- medan di sekitar orb (ikut membesar pelan) -->
+        <g class="br-field"><circle cx="160" cy="160" r="152" fill="url(#brField)"/></g>
+        <circle class="br-ring" cx="160" cy="160" r="140"/>
+        <circle class="br-ring" cx="160" cy="160" r="120" opacity=".2"/>
+
+        <!-- partikel: naik saat Tarik, berkilau saat Tahan, turun saat Buang -->
+        <g>
+          <circle class="br-p" style="--t:0s;--dx:6px"   cx="88"  cy="170" r="2.6"/>
+          <circle class="br-p" style="--t:.5s;--dx:-8px" cx="232" cy="160" r="2"/>
+          <circle class="br-p" style="--t:1s;--dx:-5px"  cx="112" cy="240" r="2.2"/>
+          <circle class="br-p" style="--t:1.6s;--dx:7px" cx="208" cy="236" r="3"/>
+          <circle class="br-p" style="--t:2.1s;--dx:4px" cx="70"  cy="130" r="2"/>
+          <circle class="br-p" style="--t:2.6s;--dx:-6px" cx="250" cy="120" r="2.4"/>
+          <circle class="br-p" style="--t:3s;--dx:3px"   cx="160" cy="262" r="2"/>
+          <circle class="br-p" style="--t:.8s;--dx:-4px" cx="120" cy="70"  r="2"/>
+          <circle class="br-p" style="--t:2.3s;--dx:5px" cx="204" cy="66"  r="2.5"/>
+          <circle class="br-p" style="--t:1.3s;--dx:-3px" cx="76" cy="206" r="1.8"/>
+        </g>
+
+        <!-- orb: 4 lapisan organik (di-scale via WAAPI di JS) -->
+        <g class="br-orb">
+          <g class="brL3"><path fill="url(#brG3)" filter="url(#brBlur)" d="M156 88 C196 84 232 110 236 152 C240 196 208 232 164 236 C120 240 86 208 82 164 C78 122 114 92 156 88Z"/></g>
+          <g class="brL2"><path fill="url(#brG2)" filter="url(#brBlurS)" d="M164 90 C210 98 236 132 230 172 C224 212 188 236 148 230 C106 224 86 190 92 150 C98 112 128 82 164 90Z"/></g>
+          <g class="brL1"><path fill="url(#brG1)" d="M160 84 C202 80 240 114 238 160 C236 206 200 240 158 238 C114 236 82 204 84 160 C86 116 120 88 160 84Z"/></g>
+          <g class="brL4"><path fill="url(#brG4)" d="M160 102 C192 100 218 124 218 158 C218 194 192 220 158 220 C124 218 102 192 102 160 C102 126 128 104 160 102Z"/></g>
+          <ellipse cx="128" cy="118" rx="30" ry="15" fill="#fff" opacity=".26" transform="rotate(-28 128 118)"/>
+        </g>
+
+        <!-- teks tetap (tidak ikut membesar) -->
+        <text x="160" y="146" text-anchor="middle" class="br-phase-text" id="br-phase">Siap</text>
+        <text x="160" y="200" text-anchor="middle" class="br-count-text" id="br-count">—</text>
+      </svg>
+      <p class="br-hint">Ikuti ritme lingkaran</p>
+    </div>
+    <button type="button" class="tech-btn" data-start="breathing">Mulai</button>
+  </div>
+
+  <!-- ================= 3. 5-4-3-2-1 GROUNDING ================= -->
+  <div class="tech-card mb-6">
+    <h2 class="tech-title">🌿 5-4-3-2-1 Grounding</h2>
+    <p class="tech-desc">Latih kesadaran dengan 5 langkah inderawi untuk kembali ke momen sekarang.</p>
+    <div class="tech-stage">
+      <svg viewBox="0 0 320 295" class="gr-svg" data-step="0" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="grSkin" x1="0" y1="0" x2="0" y2="1"><stop class="gk1" offset="0"/><stop class="gk2" offset="1"/></linearGradient>
+          <linearGradient id="grLav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C8EC"/><stop offset="1" stop-color="#AE93CB"/></linearGradient>
+          <linearGradient id="grSage" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A5CB93"/><stop offset="1" stop-color="#6B9159"/></linearGradient>
+          <radialGradient id="grIris" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#E4D4F2"/><stop offset=".55" stop-color="#AE93CB"/><stop offset="1" stop-color="#6f5590"/></radialGradient>
+          <radialGradient id="grHeart" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#F6C4C4"/><stop offset=".55" stop-color="#DA9C9C"/><stop offset="1" stop-color="#B96F6F"/></radialGradient>
+          <linearGradient id="grSclera" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf8"/><stop offset="1" stop-color="#efe6f3"/></linearGradient>
+        </defs>
+
+        <g id="gr-icon">
+          <!-- 5: MATA -->
+          <g class="gr-ic ic-eye">
+            <g class="g-blink">
+              <path d="M98 100 Q160 44 222 100 Q160 156 98 100 Z" fill="url(#grSclera)" stroke="#AE93CB" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="160" cy="100" r="27" fill="url(#grIris)"/>
+              <circle cx="160" cy="100" r="27" fill="none" stroke="#5d4579" stroke-width="2" opacity=".5"/>
+              <circle class="g-pupil" cx="160" cy="100" r="11" fill="#2f2340"/>
+              <circle cx="169" cy="91" r="5" fill="#fff"/><circle cx="152" cy="109" r="2.5" fill="#fff" opacity=".7"/>
+            </g>
+            <path class="gl" d="M104 90 L96 80 M124 72 L119 61 M160 62 L160 50 M196 72 L201 61 M216 90 L224 80" stroke-width="3"/>
+            <circle class="g-dotE" style="--i:0" cx="100" cy="36" r="5.5" fill="#C79A58"/>
+            <circle class="g-dotE" style="--i:1" cx="130" cy="22" r="5.5" fill="#C79A58"/>
+            <circle class="g-dotE" style="--i:2" cx="160" cy="17" r="5.5" fill="#C79A58"/>
+            <circle class="g-dotE" style="--i:3" cx="190" cy="22" r="5.5" fill="#C79A58"/>
+            <circle class="g-dotE" style="--i:4" cx="220" cy="36" r="5.5" fill="#C79A58"/>
+          </g>
+
+          <!-- 4: TANGAN menyentuh permukaan + 4 ripple -->
+          <g class="gr-ic ic-hand">
+            <ellipse cx="160" cy="138" rx="70" ry="9" fill="rgba(174,147,203,.18)"/>
+            <ellipse class="g-rip gl g" style="--i:0" cx="160" cy="138" rx="46" ry="11"/>
+            <ellipse class="g-rip gl g" style="--i:1" cx="160" cy="138" rx="46" ry="11"/>
+            <ellipse class="g-rip gl g" style="--i:2" cx="160" cy="138" rx="46" ry="11"/>
+            <ellipse class="g-rip gl g" style="--i:3" cx="160" cy="138" rx="46" ry="11"/>
+            <g class="g-tap">
+              <rect x="138" y="6" width="44" height="28" rx="11" fill="url(#grSage)"/>
+              <rect x="134" y="26" width="52" height="46" rx="20" class="skin"/>
+              <rect x="134" y="58" width="11" height="52" rx="5.5" class="skin"/>
+              <rect x="147" y="58" width="11" height="60" rx="5.5" class="skin"/>
+              <rect x="160" y="58" width="11" height="57" rx="5.5" class="skin"/>
+              <rect x="173" y="58" width="11" height="46" rx="5.5" class="skin"/>
+              <rect x="118" y="44" width="14" height="38" rx="7" class="skin" transform="rotate(30 125 50)"/>
+              <path class="skin-d" d="M148 74 L148 100 M161 74 L161 98 M174 74 L174 92"/>
+            </g>
+          </g>
+
+          <!-- 3: TELINGA + 3 gelombang suara -->
+          <g class="gr-ic ic-ear">
+            <path class="skin" d="M192 94 C192 54 142 50 134 90 C128 118 156 122 154 148 C153 164 178 164 182 142 C184 130 180 120 186 112 C190 106 192 100 192 94 Z"/>
+            <path class="skin-d" d="M168 94 C168 74 146 74 146 94 C146 112 160 112 158 130"/>
+            <path class="skin-d" d="M180 92 C180 66 150 62 144 84"/>
+            <path class="gl s g-wave" style="--i:0" d="M116 80 Q104 100 116 120" stroke-width="4"/>
+            <path class="gl s g-wave" style="--i:1" d="M100 68 Q82 100 100 132" stroke-width="4"/>
+            <path class="gl s g-wave" style="--i:2" d="M84 56 Q60 100 84 144" stroke-width="4"/>
+          </g>
+
+          <!-- 2: HIDUNG + 2 garis aroma melayang -->
+          <g class="gr-ic ic-nose">
+            <path class="skin" d="M160 26 C152 60 146 88 138 104 C130 118 138 134 152 132 C156 131 158 129 160 129 C162 129 164 131 168 132 C182 134 190 118 182 104 C174 88 168 60 160 26 Z"/>
+            <path d="M156 40 C152 64 148 84 142 100" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+            <ellipse cx="150" cy="124" rx="6.5" ry="3.8" fill="#8a5e50" opacity=".7"/><ellipse cx="170" cy="124" rx="6.5" ry="3.8" fill="#8a5e50" opacity=".7"/>
+            <path class="gl g g-aroma" style="--i:0" d="M138 178 C128 166 148 158 138 146" stroke-width="4"/>
+            <path class="gl g g-aroma" style="--i:1" d="M182 178 C172 166 192 158 182 146" stroke-width="4"/>
+          </g>
+
+          <!-- 1: HATI + 1 pulse besar -->
+          <g class="gr-ic ic-heart">
+            <circle class="g-big gl" cx="160" cy="92" r="34"/>
+            <path class="g-heart" fill="url(#grHeart)" d="M160 140 C108 104 102 56 136 50 C150 48 158 56 160 66 C162 56 170 48 184 50 C218 56 212 104 160 140 Z"/>
+            <path d="M130 64 Q124 76 130 90" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/>
+          </g>
+
+          <!-- selesai -->
+          <g class="gr-ic ic-done"><circle cx="160" cy="92" r="46" fill="url(#grLav)"/><path d="M138 94 L154 110 L184 76" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>
+        </g>
+
+        <text x="160" y="212" text-anchor="middle" class="gr-number" id="gr-num">5</text>
+
+        <rect class="gr-track" x="60" y="268" width="200" height="4" rx="2"/>
+        <rect class="gr-prog" x="60" y="268" width="200" height="4" rx="2"/>
+        <g id="gr-dots">
+          <circle cx="60"  cy="270" r="6" class="gr-dot" data-step="0"/>
+          <circle cx="110" cy="270" r="6" class="gr-dot" data-step="1"/>
+          <circle cx="160" cy="270" r="6" class="gr-dot" data-step="2"/>
+          <circle cx="210" cy="270" r="6" class="gr-dot" data-step="3"/>
+          <circle cx="260" cy="270" r="6" class="gr-dot" data-step="4"/>
+        </g>
+      </svg>
+      <p class="gr-prompt" id="gr-prompt">Lihat 5 hal di sekitarmu</p>
+      <p class="gr-progress" id="gr-progress">1 / 5</p>
+    </div>
+    <button type="button" class="tech-btn" data-start="grounding">Mulai</button>
+  </div>
+
+  <p class="text-center text-sm text-gray-500 max-w-md mx-auto mt-8">Kalau rasanya masih berat, kamu tidak harus melewatinya sendirian. Cerita ke orang yang kamu percaya atau tenaga profesional ya.</p>
+</main>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => document.querySelectorAll(s);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ===== KONTRAK (tidak berubah) =====
+  let activeTech = null;
+  function stopAll() {
+    if (activeTech && activeTech.stop) activeTech.stop();
+    activeTech = null;
+    updateButtons();
+  }
+  function updateButtons() {
+    $$('[data-start]').forEach(btn => {
+      const isActive = activeTech && activeTech.name === btn.dataset.start;
+      btn.textContent = isActive ? 'Berhenti' : 'Mulai';
+      btn.classList.toggle('is-active', !!isActive);
+    });
+  }
+
+  // ===== Butterfly Hug =====
+  function createButterflyHug() {
+    const svg = $('.bh-svg'), pulse = $('.bh-pulse');
+    let running = false, phaseTimer = null;
+    return {
+      name: 'butterfly',
+      start() {
+        if (running) return;
+        running = true;
+        svg.classList.add('playing');
+        pulse.classList.add('is-on');
+        pulse.textContent = 'Tap kiri...';
+        let left = true;
+        phaseTimer = setInterval(() => {
+          left = !left;
+          pulse.textContent = left ? 'Tap kiri...' : 'Tap kanan...';
+        }, 2000);
+      },
+      stop() {
+        running = false;
+        svg.classList.remove('playing');
+        pulse.classList.remove('is-on');
+        pulse.textContent = 'Ikuti gerakannya';
+        clearInterval(phaseTimer); phaseTimer = null;
+      }
+    };
+  }
+
+  // ===== Breathing 4-7-8 =====
+  // Orb & field di-scale via WAAPI per fase → selalu sinkron dengan countdown. Warna fase diatur CSS lewat data-phase.
+  function createBreathing() {
+    const svg = $('.br-svg'), orb = $('.br-orb'), field = $('.br-field');
+    const phaseEl = document.getElementById('br-phase');
+    const countEl = document.getElementById('br-count');
+    const PHASES = [
+      { label: 'Tarik', sec: 4, key: 'in' },
+      { label: 'Tahan', sec: 7, key: 'hold' },
+      { label: 'Buang', sec: 8, key: 'out' }
+    ];
+    const ORB_MAX = 1.28, FIELD_MAX = 1.14;
+    let running = false, timers = [], anims = [];
+
+    function scaleBoth(dir, ms) {
+      anims.forEach(a => a.cancel()); anims = [];
+      if (reduceMotion.matches || !orb.animate) return;
+      const make = (el, max) => el.animate(
+        dir === 'in'
+          ? [{ transform: 'scale(1)' }, { transform: 'scale(' + max + ')' }]
+          : [{ transform: 'scale(' + max + ')' }, { transform: 'scale(1)' }],
+        { duration: ms, easing: 'cubic-bezier(.45,0,.35,1)', fill: 'forwards' }
+      );
+      anims = [make(orb, ORB_MAX), make(field, FIELD_MAX)];
+    }
+    function setCount(n) {
+      countEl.textContent = n;
+      countEl.classList.remove('tick');
+      void countEl.getBoundingClientRect();
+      countEl.classList.add('tick');
+    }
+    function runPhase(i) {
+      if (!running) return;
+      const p = PHASES[i % 3];
+      phaseEl.textContent = p.label;
+      svg.dataset.phase = p.key;
+      if (p.key === 'in') scaleBoth('in', p.sec * 1000);
+      if (p.key === 'out') scaleBoth('out', p.sec * 1000);
+      timers = [];
+      const t0 = performance.now();
+      let shown = -1;
+      const tick = () => {
+        if (!running) return;
+        const el = performance.now() - t0;
+        if (el >= p.sec * 1000) { runPhase(i + 1); return; }
+        const left = p.sec - Math.floor(el / 1000);
+        if (left !== shown) { shown = left; setCount(left); }
+        timers.push(setTimeout(tick, 1000 - (el % 1000) + 5)); // koreksi drift
+      };
+      tick();
+    }
+    return {
+      name: 'breathing',
+      start() {
+        if (running) return;
+        running = true;
+        svg.classList.add('playing');
+        runPhase(0);
+      },
+      stop() {
+        running = false;
+        svg.classList.remove('playing');
+        delete svg.dataset.phase;
+        timers.forEach(clearTimeout); timers = [];
+        anims.forEach(a => a.cancel()); anims = [];
+        countEl.classList.remove('tick');
+        phaseEl.textContent = 'Siap';
+        countEl.textContent = '—';
+      }
+    };
+  }
+
+  // ===== Grounding 5-4-3-2-1 =====
+  // Ikon dipilih lewat data-step di <svg>; seluruh animasi ikon ada di CSS.
+  function createGrounding() {
+    const svg = $('.gr-svg');
+    const numEl = document.getElementById('gr-num');
+    const promptEl = document.getElementById('gr-prompt');
+    const progressEl = document.getElementById('gr-progress');
+    const dots = document.querySelectorAll('#gr-dots .gr-dot');
+    let running = false, timers = [];
+    const steps = [
+      { n: 5, prompt: 'Lihat 5 hal di sekitarmu', dur: 15000 },
+      { n: 4, prompt: 'Sentuh 4 benda di sekitar', dur: 15000 },
+      { n: 3, prompt: 'Dengar 3 suara', dur: 15000 },
+      { n: 2, prompt: 'Cium 2 aroma', dur: 15000 },
+      { n: 1, prompt: 'Rasakan 1 sensasi di dadamu', dur: 15000 }
+    ];
+    function setDots(activeIdx) {
+      dots.forEach((d, i) => {
+        d.classList.remove('active', 'done');
+        if (i < activeIdx) d.classList.add('done');
+        else if (i === activeIdx) d.classList.add('active');
+      });
+    }
+    function showStep(i) {
+      if (!running) return;
+      if (i >= steps.length) {
+        svg.dataset.step = 'done';
+        svg.classList.remove('playing');
+        numEl.textContent = '✓';
+        promptEl.textContent = 'Bagus. Kamu sudah kembali ke momen sekarang.';
+        progressEl.textContent = 'Selesai';
+        setDots(-1);
+        dots.forEach(d => d.classList.add('done'));
+        return;
+      }
+      const s = steps[i];
+      svg.dataset.step = i;
+      numEl.textContent = s.n;
+      promptEl.textContent = s.prompt;
+      progressEl.textContent = (i + 1) + ' / ' + steps.length;
+      setDots(i);
+      numEl.classList.add('bump');
+      timers.push(setTimeout(() => numEl.classList.remove('bump'), 350));
+      timers.push(setTimeout(() => showStep(i + 1), s.dur));
+    }
+    return {
+      name: 'grounding',
+      start() {
+        if (running) return;
+        running = true;
+        svg.classList.add('playing');
+        showStep(0);
+      },
+      stop() {
+        running = false;
+        svg.classList.remove('playing');
+        timers.forEach(clearTimeout); timers = [];
+        svg.dataset.step = 0;
+        numEl.classList.remove('bump');
+        numEl.textContent = '5';
+        promptEl.textContent = 'Lihat 5 hal di sekitarmu';
+        progressEl.textContent = '1 / 5';
+        setDots(0);
+      }
+    };
+  }
+
+  const techniques = {
+    butterfly: createButterflyHug(),
+    breathing: createBreathing(),
+    grounding: createGrounding()
+  };
+
+  $$('[data-start]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.start;
+      const tech = techniques[name];
+      if (!tech) return;
+      if (activeTech && activeTech.name === name) {
+        tech.stop();
+        activeTech = null;
+      } else {
+        stopAll();
+        tech.start();
+        activeTech = tech;
+      }
+      updateButtons();
+    });
+  });
+
+  const dotsInit = document.querySelectorAll('#gr-dots .gr-dot');
+  if (dotsInit[0]) dotsInit[0].classList.add('active');
+})();
+</script>
+<script src="js/shared.js"></script>
+</body>
+</html>

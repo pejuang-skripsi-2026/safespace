@@ -1,4 +1,4 @@
-// === SAFE'space — Shared v19 (day + night + touch + feedback modal) ===
+// === SAFE'space — Shared v20 (day + night + touch + feedback modal + ambient audio) ===
 (function () {
   const CSS = `
   :root{--sage:#7CA36B;--lavender:#AE93CB;--cream:#F2EBDC;--blush:#DA9C9C;--gold:#C79A58}
@@ -42,7 +42,6 @@
   .ss-cursor-lava-3{width:320px;height:320px;filter:blur(50px);background:radial-gradient(circle,rgba(124,163,107,.55) 0%,rgba(124,163,107,.18) 35%,transparent 70%)}
   @media(hover:none),(pointer:coarse){.ss-cursor-lava{display:none}}
 
-  /* ===== Dynamic Island ===== */
   #island{
     position:fixed;top:14px;left:50%;
     transform:translateX(-50%);
@@ -75,7 +74,6 @@
   }
   #island .island-text{display:inline-block;white-space:nowrap;position:relative;z-index:1;opacity:0}
 
-  /* ===== Top bar ===== */
   .ss-topbar{position:sticky;top:12px;z-index:50;padding:0 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:none}
   .ss-topbar > *{pointer-events:auto}
   .ss-topbar-right{display:flex;gap:8px;align-items:center}
@@ -107,7 +105,6 @@
   .ss-brand-text{font-size:15px;position:relative;z-index:1}
   @media(max-width:420px){.ss-brand-text{display:none}}
 
-  /* Theme toggle button */
   .ss-theme-btn{
     width:52px;height:52px;padding:0;
     display:inline-flex;align-items:center;justify-content:center;
@@ -134,7 +131,19 @@
   .ss-theme-btn .icon-sun{display:none}
   .ss-theme-btn .icon-moon{display:block}
 
-  /* Feedback button */
+  /* Audio toggle button */
+  .ss-audio-btn .icon-audio-on{display:none}
+  .ss-audio-btn .icon-audio-off{display:block}
+  .ss-audio-btn.is-on .icon-audio-on{display:block}
+  .ss-audio-btn.is-on .icon-audio-off{display:none}
+  .ss-audio-btn.is-on{color:#7CA36B}
+  html.theme-night .ss-audio-btn.is-on{color:#8FBC78}
+
+  @media(max-width:380px){
+    .ss-theme-btn{width:46px;height:46px}
+    .ss-theme-btn svg{width:18px;height:18px}
+  }
+
   .ss-feedback{
     display:inline-flex;align-items:center;gap:7px;
     height:52px;padding:0 20px;border-radius:999px;
@@ -162,9 +171,8 @@
   .ss-feedback span{position:relative;z-index:1}
   @media(max-width:520px){.ss-feedback span{display:none}.ss-feedback{width:52px;padding:0;justify-content:center}}
 
-  /* ===== Bottom nav ===== */
   .ss-bottomnav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:50;width:calc(100% - 32px);max-width:520px}
-  .ss-bottomnav-inner{position:relative;height:76px;display:grid;grid-template-columns:repeat(5,1fr);align-items:stretch}
+  .ss-bottomnav-inner{position:relative;height:76px;display:grid;grid-template-columns:repeat(6,1fr);align-items:stretch}
   .ss-bottomnav-inner::before{
     content:'';position:absolute;inset:0;border-radius:999px;
     z-index:0;pointer-events:none;
@@ -215,13 +223,12 @@
   .ss-bn-item.is-active svg{transform:scale(1.08)}
   .ss-bottomnav-inner.nav-hovering .ss-bn-item.is-active:not(.is-hovered){color:#6b7280}
   .ss-bottomnav-inner.nav-hovering .ss-bn-item.is-active:not(.is-hovered) svg{transform:scale(1)}
-  @media(max-width:380px){
-    .ss-bn-item{font-size:9.5px;gap:2px;padding:8px 2px}
-    .ss-bn-item svg{width:20px;height:20px}
-    .ss-bottomnav-inner{height:70px}
+  @media(max-width:480px){
+    .ss-bn-item{font-size:9px;gap:2px;padding:8px 1px}
+    .ss-bn-item svg{width:18px;height:18px}
+    .ss-bottomnav-inner{height:68px}
   }
 
-  /* ===== Footer ===== */
   .ss-footer-stripe{height:4px;background:linear-gradient(90deg,var(--sage) 0%,var(--lavender) 40%,var(--blush) 75%,var(--gold) 100%)}
   .ss-footer{position:relative;overflow:hidden;background:linear-gradient(180deg,rgba(245,240,230,.6) 0%,rgba(124,163,107,.16) 100%)}
   .ss-bloom{position:absolute;top:-40px;right:-20px;width:200px;height:200px;border-radius:999px;background:radial-gradient(circle,rgba(174,147,203,.42) 0%,transparent 70%);pointer-events:none;animation:ssBloom 9s ease-in-out infinite}
@@ -250,9 +257,6 @@
     background-size:200% 100%;animation:ssShimmer 1.4s linear infinite;border-radius:12px
   }
 
-  /* ========================================================
-     ========== FEEDBACK MODAL ==============================
-     ======================================================== */
   .ss-modal-backdrop{
     position:fixed;inset:0;
     background:rgba(21,20,32,.55);
@@ -409,7 +413,6 @@
   }
   .ss-modal-btn-secondary:hover{background:rgba(124,163,107,.08);color:#3f5940}
 
-  /* Night mode — modal */
   html.theme-night .ss-modal{
     background:rgba(40,36,55,.92);
     border-color:rgba(255,255,255,.15);
@@ -446,9 +449,6 @@
   html.theme-night .ss-modal-btn-secondary{color:#c5bfaf;border-color:rgba(255,255,255,.15)}
   html.theme-night .ss-modal-btn-secondary:hover{background:rgba(255,255,255,.08);color:#fff}
 
-  /* ========================================================
-     ========== NIGHT MODE ==================================
-     ======================================================== */
   html.theme-night{
     background:#151420;
     background-image:
@@ -618,7 +618,6 @@
     .ss-bn-item{transition:none!important}
   }
 
-  /* PERFORMANCE: blur ringan di mobile */
   @media (max-width: 768px) {
     #island,
     .ss-brand,
@@ -642,14 +641,12 @@
   styleEl.textContent = CSS;
   document.head.appendChild(styleEl);
 
-  // ===== Lava =====
   const lava = document.createElement('div');
   lava.className = 'ss-lava';
   lava.setAttribute('aria-hidden', 'true');
   lava.innerHTML = '<span class="ss-lava-blob ss-lava-1"></span><span class="ss-lava-blob ss-lava-2"></span><span class="ss-lava-blob ss-lava-3"></span><span class="ss-lava-blob ss-lava-4"></span>';
   document.body.insertAdjacentElement('afterbegin', lava);
 
-  // ===== Cursor lava =====
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
     const c1 = document.createElement('div'); c1.className = 'ss-cursor-lava ss-cursor-lava-1';
     const c2 = document.createElement('div'); c2.className = 'ss-cursor-lava ss-cursor-lava-2';
@@ -673,7 +670,6 @@
     })();
   }
 
-  // ===== Nav markup =====
   const NAV = `
   <header class="ss-topbar">
     <a href="index.html" class="ss-brand" title="Beranda">
@@ -688,6 +684,18 @@
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <circle cx="12" cy="12" r="4"/>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+        </svg>
+      </button>
+      <button id="audio-toggle" class="ss-theme-btn ss-audio-btn" type="button" aria-label="Nyalakan melodi" title="Nyalakan/Matikan melodi">
+        <svg class="icon-audio-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg class="icon-audio-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
         </svg>
       </button>
       <a href="mailto:feedback@safespace.id?subject=Kritik%20%26%20Saran%20SAFE'space" class="ss-feedback" title="Kritik & Saran">
@@ -712,6 +720,10 @@
       <a href="quotes.html"    data-nav="quotes.html"    class="ss-bn-item" aria-label="Quotes">
         <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8"/><path d="M8 13h5"/></svg>
         <span>Quotes</span>
+      </a>
+            <a href="grounding.html" data-nav="grounding.html" class="ss-bn-item" aria-label="Tenang">
+        <svg viewBox="0 0 24 24"><path d="M12 3c-1 4-4 6-4 10a4 4 0 0 0 8 0c0-4-3-6-4-10z"/><path d="M12 21c-4 0-8-3-8-7 4 0 8 3 8 7z"/><path d="M12 21c4 0 8-3 8-7-4 0-8 3-8 7z"/></svg>
+        <span>Tenang</span>
       </a>
       <a href="resources.html" data-nav="resources.html" class="ss-bn-item" aria-label="Bantuan">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/><line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/><line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/><line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/></svg>
@@ -738,6 +750,7 @@
         <p style="font-size:.875rem;color:#4b5563;margin:.5rem auto 0;max-width:22rem;line-height:1.6">Ruang aman untuk Gen Z Muslim Indonesia. Boleh pelan-pelan.</p>
         <nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:2rem">
           <a href="index.html"     class="ss-footer-link">Beranda</a>
+          <a href="grounding.html" class="ss-footer-link">Tenang</a>
           <a href="about.html"     class="ss-footer-link">Tentang</a>
           <a href="resources.html" class="ss-footer-link">Bantuan</a>
         </nav>
@@ -760,7 +773,6 @@
     </div>
   </footer>`;
 
-  // ===== Feedback modal markup =====
   const FEEDBACK_MODAL = `
   <div id="ss-fb-modal" class="ss-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="ss-fb-title">
     <div class="ss-modal">
@@ -797,7 +809,6 @@
 
   document.body.insertAdjacentHTML('afterbegin', NAV);
 
-  // ===== Dynamic Island =====
   function ensureIsland() {
     let island = document.getElementById('island');
     if (!island) {
@@ -865,7 +876,6 @@
   }
   window.ssShowIsland = showIsland;
 
-  // ===== Theme toggle =====
   function setupThemeToggle() {
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
@@ -877,7 +887,6 @@
     });
   }
 
-  // ===== Page transition =====
   function setupPageTransition() {
     document.addEventListener('click', (e) => {
       if (e.defaultPrevented) return;
@@ -892,7 +901,6 @@
     });
   }
 
-  // ===== Bottom tabs =====
   function setupBottomTabs() {
     const container = document.querySelector('.ss-bottomnav-inner');
     if (!container) return;
@@ -922,7 +930,7 @@
     function applyDockAt(clientX) {
       const cr = container.getBoundingClientRect();
       const innerLeft = cr.left + container.clientLeft;
-      const tabW = container.clientWidth / 5;
+      const tabW = container.clientWidth / 6;
       const mx = clientX - innerLeft;
       const MAXD = 100;
       let closestIdx = 0, closestDist = Infinity;
@@ -1064,7 +1072,6 @@
     });
   }
 
-  // ===== Feedback Modal =====
   const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxtQjX3vr6VWI7vAh_qHnPuPMEIkzd4HnTM26_hxQd4wrQDb9R3It8iOmLZfYCPIbLz/exec';
 
   function setupFeedbackModal() {
@@ -1173,7 +1180,112 @@
     });
   }
 
-  // ===== Setup =====
+  // ===== Ambient Audio =====
+  function setupAmbientAudio() {
+    const btn = document.getElementById('audio-toggle');
+    if (!btn) return;
+
+    const STORAGE_KEY = 'safespace_audio';
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) { btn.style.display = 'none'; return; }
+
+    let ctx = null;
+    let masterGain = null;
+    let playing = false;
+    let melodyTimer = null;
+
+    function initAudio() {
+      if (ctx) return;
+      ctx = new AudioCtx();
+      masterGain = ctx.createGain();
+      masterGain.gain.value = 0;
+      masterGain.connect(ctx.destination);
+
+      [261.63, 329.63, 392.00].forEach(freq => {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        const gain = ctx.createGain();
+        gain.gain.value = 0.08;
+        osc.connect(gain).connect(masterGain);
+        osc.start();
+      });
+    }
+
+    const melodyNotes = [523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 523.25];
+    let melodyStep = 0;
+
+    function playNote(freq, dur) {
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const gain = ctx.createGain();
+      const now = ctx.currentTime;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.15, now + 0.3);
+      gain.gain.linearRampToValueAtTime(0.10, now + dur - 0.6);
+      gain.gain.linearRampToValueAtTime(0, now + dur);
+      osc.connect(gain).connect(masterGain);
+      osc.start(now);
+      osc.stop(now + dur + 0.1);
+    }
+
+    function scheduleNext() {
+      if (!playing) return;
+      const freq = melodyNotes[melodyStep % melodyNotes.length];
+      playNote(freq, 3);
+      melodyStep++;
+      melodyTimer = setTimeout(scheduleNext, 3000);
+    }
+
+    function start() {
+      if (playing) return;
+      if (!ctx) initAudio();
+      if (ctx.state === 'suspended') ctx.resume();
+      playing = true;
+      masterGain.gain.cancelScheduledValues(ctx.currentTime);
+      masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
+      masterGain.gain.linearRampToValueAtTime(0.5, ctx.currentTime + 1);
+      melodyTimer = setTimeout(scheduleNext, 500);
+      btn.classList.add('is-on');
+      btn.setAttribute('aria-label', 'Matikan melodi');
+      try { localStorage.setItem(STORAGE_KEY, 'on'); } catch (e) {}
+    }
+
+    function stop() {
+      if (!playing) return;
+      playing = false;
+      if (melodyTimer) { clearTimeout(melodyTimer); melodyTimer = null; }
+      if (ctx) {
+        masterGain.gain.cancelScheduledValues(ctx.currentTime);
+        masterGain.gain.setValueAtTime(masterGain.gain.value, ctx.currentTime);
+        masterGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.5);
+        setTimeout(() => { if (ctx && ctx.state === 'running') ctx.suspend(); }, 700);
+      }
+      btn.classList.remove('is-on');
+      btn.setAttribute('aria-label', 'Nyalakan melodi');
+      try { localStorage.setItem(STORAGE_KEY, 'off'); } catch (e) {}
+    }
+
+    btn.addEventListener('click', () => {
+      if (playing) stop(); else start();
+    });
+
+    try {
+      if (localStorage.getItem(STORAGE_KEY) === 'on') {
+        const autoStart = (e) => {
+          if (e.target === btn || btn.contains(e.target)) return;
+          document.removeEventListener('click', autoStart);
+          document.removeEventListener('touchstart', autoStart);
+          start();
+        };
+        document.addEventListener('click', autoStart);
+        document.addEventListener('touchstart', autoStart);
+      }
+    } catch (e) {}
+  }
+
   function setup() {
     document.body.insertAdjacentHTML('beforeend', FOOTER);
     setupThemeToggle();
@@ -1186,6 +1298,7 @@
 
     setupBottomTabs();
     setupFeedbackModal();
+    setupAmbientAudio();
 
     let islandText = '';
     const existingIsland = document.getElementById('island');
@@ -1196,6 +1309,7 @@
         'index.html': 'Selamat datang di ruang amanmu.',
         'screening.html': 'Kamu memilih untuk hadir. Itu sudah berani.',
         'quotes.html': 'Kata-kata ini untukmu, bukan untuk menghakimi.',
+        'grounding.html': 'Tarik napas, kamu aman.',
         'resources.html': 'Memilih minta tolong itu berani.',
         'about.html': 'Terima kasih sudah mengenal kami.'
       };

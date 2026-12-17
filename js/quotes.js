@@ -20,7 +20,6 @@
     lelah:  'lelah'
   };
 
-  // Jumlah kutipan yang ditampilkan
   const CATEGORY_LIMIT = 50;
   const INSPIRE_LIMIT = 100;
 
@@ -37,7 +36,6 @@
     isSwitching: false
   };
 
-  // ===== Helpers =====
   function getScreening() {
     try {
       return JSON.parse(localStorage.getItem('safespace_screening') || '{}');
@@ -48,12 +46,10 @@
 
   function shuffle(arr) {
     const a = arr.slice();
-
     for (let i = a.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [a[i], a[j]] = [a[j], a[i]];
     }
-
     return a;
   }
 
@@ -67,7 +63,6 @@
 
   function buildSkeleton(count) {
     let html = '';
-
     for (let i = 0; i < count; i++) {
       html += `
         <div class="skeleton-card">
@@ -78,7 +73,6 @@
           <div class="skeleton" style="width:42%;height:12px;"></div>
         </div>`;
     }
-
     return html;
   }
 
@@ -88,37 +82,26 @@
       : '';
 
     return `
-      <div class="quote-card" style="animation-delay:${i * 30}ms;">
+      <div class="quote-card">
         <div class="quote-mark">&ldquo;</div>
         <p class="quote-text">${escapeHtml(q.text)}</p>
         ${author}
       </div>`;
   }
 
-  // ===== Pick logic per mode =====
   function pickQuotes() {
     if (!state.allQuotes.length) return [];
 
-    // Mode Cari Inspirasi: maksimal 100 kutipan
     if (state.mode === 'inspire') {
       return shuffle(state.allQuotes).slice(0, INSPIRE_LIMIT);
     }
 
-    // Mode kategori: maksimal 50 kutipan
-    const filtered = state.allQuotes.filter(
-      q => q.category === state.category
-    );
-
-    const fallback = state.allQuotes.filter(
-      q => q.category === 'lelah'
-    );
-
+    const filtered = state.allQuotes.filter(q => q.category === state.category);
+    const fallback = state.allQuotes.filter(q => q.category === 'lelah');
     const pool = filtered.length > 0 ? filtered : fallback;
-
     return shuffle(pool).slice(0, CATEGORY_LIMIT);
   }
 
-  // ===== Header update =====
   function updateHeader() {
     const titleEl = document.getElementById('category-title');
     const moodEl = document.getElementById('mood-echo');
@@ -132,21 +115,15 @@
       moodEl.classList.remove('screening-hint');
       moodEl.innerHTML = escapeHtml(INSPIRE_SUB);
       emergency.classList.add('hidden');
-
     } else {
-      titleEl.textContent =
-        CATEGORY_TITLES[state.category] || 'Untukmu hari ini';
+      titleEl.textContent = CATEGORY_TITLES[state.category] || 'Untukmu hari ini';
 
       if (state.mood) {
         moodEl.classList.remove('screening-hint');
-        moodEl.textContent =
-          `Kamu memilih mood "${MOOD_LABELS[state.mood] || state.mood}" tadi.`;
-
+        moodEl.textContent = `Kamu memilih mood "${MOOD_LABELS[state.mood] || state.mood}" tadi.`;
       } else if (!state.hasScreening) {
         moodEl.classList.add('screening-hint');
-        moodEl.innerHTML =
-          'Belum ada data screening. <a href="screening.html">Isi sekarang →</a>';
-
+        moodEl.innerHTML = 'Belum ada data screening. <a href="screening.html">Isi sekarang →</a>';
       } else {
         moodEl.classList.remove('screening-hint');
         moodEl.textContent = '';
@@ -160,11 +137,9 @@
     }
   }
 
-  // ===== Indicator positioning =====
   function positionIndicator(animate) {
     const indicator = document.getElementById('mode-indicator');
     const activeBtn = document.querySelector('.mode-btn.active');
-
     if (!indicator || !activeBtn) return;
 
     const parent = activeBtn.parentElement;
@@ -176,11 +151,8 @@
       indicator.style.transition = 'none';
       indicator.style.left = (bRect.left - pRect.left) + 'px';
       indicator.style.width = bRect.width + 'px';
-
       void indicator.offsetWidth;
-
       indicator.style.transition = prev;
-
     } else {
       indicator.style.left = (bRect.left - pRect.left) + 'px';
       indicator.style.width = bRect.width + 'px';
@@ -192,7 +164,6 @@
   function setModeButtons() {
     const relateBtn = document.getElementById('mode-relate');
     const inspireBtn = document.getElementById('mode-inspire');
-
     if (!relateBtn || !inspireBtn) return;
 
     relateBtn.classList.toggle('active', state.mode === 'relate');
@@ -207,17 +178,11 @@
     });
   }
 
-  // ===== Render cards =====
   function renderGrid(delay) {
     const grid = document.getElementById('cards-grid');
-
     if (!grid) return;
 
-    const displayLimit =
-      state.mode === 'inspire'
-        ? INSPIRE_LIMIT
-        : CATEGORY_LIMIT;
-
+    const displayLimit = state.mode === 'inspire' ? INSPIRE_LIMIT : CATEGORY_LIMIT;
     grid.innerHTML = buildSkeleton(displayLimit);
 
     setTimeout(() => {
@@ -232,23 +197,18 @@
       }
 
       grid.innerHTML = picked.map(renderCard).join('');
-
     }, delay);
   }
 
-  // ===== Switch mode =====
   function switchMode(newMode) {
     if (state.mode === newMode || state.isSwitching) return;
 
     state.isSwitching = true;
     state.mode = newMode;
 
-    try {
-      sessionStorage.setItem(STORAGE_MODE, newMode);
-    } catch (e) {}
+    try { sessionStorage.setItem(STORAGE_MODE, newMode); } catch (e) {}
 
     const cards = document.querySelectorAll('#cards-grid .quote-card');
-
     cards.forEach(c => c.classList.add('exiting'));
 
     setModeButtons();
@@ -256,63 +216,40 @@
 
     setTimeout(() => {
       renderGrid(350);
-
-      setTimeout(() => {
-        state.isSwitching = false;
-      }, 400);
-
+      setTimeout(() => { state.isSwitching = false; }, 400);
     }, 200);
   }
 
-  // ===== Load quotes from JSON =====
   async function loadQuotes() {
     try {
       const res = await fetch('data/quotes.json');
-
-      if (!res.ok) {
-        throw new Error('Gagal memuat quotes.json');
-      }
-
+      if (!res.ok) throw new Error('Gagal memuat quotes.json');
       const data = await res.json();
-
       state.allQuotes = Array.isArray(data) ? data : [];
-
     } catch (e) {
       console.error('[quotes] fetch failed:', e);
       state.allQuotes = [];
     }
   }
 
-  // ===== Init =====
   async function init() {
     const screening = getScreening();
 
-    state.category =
-      screening.category || screening.kategori || 'lelah';
-
-    state.mood =
-      screening.mood || screening.suasana || '';
-
+    state.category = screening.category || screening.kategori || 'lelah';
+    state.mood = screening.mood || screening.suasana || '';
     state.needHelp = !!(
       screening.needHelp ||
       screening.need_help ||
       (typeof screening.intensity === 'number' && screening.intensity >= 4) ||
       (typeof screening.intensitas === 'number' && screening.intensitas >= 4)
     );
-
     state.hasScreening = !!(
-      screening.category ||
-      screening.kategori ||
-      screening.mood ||
-      screening.suasana
+      screening.category || screening.kategori ||
+      screening.mood || screening.suasana
     );
 
-    // Determine mode
     let savedMode = null;
-
-    try {
-      savedMode = sessionStorage.getItem(STORAGE_MODE);
-    } catch (e) {}
+    try { savedMode = sessionStorage.getItem(STORAGE_MODE); } catch (e) {}
 
     if (savedMode === 'relate' || savedMode === 'inspire') {
       state.mode = savedMode;
@@ -323,36 +260,103 @@
     setModeButtons();
     updateHeader();
 
-    // Load data before rendering
     await loadQuotes();
-
-    // Render cards
     renderGrid(300);
 
-    // Attach toggle handlers
     const relateBtn = document.getElementById('mode-relate');
     const inspireBtn = document.getElementById('mode-inspire');
+    if (relateBtn) relateBtn.addEventListener('click', () => switchMode('relate'));
+    if (inspireBtn) inspireBtn.addEventListener('click', () => switchMode('inspire'));
 
-    if (relateBtn) {
-      relateBtn.addEventListener('click', () => switchMode('relate'));
-    }
-
-    if (inspireBtn) {
-      inspireBtn.addEventListener('click', () => switchMode('inspire'));
-    }
-
-    window.addEventListener(
-      'resize',
-      () => positionIndicator(false),
-      { passive: true }
-    );
+    window.addEventListener('resize', () => positionIndicator(false), { passive: true });
   }
 
-  // ===== Bootstrap =====
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
+})();
 
+// ============================================================
+// QUOTES ENHANCEMENTS — Focus Spotlight + Color Aura + Progress
+// ============================================================
+(function () {
+  const ACCENTS = ['sage', 'lavender', 'blush', 'gold'];
+
+  function setupQuotesEnhancements() {
+    const grid = document.getElementById('cards-grid');
+    if (!grid) return;
+
+    let activeObserver = null;
+
+    function updateProgress(idx, total) {
+      const currentEl = document.querySelector('.quotes-progress-current');
+      const totalEl = document.querySelector('.quotes-progress-total');
+      if (currentEl) currentEl.textContent = idx;
+      if (totalEl) totalEl.textContent = total;
+    }
+
+    function updateAura(accent) {
+      const html = document.documentElement;
+      html.classList.remove('aura-sage', 'aura-lavender', 'aura-blush', 'aura-gold');
+      html.classList.add('aura-' + accent);
+    }
+
+    function activateCard(card) {
+      if (!card || card.classList.contains('is-active')) return;
+
+      const cards = Array.from(grid.querySelectorAll('.quote-card'));
+      const idx = cards.indexOf(card);
+      if (idx < 0) return;
+
+      cards.forEach(c => c.classList.remove('is-active'));
+      card.classList.add('is-active');
+      updateProgress(idx + 1, cards.length);
+      updateAura(ACCENTS[idx % 4]);
+    }
+
+    function observeCards() {
+      if (activeObserver) activeObserver.disconnect();
+
+      const cards = grid.querySelectorAll('.quote-card');
+      if (!cards.length) return;
+
+      // Activate first card immediately
+      if (!grid.querySelector('.quote-card.is-active') && cards[0]) {
+        activateCard(cards[0]);
+      }
+
+      activeObserver = new IntersectionObserver((entries) => {
+        let best = null;
+        let bestRatio = 0;
+        entries.forEach(entry => {
+          if (!entry.target.isConnected) return;
+          if (entry.target.classList.contains('exiting')) return;
+          if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
+            bestRatio = entry.intersectionRatio;
+            best = entry.target;
+          }
+        });
+        if (best && bestRatio >= 0.5) {
+          activateCard(best);
+        }
+      }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+
+      cards.forEach(card => activeObserver.observe(card));
+    }
+
+    const mutationObserver = new MutationObserver(() => {
+      setTimeout(observeCards, 200);
+    });
+    mutationObserver.observe(grid, { childList: true });
+
+    observeCards();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupQuotesEnhancements);
+  } else {
+    setupQuotesEnhancements();
+  }
 })();
