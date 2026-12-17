@@ -3,17 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
   <title>Tentang Kami · SAFE'space</title>
+
+  <style>
+    html { background: #EFE4D0; min-height: 100%; }
+    html.theme-night { background: #151420; }
+    body { opacity: 0; }
+  </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <script src="js/theme-init.js"></script>
+  <script src="js/theme-init.js"></script>
+
   <link rel="prefetch" href="index.html">
   <link rel="prefetch" href="screening.html">
   <link rel="prefetch" href="quotes.html">
   <link rel="prefetch" href="resources.html">
   <link rel="prefetch" href="about.html">
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "href_matches": "/*.html" },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -28,7 +45,6 @@
   </script>
 
   <style>
-    /* ===== Header badge ===== */
     .about-badge {
       display: inline-block;
       padding: 8px 18px;
@@ -49,7 +65,6 @@
       -webkit-backdrop-filter: blur(20px) saturate(200%);
     }
 
-    /* ===== Quote bubble (philosophy) ===== */
     .philosophy-quote {
       position: relative;
       background:
@@ -68,7 +83,6 @@
         0 8px 22px rgba(124,163,107,.18);
     }
 
-    /* ===== S.A.F.E. info-card (bubble) ===== */
     .info-card {
       position: relative;
       background:
@@ -104,7 +118,6 @@
       transition: transform .1s ease;
     }
 
-    /* SAFE letter bubble */
     .safe-letter {
       display: inline-flex;
       align-items: center;
@@ -126,7 +139,6 @@
     .safe-F { background: linear-gradient(135deg, #E5B2B2 0%, #C28585 100%); }
     .safe-E { background: linear-gradient(135deg, #D6B078 0%, #B08A4B 100%); }
 
-    /* Disclaimer bubble */
     .disclaimer-bubble {
       background:
         radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.88) 0%, rgba(255,255,255,.3) 30%, transparent 60%),
@@ -141,7 +153,6 @@
         0 14px 32px rgba(218,156,156,.22);
     }
 
-    /* Contact button */
     .contact-btn {
       display: inline-flex;
       align-items: center;
@@ -187,7 +198,6 @@
         rgba(255,255,255,.6);
     }
 
-    /* Final CTA bubble */
     .final-cta {
       background:
         radial-gradient(ellipse 60% 45% at 50% 6%, rgba(255,255,255,.9) 0%, rgba(255,255,255,.3) 30%, transparent 60%),
@@ -228,7 +238,6 @@
     }
     .final-cta-btn:active { transform: scale(.97); transition: transform .1s ease; }
 
-    /* Night mode */
     html.theme-night .about-badge {
       color: #c2a8db;
       background:
@@ -302,7 +311,6 @@
         </p>
       </header>
 
-      <!-- FILOSOFI -->
       <section class="mb-14">
         <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Kenapa namanya SAFE'space?</h2>
         <div class="space-y-4 text-sm md:text-base text-gray-700 leading-relaxed">
@@ -317,7 +325,6 @@
         </div>
       </section>
 
-      <!-- MODEL S.A.F.E. -->
       <section class="mb-14">
         <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-2">Model S.A.F.E.</h2>
         <p class="text-sm md:text-base text-gray-600 mb-6">Empat langkah komunikasi empatik yang menjadi fondasi setiap interaksi di SAFE'space.</p>
@@ -351,7 +358,6 @@
         <p class="text-xs md:text-sm text-gray-500 italic mt-6 text-center">Setiap halaman di SAFE'space dirancang mencerminkan keempat langkah ini.</p>
       </section>
 
-      <!-- DISCLAIMER -->
       <section class="mb-14">
         <div class="disclaimer-bubble">
           <h2 class="text-lg md:text-xl font-bold text-gray-800 mb-3 flex items-center gap-2">
@@ -371,7 +377,6 @@
         </div>
       </section>
 
-      <!-- DEVELOPER -->
       <section class="mb-14">
         <h2 class="text-xl md:text-2xl font-bold text-gray-800 mb-4">Tentang pengembang</h2>
         <div class="info-card">
@@ -410,7 +415,6 @@
         </div>
       </section>
 
-      <!-- FINAL CTA -->
       <section class="final-cta text-center">
         <p class="text-2xl md:text-3xl font-bold text-gray-800 mb-3">Terima kasih sudah mampir.</p>
         <p class="text-sm md:text-base text-gray-700 max-w-md mx-auto leading-relaxed mb-6">

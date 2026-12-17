@@ -3,17 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
   <title>Kata-kata untukmu · SAFE'space</title>
+
+  <style>
+    html { background: #EFE4D0; min-height: 100%; }
+    html.theme-night { background: #151420; }
+    body { opacity: 0; }
+  </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="js/theme-init.js"></script>
+
   <link rel="prefetch" href="index.html">
   <link rel="prefetch" href="screening.html">
   <link rel="prefetch" href="quotes.html">
   <link rel="prefetch" href="resources.html">
   <link rel="prefetch" href="about.html">
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "href_matches": "/*.html" },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -27,10 +44,7 @@
     };
   </script>
 
-
-
   <style>
-    /* ===== Bubble base ===== */
     .q-bubble {
       position: relative;
       background: rgba(255,255,255,.34);
@@ -57,7 +71,6 @@
       pointer-events:none;
     }
 
-    /* ===== Mode toggle ===== */
     .mode-toggle {
       display: inline-flex;
       padding: 5px;
@@ -114,7 +127,6 @@
       .mode-btn svg { width: 13px; height: 13px; }
     }
 
-    /* ===== Quote cards ===== */
     .quote-card {
       position: relative;
       background: rgba(255,255,255,.4);
@@ -204,7 +216,6 @@
       opacity: .7;
     }
 
-    /* ===== Skeleton ===== */
     .skeleton-card {
       position: relative;
       background: rgba(255,255,255,.4);
@@ -235,7 +246,6 @@
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* Emergency pulse */
     @keyframes softPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(232,196,196,.6), 0 10px 24px rgba(232,196,196,.3); }
       50%      { box-shadow: 0 0 0 14px rgba(232,196,196,0), 0 10px 24px rgba(232,196,196,.3); }
@@ -252,7 +262,6 @@
     .screening-hint a { color: #6B9159; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
     .screening-hint a:hover { color: #3f5940; }
 
-    /* ===== Night mode overrides ===== */
     html.theme-night .q-bubble {
       background: rgba(40,36,55,.6);
       border-color: rgba(255,255,255,.15);
@@ -295,7 +304,6 @@
     html.theme-night .screening-hint { color: #a8a29a; }
     html.theme-night .screening-hint a { color: #b8dfa0; }
 
-    /* Mode toggle night */
     html.theme-night .mode-toggle {
       background: rgba(40,36,55,.62);
       border-color: rgba(255,255,255,.15);
@@ -311,90 +319,58 @@
       .quote-card, .skeleton, .btn-emergency, .mode-indicator { animation: none !important; }
       .quote-card.exiting { animation-duration: .01s !important; }
     }
-    /* =========================================
-   LARGE QUOTE — SINGLE COLUMN LAYOUT
-========================================= */
 
-/* Satu kartu dalam satu baris */
-#cards-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 32px;
-  width: 100%;
-  max-width: 100%;
-  margin: 0 auto;
-}
-
-/* Kartu quote besar */
-#cards-grid .quote-card {
-  min-height: 300px;
-  padding: 48px 72px;
-  border-radius: 32px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Tanda kutip */
-#cards-grid .quote-mark {
-  font-size: 64px;
-  margin-bottom: 8px;
-}
-
-/* Teks utama */
-#cards-grid .quote-text {
-  font-size: clamp(23px, 2.5vw, 32px);
-  line-height: 1.7;
-  font-weight: 600;
-  text-align: center;
-  max-width: 850px;
-  margin: 0 auto;
-}
-
-/* Penulis */
-#cards-grid .quote-author {
-  justify-content: center;
-  font-size: 15px;
-  margin-top: 28px;
-}
-
-/* Skeleton loading */
-#cards-grid .skeleton-card {
-  min-height: 220px;
-  padding: 40px;
-  border-radius: 32px;
-}
-
-/* Tampilan HP */
-@media (max-width: 640px) {
-  #cards-grid {
-    gap: 22px;
-  }
-
-  #cards-grid .quote-card {
-    min-height: 240px;
-    padding: 36px 24px;
-    border-radius: 26px;
-  }
-
-  #cards-grid .quote-mark {
-    font-size: 48px;
-  }
-
-  #cards-grid .quote-text {
-    font-size: 22px;
-    line-height: 1.6;
-  }
-
-  #cards-grid .quote-author {
-    font-size: 13px;
-    margin-top: 22px;
-  }
-}
+    #cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) !important;
+      gap: 32px;
+      width: 100%;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+    #cards-grid .quote-card {
+      min-height: 300px;
+      padding: 48px 72px;
+      border-radius: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    #cards-grid .quote-mark {
+      font-size: 64px;
+      margin-bottom: 8px;
+    }
+    #cards-grid .quote-text {
+      font-size: clamp(23px, 2.5vw, 32px);
+      line-height: 1.7;
+      font-weight: 600;
+      text-align: center;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    #cards-grid .quote-author {
+      justify-content: center;
+      font-size: 15px;
+      margin-top: 28px;
+    }
+    #cards-grid .skeleton-card {
+      min-height: 220px;
+      padding: 40px;
+      border-radius: 32px;
+    }
+    @media (max-width: 640px) {
+      #cards-grid { gap: 22px; }
+      #cards-grid .quote-card {
+        min-height: 240px;
+        padding: 36px 24px;
+        border-radius: 26px;
+      }
+      #cards-grid .quote-mark { font-size: 48px; }
+      #cards-grid .quote-text { font-size: 22px; line-height: 1.6; }
+      #cards-grid .quote-author { font-size: 13px; margin-top: 22px; }
+    }
   </style>
-
 </head>
 
 <body class="font-sans text-gray-800 min-h-screen flex flex-col">
@@ -404,7 +380,6 @@
   <main class="flex-1 px-6 md:px-10 pb-16 pt-10">
     <div class="max-w-5xl mx-auto">
 
-      <!-- EMERGENCY -->
       <section id="emergency" class="hidden mb-8 rounded-3xl p-5 md:p-6 q-bubble" style="background: linear-gradient(180deg, rgba(218,156,156,.35) 0%, rgba(255,255,255,.28) 100%); border-color: rgba(218,156,156,.5);">
         <div class="relative z-10">
           <p class="font-bold text-gray-800 mb-1">Kalau kamu merasa kewalahan, jangan hadapi sendiri.</p>
@@ -415,7 +390,6 @@
         </div>
       </section>
 
-      <!-- MODE TOGGLE -->
       <div class="flex justify-center mb-7">
         <div class="mode-toggle" id="mode-toggle" role="tablist" aria-label="Mode kata-kata">
           <span class="mode-indicator" id="mode-indicator" aria-hidden="true"></span>
@@ -435,16 +409,13 @@
         </div>
       </div>
 
-      <!-- HEADER -->
       <header class="text-center mb-10">
         <h1 id="category-title" class="text-3xl md:text-4xl font-bold text-gray-800 mb-3">Untuk yang lelah</h1>
         <p id="mood-echo" class="text-sm text-gray-700"></p>
       </header>
 
-      <!-- CARDS -->
       <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-      <!-- BOTTOM CTA -->
       <section class="mt-14 text-center">
         <p class="text-gray-700 mb-4">Butuh bicara dengan seseorang?</p>
         <a href="resources.html" class="q-bubble inline-block font-semibold px-8 py-3 rounded-full text-base text-gray-800">

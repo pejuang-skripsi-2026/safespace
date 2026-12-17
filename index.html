@@ -3,18 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="view-transition" content="same-origin">
   <title>SAFE'space · Ruang Aman untuk Gen Z Muslim Indonesia</title>
   <meta name="description" content="Ruang aman untuk Gen Z Muslim Indonesia. Temani proses emosimu dengan empati, tanpa menghakimi.">
+
+  <!-- Critical CSS: background sebelum shared.js load (anti gap putih) -->
+  <style>
+    html { background: #EFE4D0; min-height: 100%; }
+    html.theme-night { background: #151420; }
+    body { opacity: 0; }
+  </style>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script src="js/theme-init.js"></script>
+
+  <!-- Prefetch halaman lain biar pindah page instan -->
   <link rel="prefetch" href="index.html">
   <link rel="prefetch" href="screening.html">
   <link rel="prefetch" href="quotes.html">
   <link rel="prefetch" href="resources.html">
   <link rel="prefetch" href="about.html">
+
+  <!-- Speculation Rules: pre-render halaman berikutnya (Chrome/Edge) -->
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "where": { "href_matches": "/*.html" },
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
 
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
