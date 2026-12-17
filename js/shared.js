@@ -1,4 +1,4 @@
-// === SAFE'space — Shared v17 (day + night mode + perf) ===
+// === SAFE'space — Shared v18 (day + night mode + perf + touch) ===
 (function () {
   const CSS = `
   :root{--sage:#7CA36B;--lavender:#AE93CB;--cream:#F2EBDC;--blush:#DA9C9C;--gold:#C79A58}
@@ -693,20 +693,12 @@
       pill.style.width = (p.w - 12) + 'px';
     }
 
-    requestAnimationFrame(() => {
-      setPill(active, false);
-      setTimeout(() => {
-        pill.style.transition = 'left .34s cubic-bezier(.34,1.56,.64,1),width .34s cubic-bezier(.34,1.56,.64,1),filter .18s ease,opacity .2s ease';
-      }, 80);
-    });
-
-    window.addEventListener('resize', () => setPill(hovered || active, false), { passive: true });
-
-    container.addEventListener('mousemove', (e) => {
+    // Dock zoom helper — dipakai bareng oleh mouse + touch
+    function applyDockAt(clientX) {
       const cr = container.getBoundingClientRect();
       const innerLeft = cr.left + container.clientLeft;
       const tabW = container.clientWidth / 5;
-      const mx = e.clientX - innerLeft;
+      const mx = clientX - innerLeft;
       const MAXD = 100;
       let closestIdx = 0, closestDist = Infinity;
       items.forEach((el, i) => {
@@ -718,7 +710,29 @@
         const lift = -(scale - 1) * 18;
         el.style.transform = `translateY(${lift}px) scale(${scale})`;
       });
-      const closest = items[closestIdx];
+      return items[closestIdx];
+    }
+
+    function resetDock() {
+      items.forEach(el => { el.style.transform = ''; });
+      container.classList.remove('nav-hovering');
+      items.forEach(i => i.classList.remove('is-hovered'));
+      hovered = null;
+      setPill(active, true);
+    }
+
+    requestAnimationFrame(() => {
+      setPill(active, false);
+      setTimeout(() => {
+        pill.style.transition = 'left .34s cubic-bezier(.34,1.56,.64,1),width .34s cubic-bezier(.34,1.56,.64,1),filter .18s ease,opacity .2s ease';
+      }, 80);
+    });
+
+    window.addEventListener('resize', () => setPill(hovered || active, false), { passive: true });
+
+    // ===== HOVER (desktop mouse) =====
+    container.addEventListener('mousemove', (e) => {
+      const closest = applyDockAt(e.clientX);
       if (closest === active) {
         hovered = null;
         container.classList.remove('nav-hovering');
@@ -733,14 +747,52 @@
       }
     });
 
-    container.addEventListener('mouseleave', () => {
-      items.forEach(el => { el.style.transform = ''; });
-      container.classList.remove('nav-hovering');
-      items.forEach(i => i.classList.remove('is-hovered'));
-      hovered = null;
-      setPill(active, true);
-    });
+    container.addEventListener('mouseleave', resetDock);
 
+    // ===== TOUCH (mobile) =====
+    container.addEventListener('touchstart', (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      const closest = applyDockAt(e.touches[0].clientX);
+      if (closest && closest !== active) {
+        container.classList.add('nav-hovering');
+        items.forEach(i => i.classList.remove('is-hovered'));
+        closest.classList.add('is-hovered');
+        setPill(closest, true);
+      }
+    }, { passive: true });
+
+    container.addEventListener('touchmove', (e) => {
+      if (!e.touches || !e.touches[0]) return;
+      const closest = applyDockAt(e.touches[0].clientX);
+      if (!closest) return;
+      if (closest === active) {
+        container.classList.remove('nav-hovering');
+        items.forEach(i => i.classList.remove('is-hovered'));
+        setPill(active, true);
+      } else {
+        container.classList.add('nav-hovering');
+        items.forEach(i => i.classList.remove('is-hovered'));
+        closest.classList.add('is-hovered');
+        setPill(closest, true);
+      }
+    }, { passive: true });
+
+    container.addEventListener('touchend', () => {
+      // Jangan langsung reset kalau barusan tap tab — biar click handler yang urus
+      // Reset cuma kalau user swipe dan nggak jadi tap
+      setTimeout(() => {
+        if (hovered === null) {
+          items.forEach(el => { el.style.transform = ''; });
+          container.classList.remove('nav-hovering');
+          items.forEach(i => i.classList.remove('is-hovered'));
+          setPill(active, true);
+        }
+      }, 80);
+    }, { passive: true });
+
+    container.addEventListener('touchcancel', resetDock, { passive: true });
+
+    // ===== Click handler =====
     items.forEach(item => {
       item.addEventListener('click', (e) => {
         if (item === active && !hovered) return;
